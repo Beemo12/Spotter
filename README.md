@@ -184,3 +184,7 @@ Spotter gives general fitness information, not medical advice. If something hurt
 
 ## License
 [MIT](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the libraries and data Spotter uses.
+
+## Acknowledgements
+Certain features in Spotter have been made with **[Claude](https://www.anthropic.com/)**.
+Features like the 93 exercises and 21 warm-up drills, these would have taken a long time to manually write.
