@@ -184,6 +184,3 @@ Spotter gives general fitness information, not medical advice. If something hurt
 
 ## License
 [MIT](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the libraries and data Spotter uses.
-
-## Acknowledgements
-Built with help from [Claude](https://claude.ai) by Anthropic.
