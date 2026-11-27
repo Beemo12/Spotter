@@ -1,0 +1,17 @@
+{
+  "name": "Spotter",
+  "short_name": "Spotter",
+  "description": "A private, offline gym coach: plans your week, progresses every set, tracks food, sleep and strength.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F3EF",
+  "theme_color": "#1F4FD1",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

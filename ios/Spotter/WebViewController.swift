@@ -1,0 +1,262 @@
+import UIKit
+import WebKit
+import AVFoundation
+import UserNotifications
+
+/// Serves the app's web files from the app bundle at spotter://app/...
+final class SchemeHandler: NSObject, WKURLSchemeHandler {
+    func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
+        guard let url = task.request.url, let base = Bundle.main.resourceURL?.appendingPathComponent("web") else { return }
+        var path = url.path
+        if path.isEmpty || path == "/" { path = "/index.html" }
+        let file = base.appendingPathComponent(String(path.dropFirst()))
+        guard let data = try? Data(contentsOf: file) else {
+            task.didFailWithError(NSError(domain: "Spotter", code: 404, userInfo: nil))
+            return
+        }
+        let mime: String
+        switch file.pathExtension.lowercased() {
+        case "html": mime = "text/html; charset=utf-8"
+        case "js": mime = "application/javascript; charset=utf-8"
+        case "png": mime = "image/png"
+        default: mime = "application/octet-stream"
+        }
+        let headers = ["Content-Type": mime, "Content-Length": String(data.count)]
+        if let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: headers) {
+            task.didReceive(response)
+        }
+        task.didReceive(data)
+        task.didFinish()
+    }
+
+    func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
+}
+
+final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
+    private var web: WKWebView!
+    private var secure = false
+    private var shield: UIView?
+
+    /// Gives the web app the same `Android` helper object it uses in the Android app,
+    /// so one set of app code works on both phones.
+    private static let shim = """
+    window.SPOTTER_IOS = true;
+    (function () {
+      function post(fn, args) { try { window.webkit.messageHandlers.spotter.postMessage({ fn: fn, args: args || [] }); } catch (e) {} }
+      window.Android = {
+        isDark: function () { return window.matchMedia('(prefers-color-scheme: dark)').matches; },
+        setBars: function () {},
+        vibrate: function (ms) { post('vibrate', [ms]); },
+        keepAwake: function (on) { post('keepAwake', [!!on]); },
+        setSecure: function (on) { post('setSecure', [!!on]); },
+        copy: function (t) { post('copy', [String(t)]); },
+        askNotify: function () { post('askNotify'); },
+        scheduleRest: function (end, text) { post('scheduleRest', [String(end), String(text)]); },
+        cancelRest: function () { post('cancelRest'); },
+        saveBackup: function (json, name) { post('saveBackup', [String(json), String(name)]); },
+        lookupBarcode: function (code) { post('lookupBarcode', [String(code)]); },
+        scanNative: function () { post('scanNative'); }
+      };
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (window.applyTheme) window.applyTheme(); });
+    })();
+    """
+
+    override func loadView() {
+        let config = WKWebViewConfiguration()
+        config.setURLSchemeHandler(SchemeHandler(), forURLScheme: "spotter")
+        config.allowsInlineMediaPlayback = true
+        config.mediaTypesRequiringUserActionForPlayback = []
+        config.websiteDataStore = WKWebsiteDataStore.default()
+        let content = WKUserContentController()
+        content.addUserScript(WKUserScript(source: WebViewController.shim, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        content.add(self, name: "spotter")
+        config.userContentController = content
+
+        web = WKWebView(frame: .zero, configuration: config)
+        web.navigationDelegate = self
+        web.uiDelegate = self
+        web.scrollView.contentInsetAdjustmentBehavior = .never
+        web.scrollView.bounces = false
+        web.isOpaque = false
+        let bg = UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(red: 0.082, green: 0.094, blue: 0.106, alpha: 1)
+                : UIColor(red: 0.949, green: 0.953, blue: 0.937, alpha: 1)
+        }
+        web.backgroundColor = bg
+        web.scrollView.backgroundColor = bg
+        view = web
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        if let url = URL(string: "spotter://app/index.html") { web.load(URLRequest(url: url)) }
+        NotificationCenter.default.addObserver(self, selector: #selector(willResign), name: UIApplication.willResignActiveNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(didBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
+    }
+
+    // MARK: Messages from the web app
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard let body = message.body as? [String: Any], let fn = body["fn"] as? String else { return }
+        let args = body["args"] as? [Any] ?? []
+        func str(_ i: Int) -> String { return i < args.count ? "\(args[i])" : "" }
+        func bool(_ i: Int) -> Bool { return i < args.count ? ((args[i] as? Bool) ?? false) : false }
+
+        switch fn {
+        case "vibrate":
+            UINotificationFeedbackGenerator().notificationOccurred(.warning)
+        case "keepAwake":
+            UIApplication.shared.isIdleTimerDisabled = bool(0)
+        case "setSecure":
+            secure = bool(0)
+        case "copy":
+            UIPasteboard.general.string = str(0)
+        case "askNotify":
+            // No .sound on purpose: the rest timer alert is silent.
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge]) { _, _ in }
+        case "scheduleRest":
+            scheduleRest(endMs: Double(str(0)) ?? 0, text: str(1))
+        case "cancelRest":
+            let c = UNUserNotificationCenter.current()
+            c.removePendingNotificationRequests(withIdentifiers: ["rest"])
+            c.removeDeliveredNotifications(withIdentifiers: ["rest"])
+        case "saveBackup":
+            saveBackup(json: str(0), name: str(1))
+        case "lookupBarcode":
+            lookupBarcode(str(0))
+        case "scanNative":
+            openScanner()
+        default:
+            break
+        }
+    }
+
+    private func js(_ code: String) {
+        web.evaluateJavaScript(code, completionHandler: nil)
+    }
+
+    /// Turns a Swift string into a safe JavaScript string literal.
+    private static func quote(_ s: String) -> String {
+        guard let data = try? JSONSerialization.data(withJSONObject: [s], options: []),
+              let arr = String(data: data, encoding: .utf8), arr.count >= 2 else { return "\"\"" }
+        return String(arr.dropFirst().dropLast())
+    }
+
+    // MARK: Rest timer notification
+
+    private func scheduleRest(endMs: Double, text: String) {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: ["rest"])
+        let seconds = endMs / 1000 - Date().timeIntervalSince1970
+        guard seconds > 1 else { return }
+        let content = UNMutableNotificationContent()
+        content.title = "Rest is over"
+        content.body = text.isEmpty ? "Start your next set" : text
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
+        center.add(UNNotificationRequest(identifier: "rest", content: content, trigger: trigger), withCompletionHandler: nil)
+    }
+
+    // MARK: Backups (Files app > On My iPhone > Spotter > Backups)
+
+    private func saveBackup(json: String, name: String) {
+        DispatchQueue.global(qos: .utility).async {
+            var ok = false
+            do {
+                let fm = FileManager.default
+                let docs = try fm.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+                let dir = docs.appendingPathComponent("Backups", isDirectory: true)
+                try fm.createDirectory(at: dir, withIntermediateDirectories: true, attributes: nil)
+                if let data = json.data(using: .utf8) {
+                    try data.write(to: dir.appendingPathComponent(name), options: .atomic)
+                    let old = try fm.contentsOfDirectory(atPath: dir.path).filter { $0.hasPrefix("spotter-backup-") }.sorted(by: >)
+                    for f in old.dropFirst(7) { try? fm.removeItem(at: dir.appendingPathComponent(f)) }
+                    ok = true
+                }
+            } catch {
+                ok = false
+            }
+            DispatchQueue.main.async {
+                self.js("window.onBackupSaved && onBackupSaved(\(ok), \(WebViewController.quote(name)))")
+            }
+        }
+    }
+
+    // MARK: Barcode lookup (Open Food Facts)
+
+    private func lookupBarcode(_ raw: String) {
+        let code = raw.filter { "0123456789".contains($0) }
+        guard let url = URL(string: "https://world.openfoodfacts.org/api/v2/product/\(code).json?fields=product_name,brands,nutriments,serving_quantity") else { return }
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
+        request.setValue("Spotter/1.4 (iOS; personal gym app)", forHTTPHeaderField: "User-Agent")
+        URLSession.shared.dataTask(with: request) { data, _, _ in
+            let body = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+            DispatchQueue.main.async {
+                self.js("window.onBarcode && onBarcode(\(WebViewController.quote(code)), \(WebViewController.quote(body)))")
+            }
+        }.resume()
+    }
+
+    // MARK: Native barcode scanner
+
+    private func openScanner() {
+        let present = { [weak self] in
+            guard let self = self else { return }
+            let vc = ScannerViewController()
+            vc.modalPresentationStyle = .fullScreen
+            vc.onResult = { [weak self] code in
+                guard let self = self, let code = code else { return }
+                self.js("window.onScanned && onScanned(\(WebViewController.quote(code)))")
+            }
+            self.present(vc, animated: true, completion: nil)
+        }
+        switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .authorized:
+            present()
+        case .notDetermined:
+            AVCaptureDevice.requestAccess(for: .video) { granted in
+                DispatchQueue.main.async {
+                    if granted { present() } else { self.cameraDenied() }
+                }
+            }
+        default:
+            cameraDenied()
+        }
+    }
+
+    private func cameraDenied() {
+        js("window.toast && toast('Allow camera access for Spotter in your iPhone Settings, or type the number.')")
+    }
+
+    // MARK: Hide progress photos in the app switcher
+
+    @objc private func willResign() {
+        guard secure, shield == nil else { return }
+        let blur = UIVisualEffectView(effect: UIBlurEffect(style: .systemMaterial))
+        blur.frame = view.bounds
+        blur.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(blur)
+        shield = blur
+    }
+
+    @objc private func didBecomeActive() {
+        shield?.removeFromSuperview()
+        shield = nil
+    }
+
+    // MARK: Open web links (like Open Food Facts) in Safari
+
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        if let url = navigationAction.request.url, let scheme = url.scheme, scheme == "http" || scheme == "https" {
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            decisionHandler(.cancel)
+            return
+        }
+        decisionHandler(.allow)
+    }
+
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if let url = navigationAction.request.url { UIApplication.shared.open(url, options: [:], completionHandler: nil) }
+        return nil
+    }
+}

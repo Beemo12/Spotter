@@ -1,0 +1,44 @@
+name: Android app
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build APK
+        env:
+          KEYSTORE_B64: ${{ secrets.SPOTTER_KEYSTORE_BASE64 }}
+          SPOTTER_KEYSTORE_PASSWORD: ${{ secrets.SPOTTER_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/spotter.jks"
+            export SPOTTER_KEYSTORE="$RUNNER_TEMP/spotter.jks"
+          fi
+          bash android/build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Spotter-apk
+          path: android/build/Spotter.apk
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" android/build/Spotter.apk --title "Spotter $GITHUB_REF_NAME" --generate-notes

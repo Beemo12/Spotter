@@ -1,0 +1,21 @@
+# Build output
+android/build/
+dist/
+*.apk
+*.aab
+*.idsig
+
+# Signing keys: NEVER commit these
+*.jks
+*.keystore
+*.p12
+
+# Xcode
+ios/build/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+
+# OS
+.DS_Store
+Thumbs.db

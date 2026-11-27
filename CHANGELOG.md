@@ -1,0 +1,63 @@
+# Changelog
+
+## 2.0.2
+- The rest timer now names the right set when warm-up sets come first.
+- First version built from this repository.
+
+## 2.0.1
+- Test sets start empty: you choose the weight you want to check.
+- After a test set with a different weight, Spotter asks if you want to use it for today's working sets.
+
+## 2.0
+- Warm-up sets and test sets. They don't count toward progress, records, XP or strength ranks.
+- "Add as warm-up sets" button on the ramp-up hint.
+
+## 1.9
+- Weekly check-in with a week score out of 100 and one focus for next week. +30 XP.
+- Restore now opens straight to backup files.
+
+## 1.8
+- Pre-workouts: 22 popular products with caffeine per scoop, barcode scanning, EU safety warnings.
+- Pre-workout snack timer and advice on carbs during your workout.
+- Sleep logging.
+- Your review: progress since day one, strength per exercise, and personal insights.
+- Big photo compare with Back and Next.
+- Copy your whole profile for AI feedback.
+- New signing key (one-time reinstall needed).
+
+## 1.7
+- Swap an exercise for the same or a different muscle, with a warning that explains the trade-off.
+- New home screen that shows today's exercises, with small tiles for weight, sleep, cardio and the massage chair.
+
+## 1.6
+- Every muscle group gets trained at least once a week, even with short workouts.
+
+## 1.5
+- Choose exercises per workout, sets per exercise and time per workout.
+
+## 1.4
+- Food gets its own tab.
+
+## 1.3
+- Rest timer notifications with the screen off.
+- Barcode scanner for food, saved meals and automatic daily backups.
+- Private progress photos behind a PIN.
+- Workout calendar and cardio logging.
+
+## 1.2
+- Type any weight, like 4.8 kg on a cable.
+- Music suggestions removed.
+
+## 1.1
+- The science behind every exercise, a "How a workout works" guide, and body check explanations.
+- Bigger food tracker: macros, meals, water, custom foods.
+- Skip or remove exercises and warm-up drills.
+- Levels, XP, badges and the strength map.
+
+## 1.0
+- First Android app.
+
+## Before 1.0 (web app)
+- Plan by weekday, guided Start / Stop sets, silent rest timer.
+- Massage chair timer, notes, daily weigh-ins.
+- Onboarding with goal, schedule, priority muscles, body check and gym equipment.

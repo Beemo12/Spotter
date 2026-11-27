@@ -1,0 +1,187 @@
+package app.spotter.gym;
+
+import android.Manifest;
+import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.res.Configuration;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Vibrator;
+import android.view.View;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import org.json.JSONObject;
+
+/**
+ * Spotter runs as a web app inside a WebView. This activity hosts it and gives it a small
+ * native "Android" bridge for things a web page can't do on its own: notifications, vibration,
+ * keeping the screen on, blocking screenshots, backups to Downloads and barcode lookups.
+ */
+public class MainActivity extends Activity {
+  static boolean visible = false;
+  static final int REQ_FILE = 11, REQ_CAM = 12, REQ_NOTIF = 13;
+  private WebView web;
+  private ValueCallback<Uri[]> fileCb;
+  private PermissionRequest pendingPerm;
+  private boolean askedNotify = false;
+  long restEnd = 0; String restText = "";
+
+  @Override protected void onCreate(Bundle state) {
+    super.onCreate(state);
+    Notify.channels(this);
+    web = new WebView(this);
+    WebSettings s = web.getSettings();
+    s.setJavaScriptEnabled(true);
+    s.setDomStorageEnabled(true);
+    s.setDatabaseEnabled(true);
+    s.setAllowFileAccess(true);
+    s.setMediaPlaybackRequiresUserGesture(false);
+    web.setWebViewClient(new WebViewClient() {
+      @Override public boolean shouldOverrideUrlLoading(WebView v, String url) {
+        if (url.startsWith("file:")) return false;
+        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception e) {}
+        return true;
+      }
+    });
+    web.setWebChromeClient(new WebChromeClient() {
+      @Override public void onPermissionRequest(final PermissionRequest r) {
+        runOnUiThread(new Runnable() { public void run() {
+          if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) r.grant(r.getResources());
+          else { pendingPerm = r; requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_CAM); }
+        }});
+      }
+      @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+        if (fileCb != null) fileCb.onReceiveValue(null);
+        fileCb = cb;
+        try { startActivityForResult(p.createIntent(), REQ_FILE); }
+        catch (Exception e) { fileCb = null; return false; }
+        return true;
+      }
+    });
+    web.addJavascriptInterface(new Bridge(), "Android");
+    setContentView(web);
+    setBars(isDark());
+    if (state != null) web.restoreState(state); else web.loadUrl("file:///android_asset/index.html");
+  }
+
+  @Override protected void onResume() { super.onResume(); visible = true; Notify.cancel(this, Notify.ID_ONGOING); }
+  @Override protected void onPause() {
+    super.onPause(); visible = false;
+    if (restEnd > System.currentTimeMillis()) Notify.ongoing(this, restEnd, restText);
+  }
+  @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
+
+  @Override protected void onActivityResult(int req, int res, Intent data) {
+    super.onActivityResult(req, res, data);
+    if (req == REQ_FILE && fileCb != null) { fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data)); fileCb = null; }
+  }
+
+  @Override public void onRequestPermissionsResult(int req, String[] perms, int[] results) {
+    if (req == REQ_CAM && pendingPerm != null) {
+      if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) pendingPerm.grant(pendingPerm.getResources()); else pendingPerm.deny();
+      pendingPerm = null;
+    }
+  }
+
+  @Override public void onConfigurationChanged(Configuration c) {
+    super.onConfigurationChanged(c);
+    web.evaluateJavascript("window.applyTheme && applyTheme()", null);
+  }
+
+  @Override public void onBackPressed() {
+    web.evaluateJavascript("window.spotterBack ? spotterBack() : false", new ValueCallback<String>() {
+      @Override public void onReceiveValue(String v) { if (!"true".equals(v)) finish(); }
+    });
+  }
+
+  boolean isDark() { return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES; }
+
+  void setBars(boolean dark) {
+    int color = dark ? 0xFF15181B : 0xFFF2F3EF;
+    getWindow().setStatusBarColor(color);
+    getWindow().setNavigationBarColor(color);
+    getWindow().getDecorView().setSystemUiVisibility(dark ? 0 : (View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | 0x10));
+  }
+
+  void js(final String code) { runOnUiThread(new Runnable() { public void run() { web.evaluateJavascript(code, null); } }); }
+
+  /** Methods the web app can call as window.Android.methodName(...). */
+  class Bridge {
+    @JavascriptInterface public void vibrate(int ms) {
+      try { Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE); if (v != null) v.vibrate(ms); } catch (Exception e) {}
+    }
+    @JavascriptInterface public void keepAwake(final boolean on) {
+      runOnUiThread(new Runnable() { public void run() {
+        if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+      }});
+    }
+    @JavascriptInterface public void setSecure(final boolean on) {
+      runOnUiThread(new Runnable() { public void run() {
+        if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+      }});
+    }
+    @JavascriptInterface public boolean isDark() { return MainActivity.this.isDark(); }
+    @JavascriptInterface public void setBars(final boolean dark) {
+      runOnUiThread(new Runnable() { public void run() { MainActivity.this.setBars(dark); } });
+    }
+    @JavascriptInterface public void copy(String text) {
+      ClipboardManager c = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+      if (c != null) c.setPrimaryClip(ClipData.newPlainText("Spotter", text));
+    }
+    @JavascriptInterface public void askNotify() {
+      if (askedNotify || Build.VERSION.SDK_INT < 33) return;
+      askedNotify = true;
+      if (checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
+        requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_NOTIF);
+    }
+    @JavascriptInterface public void scheduleRest(String end, String text) {
+      try { restEnd = Long.parseLong(end); } catch (Exception e) { return; }
+      restText = text == null ? "" : text;
+      Notify.schedule(MainActivity.this, restEnd, restText);
+    }
+    @JavascriptInterface public void cancelRest() {
+      restEnd = 0;
+      Notify.cancelAlarm(MainActivity.this);
+      Notify.cancel(MainActivity.this, Notify.ID_ONGOING);
+    }
+    @JavascriptInterface public void saveBackup(final String json, final String name) {
+      new Thread(new Runnable() { public void run() {
+        boolean ok = Backup.save(MainActivity.this, name, json);
+        js("window.onBackupSaved && onBackupSaved(" + ok + "," + JSONObject.quote(name) + ")");
+      }}).start();
+    }
+    @JavascriptInterface public void lookupBarcode(final String raw) {
+      final String code = raw == null ? "" : raw.replaceAll("[^0-9]", "");
+      new Thread(new Runnable() { public void run() {
+        String body = "";
+        try {
+          URL u = new URL("https://world.openfoodfacts.org/api/v2/product/" + code + ".json?fields=product_name,brands,nutriments,serving_quantity");
+          HttpURLConnection c = (HttpURLConnection) u.openConnection();
+          c.setConnectTimeout(10000); c.setReadTimeout(10000);
+          c.setRequestProperty("User-Agent", "Spotter/2.0 (Android; personal gym app)");
+          BufferedReader r = new BufferedReader(new InputStreamReader(c.getResponseCode() < 400 ? c.getInputStream() : c.getErrorStream(), "UTF-8"));
+          StringBuilder sb = new StringBuilder(); String line;
+          while ((line = r.readLine()) != null) sb.append(line);
+          r.close(); body = sb.toString();
+        } catch (Exception e) { body = ""; }
+        js("window.onBarcode && onBarcode(" + JSONObject.quote(code) + "," + JSONObject.quote(body) + ")");
+      }}).start();
+    }
+  }
+}
