@@ -68,7 +68,25 @@ Warm-up and test sets are stored separately and never touch these numbers.
 3. **Exercise choice:** for each pattern, Spotter picks the first exercise that your gym has, that isn't on your body check's avoid list, and that isn't already in that workout. Beginners get machines before barbells.
 4. **Sets, reps and rest** depend on the role (main lift or accessory), your goal and experience. Priority muscles get an extra set and go first.
 5. **Trimming:** if a workout is too long for your time, or has more exercises than you allow, Spotter removes exercises in this order: not a priority muscle → a muscle that already has another exercise that day → extras before big lifts.
-6. **Week balancing:** if a muscle group was cut from every day of the week, it's swapped back in on a fitting day, in place of an accessory for a muscle that's trained more than once that week. Main lifts are never swapped out.
+6. **Week balancing:** every muscle part that needs its own exercise must appear at least once a week. If trimming cut it everywhere, Spotter brings it back, or adds a new exercise for it, in place of an exercise for a part that's already trained elsewhere that week. Every day keeps at least one big lift, and priority muscles are only touched when they're trained twice.
+7. **Top-up:** a muscle part just below its weekly minimum gets an extra set on its exercise, up to 4 sets.
+
+## Muscle parts and weekly sets
+
+Every exercise has a main muscle part and helper muscles. Bench press, for example, trains mid chest (1 set) with help from the front delts and triceps (½ set each). Weekly volume is counted that way, which is how training research usually counts sets.
+
+| Muscle | Parts |
+|---|---|
+| Chest | Upper chest, mid chest |
+| Shoulders | Front delts, side delts, rear delts |
+| Back | Lats, upper back, traps, lower back |
+| Arms | Biceps, triceps, forearms |
+| Legs | Quads, hamstrings, glutes, inner thighs, calves |
+| Core | Abs, obliques |
+
+Fourteen of these need their own exercise every week: upper and mid chest, side and rear delts, lats, upper back, traps, biceps, triceps, quads, hamstrings, glutes, calves and abs. Front delts, lower back, forearms, inner thighs and obliques get enough work from other exercises.
+
+Targets: a whole muscle aims for 10–20 hard sets a week (6–20 on a cut). Muscles split into parts share that, so upper chest and mid chest each aim for half.
 
 ## Strength ranks
 

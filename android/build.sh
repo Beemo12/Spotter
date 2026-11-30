@@ -19,7 +19,8 @@ rm -rf "$OUT" && mkdir -p "$OUT/obj" "$OUT/assets"
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
 if [ -n "$SDK" ] && [ -d "$SDK/build-tools" ]; then
   BT=$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)
-  JAR=$(ls -d "$SDK"/platforms/android-* | sort -V | tail -1)/android.jar
+  PLAT="$SDK/platforms/android-34"; [ -d "$PLAT" ] || PLAT=$(ls -d "$SDK"/platforms/android-[0-9]* | sort -V | tail -1)
+  JAR="$PLAT/android.jar"
   AAPT="$BT/aapt"; ZIPALIGN="$BT/zipalign"; APKSIGNER="$BT/apksigner"; D8="$BT/d8"
 else
   JAR=/usr/lib/android-sdk/platforms/android-23/android.jar

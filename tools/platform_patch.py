@@ -34,6 +34,7 @@ def patch(html, mode):
   if (window.Android) try { Android.setBars(t === 'dark'); } catch(e) {}
 }
 window.spotterBack = function(){
+  if (UI.story){ closeStory(); return true; }
   if (UI.sheet){ closeSheet(); render(); return true; }
   if (UI.wiz && UI.wiz.i > (UI.wiz.edit ? 1 : 0)){ ACT.wzback(); return true; }
   if (UI.wiz && UI.wiz.edit){ UI.wiz = null; render(); return true; }

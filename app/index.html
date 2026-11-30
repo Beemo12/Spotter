@@ -400,6 +400,50 @@ button.n{border:0;padding:0;font-family:var(--display);cursor:pointer}
 .set.xset .num{border-style:dashed}
 .set.xset.done .n{box-shadow:inset 0 0 0 2px var(--green)}
 .link.inl{padding:0;min-height:0;display:inline}
+/* v11: weekly wrapped */
+#story{position:fixed;inset:0;z-index:80;display:none}
+#story.on{display:block}
+.st-card{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:calc(70px + env(safe-area-inset-top,0px)) 28px calc(48px + env(safe-area-inset-bottom,0px));cursor:pointer;user-select:none;-webkit-user-select:none}
+.st-inner{position:relative;z-index:1;max-width:520px;width:100%;margin:0 auto}
+.st-blob{position:absolute;border-radius:50%;opacity:.35;pointer-events:none}
+.st-bars{position:absolute;z-index:2;top:calc(14px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;gap:4px;max-width:560px;margin:0 auto}
+.st-bars i{flex:1;height:4px;border-radius:2px;background:currentColor;opacity:.3}
+.st-bars i.done,.st-bars i.cur{opacity:.95}
+.st-close{position:absolute;z-index:3;top:calc(28px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border:0;background:transparent;font-size:22px;cursor:pointer}
+.st-kick{font-size:19px;font-weight:700;opacity:.85;margin:0 0 6px}
+.st-big{font:700 clamp(76px,22vw,150px)/.86 var(--display);margin:0 0 6px;overflow-wrap:normal;word-break:normal;hyphens:none}
+.st-title{font-size:clamp(60px,16.5vw,120px)}
+.st-mid{font:700 clamp(36px,10vw,58px)/.95 var(--display);margin:0 0 14px}
+.st-text{font-size:19px;line-height:1.45;margin:8px 0 0;max-width:32ch}
+.st-list{margin-top:18px;display:grid;gap:8px}
+.st-list div{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.14);border-radius:12px;padding:10px 14px;font-size:16px}
+.st-btn{margin-top:22px;border:0;border-radius:999px;padding:14px 22px;font-weight:700;font-size:16px;background:#fff;color:#0E1B33;cursor:pointer}
+.st-hint{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:13px;opacity:.6;margin:0}
+.st-ring{width:150px;height:150px}
+.st-ring circle:first-child{stroke:rgba(255,255,255,.25)}
+.st-ring text{fill:#fff}
+.st-bars-m{display:grid;gap:8px;margin-top:8px}
+.st-bars-m div{display:grid;grid-template-columns:92px 1fr 28px;gap:10px;align-items:center;font-size:15px}
+.st-bars-m b{text-align:right}
+.st-track{position:relative;height:12px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden}
+.st-track .zone{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.2)}
+.st-track .fill{position:absolute;left:0;top:2px;bottom:2px;border-radius:4px;background:#7FE3A8}
+.st-bars-m .low .fill{background:#FF8A8A}
+.st-bars-m .low span:first-child,.st-bars-m .low b{color:#FFB3B3}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.rise{animation:none}}
+.mrow2{display:grid;grid-template-columns:92px 1fr 30px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.mrow2 b{text-align:right}
+.mrow2.low span:first-child,.mrow2.low b{color:var(--red)}
+.mrow2.low .bar i{background:var(--red)}
+.cmp-row{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.cmp-row b{font-size:13px;white-space:nowrap}
+.cmp-row.up b{color:var(--green)}
+.cmp-row.down b{color:var(--red)}
+.cmp-row.same b,.cmp-row.new b{color:var(--muted)}
+.cmp-ex summary{align-items:center}
 </style>
 </head>
 <body>
@@ -620,15 +664,15 @@ const ISSUE_PREF = {
 const TPL = {
   FA:{k:'full',s:[['squat',1,'main'],['hpush',1,'main'],['hpull',1,'main'],['hamiso',2,'acc'],['latraise',2,'acc'],['bi',2,'acc'],['tri2',2,'acc'],['core',3,'acc']]},
   FB:{k:'full',s:[['hinge',1,'main'],['ipush',1,'main'],['vpull',1,'main'],['lunge',2,'acc'],['reardelt',2,'acc'],['bi2',2,'acc'],['tri',2,'acc'],['calf',3,'acc']]},
-  FC:{k:'full',s:[['legpress',1,'main'],['hpushB',1,'main'],['hpull2',1,'main'],['glute',2,'acc'],['latraise',2,'acc'],['bi3',2,'acc'],['tri3',2,'acc'],['core2',3,'acc']]},
+  FC:{k:'full',s:[['legpress',1,'main'],['hpushB',1,'main'],['hpull2',1,'main'],['glute',2,'acc'],['latraise',2,'acc'],['bi3',2,'acc'],['tri3',2,'acc'],['core2',3,'acc'],['traps',3,'acc']]},
   UA:{k:'upper',s:[['hpush',1,'main'],['hpull',1,'main'],['vpull',1,'main'],['ipush',2,'acc'],['latraise',2,'acc'],['bi',2,'acc'],['tri2',2,'acc'],['reardelt',3,'acc']]},
-  UB:{k:'upper',s:[['vpull2',1,'main'],['ipush',1,'main'],['hpull2',1,'main'],['vpush',2,'acc'],['chestiso',2,'acc'],['bi2',2,'acc'],['tri',2,'acc'],['latraise',3,'acc']]},
+  UB:{k:'upper',s:[['vpull2',1,'main'],['ipush',1,'main'],['hpull2',1,'main'],['vpush',2,'acc'],['chestiso',2,'acc'],['bi2',2,'acc'],['tri',2,'acc'],['latraise',3,'acc'],['traps',3,'acc']]},
   LA:{k:'lower',s:[['squat',1,'main'],['hinge',1,'main'],['quadiso',2,'acc'],['hamiso',2,'acc'],['calf',2,'acc'],['core',3,'acc']]},
   LB:{k:'lower',s:[['glute',1,'main'],['legpress',1,'main'],['lunge',2,'acc'],['hamiso',2,'acc'],['calf',2,'acc'],['abd',3,'acc'],['core2',3,'acc']]},
   PA:{k:'push',s:[['hpush',1,'main'],['vpush',1,'main'],['ipush',2,'acc'],['chestiso',2,'acc'],['latraise',2,'acc'],['tri2',2,'acc'],['tri',3,'acc']]},
-  PB:{k:'push',s:[['vpush',1,'main'],['ipush',1,'main'],['hpushB',2,'acc'],['latraise',2,'acc'],['tri3',2,'acc'],['tri2',2,'acc'],['chestiso',3,'acc']]},
+  PB:{k:'push',s:[['vpush',1,'main'],['ipush',1,'main'],['hpushB',2,'acc'],['latraise',2,'acc'],['tri3',2,'acc'],['tri2',2,'acc'],['chestiso',3,'acc'],['reardelt',3,'acc']]},
   QA:{k:'pull',s:[['vpull',1,'main'],['hpull',1,'main'],['latiso',2,'acc'],['reardelt',2,'acc'],['bi',2,'acc'],['bi2',2,'acc'],['traps',3,'acc']]},
-  QB:{k:'pull',s:[['hpull2',1,'main'],['vpull2',1,'main'],['latiso',2,'acc'],['reardelt',2,'acc'],['bi3',2,'acc'],['bi2',2,'acc']]},
+  QB:{k:'pull',s:[['hpull2',1,'main'],['vpull2',1,'main'],['latiso',2,'acc'],['reardelt',2,'acc'],['bi3',2,'acc'],['bi2',2,'acc'],['traps',3,'acc']]},
   AR:{k:'arms',s:[['bi',1,'main'],['tri',1,'main'],['latraise',1,'acc'],['bi2',2,'acc'],['tri2',2,'acc'],['reardelt',2,'acc'],['bi3',3,'acc'],['tri3',3,'acc']]}
 };
 const SPLITS = {
@@ -824,25 +868,25 @@ function buildWorkout(key, name, i){
   return {id:key + i, key, name, k, slots:out, cut};
 }
 const GRP = m => ({traps:'shoulders', adductors:'quads'}[m] || m);
-const WEEK_GROUPS = ['chest','back','shoulders','biceps','triceps','quads','hamstrings','glutes','calves','core'];
+const WEEK_GROUPS = ['chestU','chestM','delt_s','delt_r','lats','upperback','traps','biceps','triceps','quads','hams','glutes','calves','abs'];
 // When a workout is too long: keep priority muscles, drop a muscle's second exercise before a muscle's only one,
 // and drop extras before big lifts.
 function dropIndex(out, force){
-  const cnt = {}; out.forEach(s => { const g = GRP(EXM[s.ex].m); cnt[g] = (cnt[g] || 0) + 1; });
-  const c = out.map((s, j) => ({j, f:s.f ? 1 : 0, dup:cnt[GRP(EXM[s.ex].m)] > 1 ? 1 : 0, pr:s.pr}))
-    .filter(x => force || (!x.f && (x.pr >= 2 || x.dup)))
-    .sort((a, b) => (a.f - b.f) || (b.dup - a.dup) || (b.pr - a.pr) || (b.j - a.j));
+  const cnt = {}; out.forEach(s => { const g = MG(s.ex); cnt[g] = (cnt[g] || 0) + 1; });
+  const c = out.map((s, j) => ({j, f:s.f ? 1 : 0, dup:cnt[MG(s.ex)] > 1 ? 1 : 0, req:WEEK_GROUPS.includes(MG(s.ex)) ? 1 : 0, pr:s.pr}))
+    .filter(x => force || (!x.f && (x.pr >= 2 || x.dup || !x.req)))
+    .sort((a, b) => (a.f - b.f) || (b.dup - a.dup) || (a.req - b.req) || (b.pr - a.pr) || (b.j - a.j));
   return c.length ? c[0].j : -1;
 }
-function weekCover(ws){ const c = {}; ws.forEach(w => w.slots.forEach(s => { const g = GRP(EXM[s.ex].m); c[g] = (c[g] || 0) + 1; })); return c; }
+function weekCover(ws){ const c = {}; ws.forEach(w => w.slots.forEach(s => { const g = MG(s.ex); c[g] = (c[g] || 0) + 1; })); return c; }
 // Make sure every muscle group is trained at least once a week: if trimming cut a muscle from every day,
 // swap it back in on a fitting day in place of a muscle that is already trained elsewhere that week.
 function balanceWeek(ws){
   WEEK_GROUPS.forEach(g => {
     const c = weekCover(ws); if (c[g]) return;
     for (const w of ws){
-      const ci = (w.cut || []).findIndex(s => GRP(EXM[s.ex].m) === g); if (ci < 0) continue;
-      const out = w.slots.map((s, j) => ({s, j, n:c[GRP(EXM[s.ex].m)] || 0})).filter(x => x.n > 1 && x.s.role !== 'main')
+      const ci = (w.cut || []).findIndex(s => MG(s.ex) === g); if (ci < 0) continue;
+      const out = w.slots.map((s, j) => ({s, j, n:c[MG(s.ex)] || 0})).filter(x => x.n > 1 && x.s.role !== 'main')
         .sort((a, b) => ((a.s.f ? 1 : 0) - (b.s.f ? 1 : 0)) || (b.s.pr - a.s.pr) || (b.n - a.n) || (b.j - a.j))[0];
       if (!out) continue;
       const add = w.cut.splice(ci, 1)[0];
@@ -857,7 +901,7 @@ function makeProgram(){
   const sp = SPLITS[splitKey(P())];
   const ws = sp.w.map(([k, n], i) => buildWorkout(k, n, i));
   balanceWeek(ws);
-  return {name:sp.n, workouts:ws, next:0, built:Date.now(), v:2};
+  return {name:sp.n, workouts:ws, next:0, built:Date.now(), v:3};
 }
 function buildProgram(){
   const prevNext = S.program ? S.program.next : 0;
@@ -1091,7 +1135,7 @@ function vPlan(){
   if (UI.planOpen === undefined){ const f = wk.find(o => o.type === 'plan'); UI.planOpen = f ? f.k : null; }
   let h = `<h1 class="pagetitle">Your week</h1>`;
   const total = pg.workouts.length ? Math.round(pg.workouts.reduce((a, w) => a + w.slots.reduce((b, s) => b + s.sets, 0), 0) / pg.workouts.length) : 0;
-  h += `<section class="card"><h3>Workout size</h3><p class="small muted">Right now: about ${total} sets per workout.</p>${(() => { const cov = weekCover(pg.workouts), miss = WEEK_GROUPS.filter(g => !cov[g]); return `<p class="small mt">${miss.length ? `Not trained this week: ${andList(miss)}. Choose more exercises to fit them in.` : '✓ Every muscle group gets trained at least once a week.'}</p>`; })()}
+  h += `<section class="card"><h3>Workout size</h3><p class="small muted">Right now: about ${total} sets per workout.</p>${(() => { const cov = weekCover(pg.workouts), miss = WEEK_GROUPS.filter(g => !cov[g]); return `<p class="small mt">${miss.length ? `Not trained this week: ${andList(miss.map(g => GN(g).toLowerCase()))}. Choose more exercises per workout to fit them in.` : `✓ All ${WEEK_GROUPS.length} muscle parts get their own exercise every week.${(() => { const f = planFrac(pg.workouts), lo = WEEK_GROUPS.filter(g => f[g] < partMin(g)); return lo.length ? `</p><p class="small" style="color:var(--red)">Not enough sets for ${andList(lo.map(g => GN(g).toLowerCase()))} to grow${prof.goal === 'fatloss' ? ' or keep muscle on your cut' : ''}. Choose 5 exercises or More sets.` : ' Every one gets enough sets.'; })()}`}</p>`; })()}
     <p class="small mt"><b>Exercises per workout</b></p><div class="chips mt">${[0,3,4,5,6,7].map(n => `<button class="chip" aria-pressed="${(prof.maxEx || 0) === n}" data-a="wsize" data-k="maxEx" data-v="${n}">${n || 'Auto'}</button>`).join('')}</div>
     <p class="small mt"><b>Sets per exercise</b></p><div class="chips mt">${[['light','Fewer'],['normal','Normal'],['more','More']].map(([v, l]) => `<button class="chip" aria-pressed="${(prof.volume || 'normal') === v}" data-a="wsize" data-k="volume" data-v="${v}">${l}</button>`).join('')}</div>
     <p class="small mt"><b>Time per workout</b></p><div class="chips mt">${[45,60,75,90].map(n => `<button class="chip" aria-pressed="${prof.minutes === n}" data-a="wsize" data-k="minutes" data-v="${n}">${n} min</button>`).join('')}</div>
@@ -1146,15 +1190,11 @@ function vProgress(){
   const week = S.sessions.filter(s => s.date >= wk), month = S.sessions.filter(s => s.date >= mo);
   let h = `<h1 class="pagetitle">Progress</h1><div class="stats"><div class="stat"><b>${week.length}</b><span>Last 7 days</span></div><div class="stat"><b>${month.length}</b><span>Last 30 days</span></div><div class="stat"><b>${S.sessions.length}</b><span>All time</span></div></div>`;
   h += `<h2>Calendar</h2>` + calendarHTML() + cardioWeekHTML() + photosCard();
-  // weekly sets per muscle
-  const cnt = {}; Object.keys(MUS).forEach(m => cnt[m] = 0);
-  week.forEach(s => s.ex.forEach(x => { const e = EXM[x.ex]; if (e) cnt[e.m] += x.sets.length; }));
-  h += `<h2>Hard sets this week</h2><p class="note">Most people grow well on about 10–20 hard sets per muscle per week. The shaded part of each bar is that zone.</p><div class="card">`;
-  ['chest','back','shoulders','biceps','triceps','quads','hamstrings','glutes','calves','core'].forEach(m => {
-    const v = cnt[m] + (m === 'shoulders' ? cnt.traps : 0) + (m === 'quads' ? 0 : 0);
-    h += `<div class="mrow"><span>${MUS[m]}</span><span class="bar"><span class="zone"></span><i style="width:${Math.min(100, v / 20 * 100)}%"></i></span><span>${v}</span></div>`;
-  });
-  h += `</div>`;
+  // weekly sets per muscle part (main muscle = 1 set, helper muscles = half a set)
+  { const m = fracSets(week), mn = P().goal === 'fatloss' ? 6 : 10;
+    h += `<h2>Sets this week</h2><p class="note">Per muscle part, last 7 days. The main muscle of an exercise counts as 1 set, helper muscles as half. The shaded part is the sweet spot: whole muscles aim for ${mn}–20 sets, and muscles split into parts (chest, delts, back) share that.</p><div class="card">`;
+    showGroups(m).forEach(g => { const v = m[g], low = WEEK_GROUPS.includes(g) && v < partMin(g); h += `<div class="mrow2 ${low ? 'low' : ''}"><span>${GN(g)}</span><span class="bar"><span class="zone" style="left:${partMin(g) / 24 * 100}%;right:auto;width:${(partMax(g) - partMin(g)) / 24 * 100}%"></span><i style="width:${Math.min(100, v / 24 * 100)}%"></i></span><b>${halfs(v)}</b></div>`; });
+    h += `</div>`; }
   // body weight
   const bw = [...S.bw].sort((a, b) => a.d < b.d ? -1 : 1);
   h += `<h2>Body weight</h2><div class="card">${chart(bw.map(b => ({y:b.kg})), 'kg', 'Body weight over time')}<p class="note">Log your weight on the Today screen.</p></div>`;
@@ -1926,7 +1966,7 @@ function bodySVG(sm){
 const MNAME = {chest:'Chest', shoulders:'Shoulders', back:'Back', biceps:'Biceps', triceps:'Triceps', core:'Core', quads:'Quads', hamstrings:'Hamstrings', glutes:'Glutes', calves:'Calves'};
 function muscleRow(m, v){
   const t = tierOf(v.ratio);
-  return `<button class="navrow" data-a="muscle" data-m="${m}"><span>${MNAME[m]}<small>Best: ${esc(EXM[v.id].n)}</small></span><span class="tierpill" style="background:${t.c}">${t.n}</span></button>`;
+  return `<button class="navrow" data-a="muscle" data-m="${m}"><span>${GN(m)}<small>Best: ${esc(EXM[v.id].n)}</small></span><span class="tierpill" style="background:${t.c}">${t.n}</span></button>`;
 }
 
 /* ---------- views: profile ---------- */
@@ -1943,7 +1983,7 @@ function vProfile(){
     h += `<h2>Strongest</h2>` + tested.slice(0, n).map(m => muscleRow(m, sm[m])).join('');
     if (tested.length > 1) h += `<h2>Needs work</h2>` + tested.slice(-Math.min(3, tested.length - n)).reverse().map(m => muscleRow(m, sm[m])).join('');
   } else h += `<p class="note">Finish a workout and your muscles get their first colours.</p>`;
-  if (untested.length) h += `<p class="note">Not tested yet: ${andList(untested.map(m => MNAME[m].toLowerCase()))}.</p>`;
+  if (untested.length) h += `<p class="note">Not tested yet: ${andList(untested.map(m => GN(m).toLowerCase()))}.</p>`;
   h += `<p class="note">Ratings compare your best lifts with typical standards for your body weight (${fmtKg(p.weight)} kg), height (${p.height} cm), age (${p.age}) and sex. Height is used to separate muscle from extra body weight. They’re estimates, for fun and motivation.</p>`;
   const ach = achievements(sm);
   h += `<h2>Badges</h2><p class="muted small">${ach.filter(a => a[2]).length} of ${ach.length} earned</p><div class="achgrid">${ach.map(([n, d, ok]) => `<div class="ach ${ok ? 'on' : ''}"><span class="achicon" aria-hidden="true">${ok ? '★' : '☆'}</span><b>${n}</b><small>${d}</small></div>`).join('')}</div>`;
@@ -2076,7 +2116,7 @@ const SHEETS = {
   addex: s => `<h2>Add an exercise</h2><input class="t" type="search" placeholder="Search exercises" data-in="aq" value="${esc(UI.aq || '')}" aria-label="Search exercises"><div id="aqres" class="mt">${addexList(s.wi)}</div><button class="btn block mt" data-a="sclose">Cancel</button>`,
   muscle: s => {
     const sm = strengthMap(), v = sm[s.m];
-    let h = `<h2>${MNAME[s.m]}</h2>`;
+    let h = `<h2>${GN(s.m)}</h2>`;
     if (!v){
       const ids = [...new Set(S.program.workouts.flatMap(w => w.slots.map(x => x.ex)))].filter(id => M_OF(EXM[id].m) === s.m && stdFor(id) != null);
       return h + `<p>Not tested yet. Log ${ids.length ? andList(ids.slice(0, 3).map(id => EXM[id].n)) : 'an exercise for this muscle'} to get your first rating.</p><button class="btn block mt" data-a="sclose">Close</button>`;
@@ -2529,7 +2569,7 @@ function dataSectionExtra(){
 
 /* ---------- swapping, with a warning for a different muscle ---------- */
 function applySwap(s, id){
-  const e = EXM[id], diff = GRP(EXM[s.ex].m) !== GRP(e.m);
+  const e = EXM[id], diff = MG(s.ex) !== MG(e.id);
   const applySlot = slot => { slot.ex = id; slot.rep = repsFor(e, slot.role); slot.rest = restFor(e, slot.role); if (diff){ slot.p = 'custom'; slot.f = false; } };
   if (s.ctx === 'active'){
     const x = S.active.ex[s.ei]; applySlot(x); x.sets.forEach(st => { st.w = ''; st.r = ''; st.done = false; });
@@ -2540,37 +2580,37 @@ function applySwap(s, id){
 const swapRow = id => `<button class="libitem" data-a="swappick" data-id="${id}"><span><b>${esc(EXM[id].n)}</b><small>${MUS[EXM[id].m]}, ${EQN[EXM[id].eq]}</small></span></button>`;
 Object.assign(SHEETS, {
   swap: s => {
-    const cur = EXM[s.ex], g = GRP(cur.m), mode = UI.swapMode || 'same';
-    let h = `<h2>Swap ${esc(cur.n)}</h2><div class="chips"><button class="chip" aria-pressed="${mode === 'same'}" data-a="swapmode" data-v="same">Same muscle: ${MNAME[g].toLowerCase()}</button><button class="chip" aria-pressed="${mode === 'other'}" data-a="swapmode" data-v="other">Different muscle</button></div>`;
+    const cur = EXM[s.ex], g = MG(cur.id), mode = UI.swapMode || 'same';
+    let h = `<h2>Swap ${esc(cur.n)}</h2><div class="chips"><button class="chip" aria-pressed="${mode === 'same'}" data-a="swapmode" data-v="same">Same muscle: ${GN(g).toLowerCase()}</button><button class="chip" aria-pressed="${mode === 'other'}" data-a="swapmode" data-v="other">Different muscle</button></div>`;
     if (s.ctx === 'active') h += `<div class="tog"><span>Also change it in my plan</span>${sw(UI.swapKeep, 'swapkeep')}</div>`;
     if (mode === 'same'){
       const alts = altsFor(s.ex, s.p);
       h += alts.length ? alts.map(swapRow).join('') : '<p class="note">No other exercises for this muscle with your equipment.</p>';
     } else {
       const og = UI.swapGroup;
-      h += `<p class="small muted mt">Which muscle do you want to train instead?</p><div class="chips mt">${WEEK_GROUPS.filter(x => x !== g).map(x => `<button class="chip" aria-pressed="${og === x}" data-a="swapgroup" data-v="${x}">${MNAME[x]}</button>`).join('')}</div>`;
-      if (og){ const list = EXL.filter(e => okEx(e) && GRP(e.m) === og && e.id !== s.ex).map(e => e.id); h += `<div class="mt">${list.map(swapRow).join('') || '<p class="note">No exercises for this muscle with your equipment.</p>'}</div>`; }
+      h += `<p class="small muted mt">Which muscle do you want to train instead?</p><div class="chips mt">${SUB_ORDER.filter(x => x !== g).map(x => `<button class="chip" aria-pressed="${og === x}" data-a="swapgroup" data-v="${x}">${GN(x)}</button>`).join('')}</div>`;
+      if (og){ const list = EXL.filter(e => okEx(e) && MG(e.id) === og && e.id !== s.ex).map(e => e.id); h += `<div class="mt">${list.map(swapRow).join('') || '<p class="note">No exercises for this muscle with your equipment.</p>'}</div>`; }
     }
     return h + `<button class="btn block mt" data-a="sclose">Cancel</button>`;
   },
   swapwarn: () => {
     const {ctx, id} = UI.swapPending, oldE = EXM[ctx.ex], newE = EXM[id];
-    const from = GRP(oldE.m), to = GRP(newE.m), inPlan = ctx.ctx === 'plan' || UI.swapKeep;
+    const from = MG(oldE.id), to = MG(newE.id), inPlan = ctx.ctx === 'plan' || UI.swapKeep;
     const cov = weekCover(S.program.workouts), w = S.program.workouts[ctx.ctx === 'plan' ? ctx.wi : S.active.wi];
     const pts = []; const left = (cov[from] || 0) - (inPlan ? 1 : 0);
     const times = n => n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`;
     if (inPlan){
-      if (left <= 0) pts.push(`<b>Your ${MNAME[from].toLowerCase()} won’t be trained at all</b> in your week anymore. Muscles you don’t train don’t grow, and slowly get weaker.`);
-      else if (left === 1) pts.push(`Your ${MNAME[from].toLowerCase()} get trained only once a week instead of twice. Muscles tend to grow best when you train them about twice a week.`);
-      else pts.push(`Your ${MNAME[from].toLowerCase()} get trained ${times(left)} a week instead of ${times(left + 1)}.`);
+      if (left <= 0) pts.push(`<b>Your ${GN(from).toLowerCase()} won’t be trained at all</b> in your week anymore. Muscles you don’t train don’t grow, and slowly get weaker.`);
+      else if (left === 1) pts.push(`Your ${GN(from).toLowerCase()} get trained only once a week instead of twice. Muscles tend to grow best when you train them about twice a week.`);
+      else pts.push(`Your ${GN(from).toLowerCase()} get trained ${times(left)} a week instead of ${times(left + 1)}.`);
     }
-    else pts.push(`Your ${MNAME[from].toLowerCase()} miss out today, so they get one less workout this week.`);
+    else pts.push(`Your ${GN(from).toLowerCase()} miss out today, so they get one less workout this week.`);
     const tN = cov[to] || 0;
-    if (tN >= 2) pts.push(`Your ${MNAME[to].toLowerCase()} are already trained ${times(tN)} a week. Extra work for a muscle that already gets plenty adds fatigue without much extra growth.`);
+    if (tN >= 2) pts.push(`Your ${GN(to).toLowerCase()} are already trained ${times(tN)} a week. Extra work for a muscle that already gets plenty adds fatigue without much extra growth.`);
     const legs = ['quads','hamstrings','glutes','calves'];
-    if (w && ((['upper','push','pull','arms'].includes(w.k) && legs.includes(to)) || (w.k === 'lower' && !legs.includes(to) && to !== 'core'))) pts.push(`${wTitle(w)} days are meant for other muscles. A ${MNAME[to].toLowerCase()} exercise fits better on another day of your week.`);
+    if (w && ((['upper','push','pull','arms'].includes(w.k) && legs.includes(to)) || (w.k === 'lower' && !legs.includes(to) && to !== 'core'))) pts.push(`${wTitle(w)} days are meant for other muscles. A ${GN(to).toLowerCase()} exercise fits better on another day of your week.`);
     pts.push('Spotter plans your week so every muscle gets enough work. Swapping for the same muscle keeps that balance.');
-    return `<h2>Are you sure?</h2><p>You’re swapping <b>${esc(oldE.n)}</b> (${MNAME[from].toLowerCase()}) for <b>${esc(newE.n)}</b> (${MNAME[to].toLowerCase()}). That’s not ideal, because:</p><ul>${pts.map(p => `<li>${p}</li>`).join('')}</ul><button class="btn primary block mt" data-a="swapback">Pick a ${MNAME[from].toLowerCase()} exercise instead</button><button class="btn danger block mt" data-a="swapconfirm">Swap anyway</button>`;
+    return `<h2>Are you sure?</h2><p>You’re swapping <b>${esc(oldE.n)}</b> (${GN(from).toLowerCase()}) for <b>${esc(newE.n)}</b> (${GN(to).toLowerCase()}). That’s not ideal, because:</p><ul>${pts.map(p => `<li>${p}</li>`).join('')}</ul><button class="btn primary block mt" data-a="swapback">Pick a ${GN(from).toLowerCase()} exercise instead</button><button class="btn danger block mt" data-a="swapconfirm">Swap anyway</button>`;
   },
   weigh: () => {
     const today = S.bw.find(b => b.d === dkey());
@@ -2584,7 +2624,7 @@ Object.assign(ACT, {
   swapgroup: t => { UI.swapGroup = t.dataset.v; renderSheet(); },
   swappick: t => {
     const s = UI.sheet, id = t.dataset.id;
-    if (GRP(EXM[s.ex].m) === GRP(EXM[id].m)){ applySwap(s, id); return; }
+    if (MG(s.ex) === MG(id)){ applySwap(s, id); return; }
     UI.swapPending = {ctx:s, id}; openSheet({type:'swapwarn'});
   },
   swapconfirm: () => { const p = UI.swapPending; UI.swapPending = null; applySwap(p.ctx, p.id); },
@@ -2811,7 +2851,7 @@ function aiExport(){
   S.program.workouts.forEach(w => add(`- ${wTitle(w)}: ${w.slots.map(s => `${EXM[s.ex].n} ${s.sets}×${s.rep[0]}–${s.rep[1]}`).join(', ')}`));
   add('');
   add('## Strength ratings (best estimated 1RM vs. standards for my body weight, age and sex)');
-  BODY_M.forEach(m => add(`- ${MNAME[m]}: ${sm[m] ? `${tierOf(sm[m].ratio).n} (${Math.round(sm[m].ratio * 100)}% of an intermediate standard; best lift ${EXM[sm[m].id].n}, est. 1RM ${fmtKg(Math.round(sm[m].score))} kg)` : 'not tested'}`));
+  BODY_M.forEach(m => add(`- ${GN(m)}: ${sm[m] ? `${tierOf(sm[m].ratio).n} (${Math.round(sm[m].ratio * 100)}% of an intermediate standard; best lift ${EXM[sm[m].id].n}, est. 1RM ${fmtKg(Math.round(sm[m].score))} kg)` : 'not tested'}`));
   add('');
   add('## Progress per exercise (first time → latest, best set)');
   const prog = exProgress();
@@ -3038,7 +3078,7 @@ function weekStats(wk){
     const ch = (now / prev - 1) * 100;
     if (ch > 1){ up++; moved.push([x.ex, ch]); } else if (ch < -1){ down++; moved.push([x.ex, ch]); } else same++;
   }));
-  const groups = new Set(ses.flatMap(s => s.ex.map(x => EXM[x.ex] ? GRP(EXM[x.ex].m) : null)).filter(Boolean));
+  const groups = new Set(ses.flatMap(s => s.ex.map(x => EXM[x.ex] ? MG(x.ex) : null)).filter(Boolean));
   const missing = WEEK_GROUPS.filter(g => !groups.has(g));
   const planned = Math.max(1, p.days);
   const r = {from, to, ses:ses.length, planned, sets, prs, cmin, sleep:avgOver(sl), sleepN:sl.length,
@@ -3070,11 +3110,11 @@ function weekFocus(r){
     if (p.goal === 'muscle' && pct < 0) return 'You lost weight while building muscle. Eat about 300 kcal more a day.';
   }
   if (r.down > r.up) return 'More lifts went down than up. Eat a carb snack 30–60 minutes before training, and keep the same weights until you beat your reps.';
-  if (r.missing.length) return `You didn’t train your ${andList(r.missing)} this week. Make sure they get a turn next week.`;
+  if (r.missing.length) return `You didn’t train your ${andList(r.missing.map(g => GN(g).toLowerCase()))} this week. Make sure they get their own exercise next week.`;
   return 'Keep doing exactly this. Next week, try to beat your reps by one on every set.';
 }
 function checkinCard(wk){
-  return `<button class="row-card ck" data-a="checkin" data-wk="${wk}" style="width:100%;border:0;text-align:left"><span class="grow"><b>Your weekly check-in is ready</b><small>See how your week went and what to focus on next. 2 minutes, +30 XP.</small></span><span aria-hidden="true">›</span></button>`;
+  return `<button class="row-card ck" data-a="wrapped" data-wk="${wk}" style="width:100%;border:0;text-align:left"><span class="grow"><b>Your week, wrapped</b><small>See how your week went, set by set, and finish your check-in for +30 XP.</small></span><span aria-hidden="true">›</span></button>`;
 }
 function scoreRing(score){
   const R = 46, C = 2 * Math.PI * R, c = score >= 85 ? 'var(--green)' : score >= 70 ? 'var(--blue)' : score >= 50 ? 'var(--yellow)' : 'var(--red)';
@@ -3084,7 +3124,7 @@ function vCheckin(){
   const wk = UI.ckWk || checkinWeek() || weekMon(new Date()), r = weekStats(wk), done = (S.checkins || []).find(c => c.wk === wk);
   const f = parseKey(r.from), tt = parseKey(r.to), fmt = d => d.toLocaleDateString(undefined, {day:'numeric', month:'short'});
   const row = (label, value, note, cls) => `<div class="foodline"><span>${label}${note ? `<small class="muted" style="display:block">${note}</small>` : ''}</span><b class="${cls || ''}">${value}</b></div>`;
-  let h = `<h1 class="pagetitle">Weekly check-in</h1><p class="muted">${fmt(f)} to ${fmt(tt)}${dkey() <= r.to ? ' (so far)' : ''}</p>`;
+  let h = `<h1 class="pagetitle">Weekly check-in</h1><p class="muted">${fmt(f)} to ${fmt(tt)}${dkey() <= r.to ? ' (so far)' : ''}</p><button class="btn primary block" data-a="wrapped" data-wk="${wk}">Play your week, wrapped</button>`;
   h += `<div class="card ringwrap">${scoreRing(r.score)}<div><p class="big"><b>${r.grade}</b></p><p class="small muted">Your week score, out of 100: workouts, sleep, protein and progress.</p></div></div>`;
   h += `<h2>Your week</h2><div class="card">`;
   h += row('Workouts', `${r.ses} of ${r.planned}`, `${r.sets} sets${r.prs ? `, ${r.prs} personal best${r.prs > 1 ? 's' : ''}` : ''}`, r.ses >= r.planned ? 'good' : 'bad');
@@ -3094,8 +3134,8 @@ function vCheckin(){
   if (S.food.enabled) h += row('Food', r.fdays ? `${Math.round(r.kcal)} kcal` : 'Not logged', r.fdays ? `Average of ${r.fdays} day${r.fdays > 1 ? 's' : ''}, ${Math.round(r.prot)} of ${r.t.p} g protein` : '', r.fdays ? (r.prot >= r.t.p * 0.85 ? 'good' : 'bad') : '');
   if (r.cmin) h += row('Cardio', `${r.cmin} min`, 'Guideline: 150 min a week');
   if (r.cafN) h += row('Pre-workouts', `${r.cafN}×`, `${r.cafAvg} mg caffeine on average`);
-  h += row('Muscles trained', r.missing.length ? `${WEEK_GROUPS.length - r.missing.length} of ${WEEK_GROUPS.length}` : 'All ✓', r.missing.length ? `Missed: ${andList(r.missing)}` : '', r.missing.length ? 'bad' : 'good');
-  h += `</div><h2>Focus for next week</h2><div class="card focus"><p>${done ? esc(done.focus) : r.focus}</p></div>`;
+  h += row('Muscles trained', r.missing.length ? `${WEEK_GROUPS.length - r.missing.length} of ${WEEK_GROUPS.length}` : 'All ✓', r.missing.length ? `Missed: ${andList(r.missing.map(g => GN(g).toLowerCase()))}` : '', r.missing.length ? 'bad' : 'good');
+  h += `</div>` + weekDeepHTML(wk) + `<h2>Focus for next week</h2><div class="card focus"><p>${done ? esc(done.focus) : r.focus}</p></div>`;
   if (done){
     h += `<p class="note">Checked in on ${new Date(done.at).toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'short'})}. You felt: ${FEELS.find(x => x[0] === String(done.feel))[1].toLowerCase()}.${done.note ? ` Your note: “${esc(done.note)}”` : ''}</p>`;
   } else {
@@ -3193,6 +3233,262 @@ Object.assign(ACT, {
   addramp: t => { const x = S.active.ex[+t.dataset.e], pos = x.sets.findIndex(isWorkSet); x.sets.splice(pos < 0 ? 0 : pos, 0, {w:'', r:'', done:false, kind:'warm'}, {w:'', r:'', done:false, kind:'warm'}); save(); render(); toast('2 warm-up sets added'); }
 });
 
+/* ---------- weekly wrapped: deep stats ---------- */
+function weekDeep(wk){
+  const from = wk, to = dkey(addDays(parseKey(wk), 6));
+  const best = {}, last = {}, comps = [], prs = [], mus = {}, exSets = {};
+  let vol = 0, mins = 0, sets = 0;
+  SUB_ORDER.forEach(g => mus[g] = 0);
+  [...S.sessions].reverse().forEach(s => {
+    const inW = s.date >= from && s.date <= to;
+    s.ex.forEach(x => {
+      const e = EXM[x.ex]; if (!e) return;
+      const sc = bestScore(x.ex, x.sets);
+      if (inW){
+        const prev = last[x.ex];
+        const rows = x.sets.map((st, i) => {
+          const p = prev && prev[i];
+          if (!p) return {now:st, prev:null, st:'new'};
+          const w = num(st.w), r = num(st.r), pw = num(p.w), pr = num(p.r), eqW = Math.abs(w - pw) < 0.001;
+          const stt = (w > pw + 0.001 || (eqW && r > pr)) ? 'up' : (w < pw - 0.001 || (eqW && r < pr)) ? 'down' : 'same';
+          return {now:st, prev:p, st:stt};
+        });
+        comps.push({ex:x.ex, date:s.date, rows});
+        if (best[x.ex] && sc > best[x.ex] + 0.01){
+          const top = x.sets.reduce((a, b) => bestScore(x.ex, [b]) > bestScore(x.ex, [a]) ? b : a);
+          prs.push({ex:x.ex, date:s.date, set:top, gain:(sc / best[x.ex] - 1) * 100});
+        }
+        x.sets.forEach(st => { sets++; if (!isBW(e) && e.eq !== 'assist') vol += num(st.w) * num(st.r); });
+        setW(e.id).forEach(([g, w]) => { mus[g] = (mus[g] || 0) + w * x.sets.length; });
+        exSets[x.ex] = (exSets[x.ex] || 0) + x.sets.length;
+      }
+      best[x.ex] = Math.max(best[x.ex] || 0, sc); last[x.ex] = x.sets;
+    });
+    if (inW) mins += Math.round(s.dur / 60);
+  });
+  const cnt = st => comps.reduce((a, c) => a + c.rows.filter(r => r.st === st).length, 0);
+  const min = P().goal === 'fatloss' ? 6 : 10, max = 20;
+  const byEx = {};
+  comps.forEach(c => { const b = byEx[c.ex] = byEx[c.ex] || {up:0, total:0}; c.rows.forEach(r => { if (r.st !== 'new'){ b.total++; if (r.st === 'up') b.up++; } }); });
+  const topUp = Object.entries(byEx).filter(([, v]) => v.up).sort((a, b) => b[1].up - a[1].up).slice(0, 3);
+  return {from, to, comps, prs:prs.sort((a, b) => b.gain - a.gain), vol, mins, sets, mus, min, max,
+    low:WEEK_GROUPS.filter(g => mus[g] < partMin(g)).sort((a, b) => mus[a] / partMin(a) - mus[b] / partMin(b)), high:WEEK_GROUPS.filter(g => mus[g] > partMax(g)),
+    up:cnt('up'), down:cnt('down'), same:cnt('same'), fresh:cnt('new'), topUp, exSets};
+}
+const LIFT_THINGS = [[6000,'African elephant','African elephants'],[1300,'car','cars'],[400,'grand piano','grand pianos'],[200,'motorbike','motorbikes']];
+function liftLike(kg){
+  for (const [w, one, many] of LIFT_THINGS){ const n = kg / w; if (n >= 1){ const r = n >= 10 ? Math.round(n) : Math.round(n * 10) / 10; return `That’s like lifting ${fmtKg(r)} ${r === 1 ? one : many}.`; } }
+  return 'Every kilo counts.';
+}
+const kfmt = n => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ');
+function setCmp(e, r){ const t = s => isBW(e) && !num(s.w) ? `${s.r}${e.k === 't' ? ' s' : ''}` : `${fmtKg(s.w)}×${s.r}`; return r.prev ? `${t(r.prev)} → ${t(r.now)}` : t(r.now); }
+
+/* ---------- the story ---------- */
+function wrappedCards(wk){
+  const d = weekDeep(wk), r = weekStats(wk), p = P();
+  const fmt = x => parseKey(x).toLocaleDateString(undefined, {day:'numeric', month:'short'});
+  const C = [];
+  const card = (bg, fg, html, extra) => C.push({bg, fg, html, extra:extra || ''});
+  card('#1F4FD1', '#fff', `<p class="st-kick rise">${fmt(d.from)} to ${fmt(d.to)}</p><h2 class="st-big st-title rise d1">Your week, wrapped</h2><p class="st-text rise d2">${p.name ? esc(p.name) + ', h' : 'H'}ere’s how your week went. Tap to continue.</p>`, '<i class="st-blob" style="width:420px;height:420px;right:-160px;top:-120px;background:#7FA2FF"></i><i class="st-blob" style="width:260px;height:260px;left:-90px;bottom:-60px;background:#E3B21E"></i>');
+  card('#0E1B33', '#fff', `<p class="st-kick rise">You showed up</p><h2 class="st-big rise d1"><span data-count="${r.ses}">${r.ses}</span> of ${r.planned}</h2><p class="st-mid rise d2">workouts</p><p class="st-text rise d3">${d.mins} minutes of training and ${d.sets} hard sets. ${r.ses >= r.planned ? 'You didn’t miss a single one.' : r.ses ? 'Next week, let’s get every one in.' : 'Next week is a fresh start.'}</p>`, '<i class="st-blob" style="width:360px;height:360px;right:-140px;bottom:-100px;background:#1F4FD1"></i>');
+  if (d.vol > 0) card('#E8542B', '#fff', `<p class="st-kick rise">In total you lifted</p><h2 class="st-big rise d1"><span data-count="${Math.round(d.vol)}">${kfmt(d.vol)}</span></h2><p class="st-mid rise d2">kilos</p><p class="st-text rise d3">${liftLike(d.vol)}</p>`, '<i class="st-blob" style="width:300px;height:300px;left:-100px;top:-80px;background:#FFB199"></i>');
+  const compared = d.up + d.down + d.same;
+  card('#1D7F47', '#fff', compared ? `<p class="st-kick rise">Sets that beat last time</p><h2 class="st-big rise d1"><span data-count="${d.up}">${d.up}</span></h2><p class="st-text rise d2">out of ${compared} sets you could compare. ${d.up >= compared / 2 ? 'That’s progressive overload in action.' : 'Every rep you add counts.'}</p>${d.topUp.length ? `<div class="st-list rise d3">${d.topUp.map(([id, v]) => `<div><span>${esc(EXM[id].n)}</span><b>${v.up} of ${v.total} better</b></div>`).join('')}</div>` : ''}<button class="st-btn rise d4" data-a="wrapdetail">See every set</button>`
+    : `<p class="st-kick rise">Sets that beat last time</p><h2 class="st-mid rise d1">First time for these</h2><p class="st-text rise d2">This was the first time you logged these exercises. Next week, Spotter compares every set with this week.</p>`, '<i class="st-blob" style="width:340px;height:340px;right:-120px;top:-100px;background:#7FE3A8"></i>');
+  if (d.prs.length){
+    const t = d.prs[0], e = EXM[t.ex];
+    card('#B0236F', '#fff', `<p class="st-kick rise">New personal best</p><h2 class="st-mid rise d1">${esc(e.n)}</h2><p class="st-big rise d2">${isBW(e) && !num(t.set.w) ? `${t.set.r} reps` : `${fmtKg(t.set.w)}×${t.set.r}`}</p><p class="st-text rise d3">About ${Math.max(1, Math.round(t.gain))}% stronger than ever before.${d.prs.length > 1 ? ` Plus ${d.prs.length - 1} more record${d.prs.length > 2 ? 's' : ''}: ${andList(d.prs.slice(1, 4).map(x => EXM[x.ex].n))}.` : ''}</p>`, '<i class="st-blob" style="width:380px;height:380px;left:-150px;bottom:-140px;background:#F27BBE"></i>');
+  } else if (r.moved.length && r.moved[0][1] > 0){
+    const [id, ch] = r.moved[0];
+    card('#B0236F', '#fff', `<p class="st-kick rise">Your biggest jump</p><h2 class="st-mid rise d1">${esc(EXM[id].n)}</h2><p class="st-big rise d2">+${Math.round(ch)}%</p><p class="st-text rise d3">compared with before this week.</p>`, '<i class="st-blob" style="width:380px;height:380px;left:-150px;bottom:-140px;background:#F27BBE"></i>');
+  }
+  const top = Math.max(d.max, ...WEEK_GROUPS.map(g => d.mus[g]));
+  card('#14244A', '#fff', `<p class="st-kick rise">Sets per muscle</p><div class="st-bars-m rise d1">${showGroups(d.mus).map(g => { const v = d.mus[g], lowg = WEEK_GROUPS.includes(g) && v < partMin(g); return `<div class="${lowg ? 'low' : ''}"><span>${GN(g)}</span><span class="st-track"><i class="zone" style="left:${partMin(g) / top * 100}%;width:${(partMax(g) - partMin(g)) / top * 100}%"></i><i class="fill" style="width:${Math.min(100, v / top * 100)}%"></i></span><b>${halfs(v)}</b></div>`; }).join('')}</div>
+    <p class="st-text rise d2">${d.low.length ? `<b>Needs more: ${andList(d.low.map(g => GN(g).toLowerCase()))}.</b> Aim for the shaded part, the sweet spot${p.goal === 'fatloss' ? ' on your cut' : ''}.` : 'Every muscle part got enough work. The shaded part is the sweet spot.'}</p>`);
+  if (r.sleepN || r.fdays){
+    card('#E3B21E', '#1B1500', `<p class="st-kick rise">Recovery</p>${r.sleepN ? `<h2 class="st-big rise d1">${fmtKg(Math.round(r.sleep * 10) / 10)} h</h2><p class="st-mid rise d2">of sleep a night</p>` : ''}${r.fdays ? `<p class="st-text rise d3">You ate ${Math.round(r.kcal)} kcal and ${Math.round(r.prot)} g of protein a day${r.prot >= r.t.p * 0.85 ? ', right on target.' : `, below your ${r.t.p} g target.`}</p>` : ''}${r.sleepN ? `<p class="st-text rise d4">${r.sleep >= 7 ? 'Great sleep. That’s when your muscles grow.' : 'Try for 7 or more hours. It’s free strength.'}</p>` : ''}`, '<i class="st-blob" style="width:320px;height:320px;right:-110px;top:-90px;background:#FFF0C4"></i>');
+  }
+  const done = (S.checkins || []).find(c => c.wk === wk);
+  card('#1F4FD1', '#fff', `<p class="st-kick rise">Your week score</p><div class="rise d1">${scoreRing(r.score).replace('class="ring"', 'class="ring st-ring"')}</div><p class="st-mid rise d2">${r.grade}</p><p class="st-text rise d3"><b>Next week:</b> ${esc(done ? done.focus : r.focus)}</p><button class="st-btn rise d4" data-a="wrapdetail">${done ? 'See the full breakdown' : 'Finish your check-in'}</button>`, '<i class="st-blob" style="width:420px;height:420px;left:-160px;top:-140px;background:#7FA2FF"></i>');
+  return C;
+}
+function renderStory(){
+  let root = document.getElementById('story');
+  if (!root){ root = document.createElement('div'); root.id = 'story'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Your week, wrapped'); document.body.appendChild(root); }
+  const z = UI.story; if (!z){ root.className = ''; root.innerHTML = ''; return; }
+  const c = z.cards[z.i];
+  root.className = 'on';
+  root.innerHTML = `<div class="st-card" data-a="storytap" style="background:${c.bg};color:${c.fg}">${c.extra}<div class="st-bars">${z.cards.map((_, i) => `<i class="${i < z.i ? 'done' : i === z.i ? 'cur' : ''}"></i>`).join('')}</div><button class="st-close" data-a="storyclose" aria-label="Close" style="color:${c.fg}">✕</button><div class="st-inner">${c.html}</div><p class="st-hint">${z.i + 1} of ${z.cards.length}</p></div>`;
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    root.querySelectorAll('[data-count]').forEach(el => {
+      const target = +el.dataset.count, t0 = performance.now();
+      const step = now => { const k = Math.min(1, (now - t0) / 900), v = Math.round(target * (1 - Math.pow(1 - k, 3))); el.textContent = target >= 1000 ? kfmt(v) : v; if (k < 1) requestAnimationFrame(step); };
+      el.textContent = '0'; requestAnimationFrame(step);
+    });
+  }
+}
+function openStory(wk){ UI.story = {wk, i:0, cards:wrappedCards(wk)}; renderStory(); }
+function closeStory(){ UI.story = null; renderStory(); }
+Object.assign(ACT, {
+  wrapped: t => openStory(t.dataset.wk || checkinWeek() || weekMon(new Date())),
+  storytap: (t, ev) => {
+    const z = UI.story; if (!z) return;
+    const back = ev.clientX < window.innerWidth * 0.3;
+    if (back){ if (z.i > 0){ z.i--; renderStory(); } return; }
+    if (z.i < z.cards.length - 1){ z.i++; renderStory(); } else { const wk = z.wk; closeStory(); ACT.checkin({dataset:{wk}}); }
+  },
+  storyclose: () => closeStory(),
+  wrapdetail: () => { const wk = UI.story.wk; closeStory(); ACT.checkin({dataset:{wk}}); setTimeout(() => { const el = document.getElementById('ck-deep'); if (el) el.scrollIntoView(); }, 50); }
+});
+document.addEventListener('keydown', ev => {
+  if (!UI.story) return;
+  if (ev.key === 'Escape') closeStory();
+  else if (ev.key === 'ArrowRight' || ev.key === ' '){ ev.preventDefault(); if (UI.story.i < UI.story.cards.length - 1){ UI.story.i++; renderStory(); } }
+  else if (ev.key === 'ArrowLeft' && UI.story.i > 0){ UI.story.i--; renderStory(); }
+});
+let stX = null;
+document.addEventListener('touchstart', ev => { if (UI.story) stX = ev.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', ev => {
+  if (!UI.story || stX == null) return; const dx = ev.changedTouches[0].clientX - stX; stX = null;
+  if (Math.abs(dx) > 60){ const z = UI.story; if (dx < 0 && z.i < z.cards.length - 1) z.i++; else if (dx > 0 && z.i > 0) z.i--; renderStory(); }
+});
+
+/* ---------- in-depth breakdown on the check-in page ---------- */
+function weekDeepHTML(wk){
+  const d = weekDeep(wk), p = P();
+  const top = Math.max(d.max, ...WEEK_GROUPS.map(g => d.mus[g]));
+  let h = `<div id="ck-deep"></div><h2>Sets per muscle</h2><div class="card"><p class="small muted" style="margin-top:0">Working sets this week: the main muscle of an exercise counts as 1 set, helper muscles as half. The shaded part is the sweet spot. Whole muscles like biceps aim for ${partMin('biceps')}–20 sets${p.goal === 'fatloss' ? ' on a cut' : ''}; muscles split into parts, like the chest or delts, share that between their parts.</p>`;
+  h += showGroups(d.mus).map(g => { const v = d.mus[g], req = WEEK_GROUPS.includes(g), cls = req && v < partMin(g) ? 'low' : v > partMax(g) ? 'high' : 'ok'; return `<div class="mrow2 ${cls}"><span>${GN(g)}</span><span class="bar"><span class="zone" style="left:${partMin(g) / top * 100}%;right:auto;width:${(partMax(g) - partMin(g)) / top * 100}%"></span><i style="width:${Math.min(100, v / top * 100)}%"></i></span><b>${halfs(v)}</b></div>`; }).join('');
+  if (d.low.length) h += `<div class="warnbox"><p><b>Too little: ${andList(d.low.map(g => `${GN(g).toLowerCase()} (${halfs(d.mus[g])})`))}.</b></p><p>Choose 5 exercises per workout or More sets on the Plan tab, or add an exercise for ${d.low.length > 1 ? 'them' : 'it'} yourself.</p></div>`;
+  if (d.high.length) h += `<p class="note">${andList(d.high.map(g => GN(g).toLowerCase()))} got more than the sweet spot. That’s fine if you recover well, but more isn’t always better.</p>`;
+  h += `</div>`;
+  h += `<h2>Every set, compared</h2>`;
+  if (!d.comps.length) h += `<p class="note">No workouts logged this week.</p>`;
+  else {
+    h += `<p class="note" style="margin-top:0">${d.up} better, ${d.same} the same, ${d.down} lower than the same set last time${d.fresh ? `, ${d.fresh} new` : ''}.</p>`;
+    h += d.comps.map(c => {
+      const e = EXM[c.ex], up = c.rows.filter(r => r.st === 'up').length, tot = c.rows.filter(r => r.st !== 'new').length;
+      return `<details class="hist cmp-ex"><summary><span><b>${esc(e.n)}</b><br><span class="small muted">${parseKey(c.date).toLocaleDateString(undefined, {weekday:'short', day:'numeric', month:'short'})}</span></span><span class="tierpill" style="background:${tot ? (up ? 'var(--green)' : 'var(--surface2)') : 'var(--blue-soft)'};color:${tot && up ? 'var(--on-green)' : 'var(--ink)'}">${tot ? `${up} of ${tot} better` : 'First time'}</span></summary>${c.rows.map((r, i) => `<div class="cmp-row ${r.st}"><span>Set ${i + 1}</span><span>${setCmp(e, r)}</span><b>${r.st === 'up' ? '↑ better' : r.st === 'down' ? '↓ lower' : r.st === 'same' ? '= same' : 'new'}</b></div>`).join('')}</details>`;
+    }).join('');
+  }
+  if (d.prs.length) h += `<h2>Personal records</h2><div class="card">${d.prs.map(x => `<div class="foodline"><span>${esc(EXM[x.ex].n)}<small class="muted" style="display:block">${parseKey(x.date).toLocaleDateString(undefined, {weekday:'short', day:'numeric', month:'short'})}</small></span><b>${isBW(EXM[x.ex]) && !num(x.set.w) ? `${x.set.r} reps` : `${fmtKg(x.set.w)}×${x.set.r}`}</b></div>`).join('')}</div>`;
+  return h;
+}
+
+/* ---------- detailed muscles: what each exercise really trains ---------- */
+// p = the muscle part it mainly trains (counts as 1 set), s = helper muscles (count as part of a set).
+const TGT = {};
+function T(ids, p, s){ ids.split(' ').forEach(id => TGT[id] = {p, s:s || {}}); }
+T('bb_bench db_bench smith_bench machine_chest pushup', 'chestM', {delt_f:.5, triceps:.5});
+T('incline_db incline_smith incline_bb', 'chestU', {delt_f:.5, triceps:.5});
+T('pec_deck cable_fly db_fly', 'chestM');
+T('low_cable_fly', 'chestU');
+T('lat_pulldown neutral_pulldown single_arm_pulldown pullup assisted_pullup', 'lats', {biceps:.5, upperback:.5});
+T('seated_row machine_row cs_db_row', 'upperback', {lats:.5, delt_r:.5, biceps:.5});
+T('bb_row', 'upperback', {lats:.5, delt_r:.5, biceps:.5, lowback:.5});
+T('one_arm_row', 'lats', {upperback:.5, biceps:.5});
+T('straight_arm', 'lats');
+T('db_pullover', 'lats', {chestM:.5});
+T('back_ext', 'lowback', {glutes:.5, hams:.5});
+T('db_ohp machine_ohp smith_ohp bb_ohp arnold', 'delt_f', {delt_s:.5, triceps:.5});
+T('db_lat_raise cable_lat_raise', 'delt_s');
+T('rev_pec_deck db_rear_fly face_pull', 'delt_r', {upperback:.5});
+T('db_shrug smith_shrug', 'traps');
+T('db_curl incline_curl ez_curl cable_curl bayesian spider_curl conc_curl', 'biceps');
+T('hammer_curl rope_hammer', 'biceps', {forearms:.5});
+T('rope_pushdown bar_pushdown oh_cable_ext db_oh_ext ez_skull db_skull kickback', 'triceps');
+T('cg_bench dip assisted_dip', 'triceps', {chestM:.5, delt_f:.5});
+T('bb_squat smith_squat hack_squat goblet', 'quads', {glutes:.5, adductors:.5});
+T('leg_press bulgarian walking_lunge reverse_lunge step_up smith_split', 'quads', {glutes:.5});
+T('leg_ext', 'quads');
+T('bb_rdl db_rdl smith_rdl single_rdl', 'hams', {glutes:.5, lowback:.5});
+T('leg_curl db_leg_curl', 'hams');
+T('kb_swing', 'glutes', {hams:.5, lowback:.5});
+T('bb_hip_thrust smith_hip_thrust glute_machine db_glute_bridge cable_kickback hip_abd', 'glutes');
+T('hip_add', 'adductors');
+T('calf_machine leg_press_calf smith_calf db_calf', 'calves');
+T('cable_crunch hanging_knee reverse_crunch dead_bug plank', 'abs');
+T('side_plank pallof', 'obliques', {abs:.5});
+T('bird_dog', 'abs', {lowback:.5});
+const SUBN = {chestU:'Upper chest', chestM:'Mid chest', delt_f:'Front delts', delt_s:'Side delts', delt_r:'Rear delts', lats:'Lats', upperback:'Upper back', traps:'Traps', lowback:'Lower back',
+  biceps:'Biceps', triceps:'Triceps', forearms:'Forearms', quads:'Quads', hams:'Hamstrings', glutes:'Glutes', adductors:'Inner thighs', calves:'Calves', abs:'Abs', obliques:'Obliques'};
+const SUB_ORDER = ['chestU','chestM','delt_f','delt_s','delt_r','lats','upperback','traps','lowback','biceps','triceps','forearms','quads','hams','glutes','adductors','calves','abs','obliques'];
+const OPT_GROUPS = ['delt_f','lowback','forearms','adductors','obliques']; // trained enough by other exercises
+const MG = id => (TGT[id] || {}).p || (EXM[id] ? EXM[id].m : '');
+const GN = g => SUBN[g] || MNAME[g] || g;
+const setW = id => { const t = TGT[id]; return t ? [[t.p, 1], ...Object.entries(t.s)] : [[EXM[id] ? EXM[id].m : '', 1]]; };
+function fracSets(sessions){
+  const m = {}; SUB_ORDER.forEach(g => m[g] = 0);
+  sessions.forEach(s => s.ex.forEach(x => { if (!EXM[x.ex]) return; setW(x.ex).forEach(([g, w]) => { m[g] = (m[g] || 0) + w * x.sets.length; }); }));
+  return m;
+}
+const showGroups = mus => SUB_ORDER.filter(g => !OPT_GROUPS.includes(g) || mus[g] > 0);
+const halfs = v => fmtKg(Math.round(v * 2) / 2);
+const SUB_PICK = {
+  chestU:['incline_db','low_cable_fly','incline_smith','incline_bb'], chestM:['pec_deck','cable_fly','machine_chest','db_bench','pushup'],
+  delt_s:['cable_lat_raise','db_lat_raise'], delt_r:['face_pull','rev_pec_deck','db_rear_fly'],
+  lats:['lat_pulldown','straight_arm','neutral_pulldown','single_arm_pulldown','assisted_pullup','pullup'], upperback:['seated_row','cs_db_row','machine_row','bb_row'],
+  traps:['db_shrug','smith_shrug'], biceps:['db_curl','cable_curl','incline_curl','ez_curl','hammer_curl'], triceps:['rope_pushdown','oh_cable_ext','bar_pushdown','db_oh_ext'],
+  quads:['leg_ext','leg_press','goblet'], hams:['leg_curl','db_leg_curl','db_rdl'], glutes:['bb_hip_thrust','glute_machine','smith_hip_thrust','db_glute_bridge','hip_abd'],
+  calves:['calf_machine','leg_press_calf','smith_calf','db_calf'], abs:['cable_crunch','hanging_knee','reverse_crunch','dead_bug','plank']
+};
+const UPPER_G = ['chestU','chestM','delt_s','delt_r','lats','upperback','traps','biceps','triceps'], LOWER_G = ['quads','hams','glutes','calves'];
+const PART_F = {chestU:.5, chestM:.5, delt_f:.5, delt_s:.5, delt_r:.5, lats:.5, upperback:.5, traps:.5, abs:.5, obliques:.5, lowback:.5, forearms:.5, adductors:.5};
+const partMin = g => Math.round((P().goal === 'fatloss' ? 6 : 10) * (PART_F[g] || 1) * 2) / 2;
+const partMax = g => 20 * (PART_F[g] || 1);
+function planFrac(ws){ const m = {}; SUB_ORDER.forEach(g => m[g] = 0); ws.forEach(w => w.slots.forEach(sl => setW(sl.ex).forEach(([g, x]) => { m[g] = (m[g] || 0) + x * sl.sets; }))); return m; }
+
+// Make sure every muscle part that needs its own exercise gets one each week.
+// 1) bring back an exercise that trimming cut, 2) otherwise add a new one, replacing an exercise
+//    for a muscle part that's already trained elsewhere that week (never your priority muscles,
+//    and every day keeps at least one big lift).
+function balanceWeek(ws){
+  const maxEx = P().maxEx || 0;
+  const fits = (w, g) => UPPER_G.includes(g) ? ['upper','push','pull','arms','full'].includes(w.k) : LOWER_G.includes(g) ? ['lower','full'].includes(w.k) : true;
+  WEEK_GROUPS.forEach(g => {
+    const c = weekCover(ws); if (c[g]) return;
+    const victim = w => {
+      const mains = w.slots.filter(s => s.role === 'main').length;
+      return w.slots.map((s, j) => ({s, j, n:c[MG(s.ex)] || 0, req:WEEK_GROUPS.includes(MG(s.ex)) ? 1 : 0, main:s.role === 'main' ? 1 : 0}))
+        .filter(x => (!x.req || x.n > 1) && (!x.main || mains > 1) && (!x.s.f || x.n > 1))
+        .sort((a, b) => ((a.s.f ? 1 : 0) - (b.s.f ? 1 : 0)) || (a.main - b.main) || (a.req - b.req) || (b.s.pr - a.s.pr) || (b.n - a.n) || (b.j - a.j))[0];
+    };
+    const place = (w, slot) => {
+      w.cut = w.cut || [];
+      if (!maxEx || w.slots.length >= maxEx){ const v = victim(w); if (!v) return false; w.cut.push(w.slots.splice(v.j, 1)[0]); }
+      w.slots.push(slot); return true;
+    };
+    const days = [...ws.filter(w => fits(w, g)), ...ws.filter(w => !fits(w, g))];
+    for (const w of days){
+      const ci = (w.cut || []).findIndex(s => MG(s.ex) === g); if (ci < 0) continue;
+      const slot = w.cut[ci];
+      if (place(w, slot)){ w.cut.splice(w.cut.indexOf(slot), 1); return; }
+    }
+    for (const w of days){
+      const used = new Set(w.slots.map(s => s.ex));
+      const id = (SUB_PICK[g] || []).find(x => EXM[x] && okEx(EXM[x]) && !used.has(x)); if (!id) continue;
+      const e = EXM[id];
+      if (place(w, {p:'sub_' + g, ex:id, pr:2, role:'acc', f:false, sets:setsFor('acc', 2, false), rep:repsFor(e, 'acc'), rest:restFor(e, 'acc')})) return;
+    }
+  });
+  // Top up: a muscle part just below its weekly minimum gets an extra set on its exercises (up to 4 sets each).
+  const f = planFrac(ws);
+  WEEK_GROUPS.forEach(g => {
+    let need = partMin(g) - f[g];
+    const slots = ws.flatMap(w => w.slots).filter(sl => MG(sl.ex) === g).sort((a, b) => a.sets - b.sets);
+    let guard = 0;
+    while (need > 0 && guard++ < 12){
+      const sl = slots.filter(x => x.sets < 4).sort((a, b) => a.sets - b.sets)[0]; if (!sl) break;
+      sl.sets++; need -= 1;
+    }
+  });
+}
+function altsFor(exId, p){
+  const g = MG(exId);
+  const ids = [...new Set([...(PAT[p] || []), ...(SUB_PICK[g] || []), ...EXL.filter(x => MG(x.id) === g).map(x => x.id)])];
+  return ids.filter(id => id !== exId && EXM[id] && okEx(EXM[id]) && MG(id) === g);
+}
+
 /* ---------- render ---------- */
 const ICONS = {
   profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
@@ -3218,7 +3514,7 @@ function render(){
   applyTheme();
   if (!S.onboarded && !UI.wiz) UI.wiz = {i:0, d:clone(S.profile), food:S.food.enabled, edit:false};
   if (S.onboarded && !S.program) buildProgram();
-  else if (S.onboarded && S.program.v !== 2){ buildProgram(); setTimeout(() => toast('Plan updated: every muscle now gets trained each week'), 400); }
+  else if (S.onboarded && S.program.v !== 3){ buildProgram(); setTimeout(() => toast('Plan updated: every part of every muscle now gets trained each week'), 400); }
   const v = $('#view');
   if (UI.wiz) v.innerHTML = vWizard();
   else {

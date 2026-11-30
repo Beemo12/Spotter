@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.2.0
+**Your week, wrapped**
+- A full-screen story you tap through, in the style of Spotify Wrapped: workouts done, total weight lifted, sets that beat last time, personal records, sets per muscle, recovery and your week score.
+- The weekly check-in compares every set with last time and flags muscles that got too little.
+
+**Muscle parts instead of muscle groups**
+- Spotter now tracks 19 parts: upper and mid chest; front, side and rear delts; lats, upper back, traps and lower back; biceps, triceps, forearms; quads, hamstrings, glutes, inner thighs, calves; abs and obliques.
+- Honest set counting: an exercise's main muscle counts as 1 set, helper muscles as half a set.
+- Every week, 14 muscle parts get their own exercise, including traps and rear delts, and parts just below their minimum get an extra set.
+- The Plan tab warns ahead of time when your workout size can't give every muscle part enough sets.
+- Swapping for the "same muscle" now means the same muscle part, like upper chest.
+
+**Other**
+- Android builds use a stable Android version.
+
 ## 2.0.2
 - The rest timer now names the right set when warm-up sets come first.
 - First version built from this repository.
