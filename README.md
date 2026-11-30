@@ -42,7 +42,7 @@ I built it because every gym app I tried was either a blank logbook or wanted a 
 - **Guided sets:** tap Start, lift, tap Stop, adjust the reps, and the rest timer starts. When rest is over, the panel turns green and says "Start next set." No sound.
 - **Rest timer on the lock screen:** a live countdown notification and a vibration when rest is over, even with your phone in your pocket.
 - **Warm-up and test sets** that never mess up your progress or records.
-- - **Every muscle part, every week:** Spotter tracks 19 muscle parts, like upper chest, rear delts and traps, and makes sure 14 of them get their own exercise every week, with enough sets.
+- **Every muscle part, every week:** Spotter tracks 19 muscle parts, like upper chest, rear delts and traps, and makes sure 14 of them get their own exercise every week, with enough sets.
 - **Swap or remove any exercise.** Pick a different muscle and Spotter explains what that does to your week first.
 - **93 exercises** with step-by-step instructions, the science on why each one works, breathing, tempo and common mistakes.
 - **Body check:** anterior or posterior pelvic tilt, rounded shoulders, sensitive knees, lower back or shoulders change your warm-up and swap out exercises that tend to hurt.
