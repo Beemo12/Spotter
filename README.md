@@ -15,7 +15,7 @@
   <img alt="iOS" src="https://img.shields.io/badge/iOS-15%2B-000000?logo=apple&logoColor=white">
   <img alt="No frameworks" src="https://img.shields.io/badge/framework-none-1F4FD1">
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-1D7F47">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey">
+  <img alt="License" src="https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey">
 </p>
 
 # Spotter
