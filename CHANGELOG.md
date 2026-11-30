@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.3.0
+**Profile settings**
+- A new Profile settings page with everything in one place: about you, goal and nutrition, schedule and split, training style, priority muscles, exercises, body check, your gym, and what happens during workouts. Changes apply right away.
+- Choose your own split: full body, upper and lower, push/pull/legs, or upper and lower with an arm day.
+- Training style: heavier or lighter rep ranges, how hard to push each set, shorter or longer rests, free weights or machines, and per-set or classic progression.
+- Up to 3 priority muscles, including muscle parts like side delts or upper chest.
+- Favourite exercises are picked first; exercises on your "never give me" list are never used.
+- Optional body fat, years of training, goal weight, activity outside the gym and protein target (1.6–2.2 g per kg).
+
+**After every workout**
+- Two-tap feedback: how it felt (too easy, just right, too hard) and which exercises you didn't like or loved. Spotter swaps out exercises you didn't like, adds the ones you loved to your favourites, and adjusts the sets of that workout next time.
+
+**Supplements**
+- Track creatine and other supplements with a daily check-off and a streak.
+- Reminders at the times and days you choose, even when Spotter is closed and after a restart. A reminder stays quiet if you already ticked it off that day.
+
+**Deload weeks**
+- When several lifts stall at once, Spotter suggests an easy week: lighter weights and half the sets. Your progress picks up where it left off. You can also start one yourself.
+
+**Smarter plans**
+- Sets per exercise is now Auto (2–5 sets, so every muscle part reaches its weekly target) or a fixed 2, 3 or 4.
+- When a muscle part can't reach its target with one exercise, it gets a second one on another day. On a full day, Spotter moves a set from a muscle part with plenty to spare.
+- Extra sets never make a workout longer than your time limit.
+- Fixed: the "not enough sets" warning stayed on even with the biggest workouts, and its advice didn't match your settings. A muscle part at 80% of its target now counts as enough.
+
 ## 2.2.0
 **Your week, wrapped**
 - A full-screen story you tap through, in the style of Spotify Wrapped: workouts done, total weight lifted, sets that beat last time, personal records, sets per muscle, recovery and your week score.

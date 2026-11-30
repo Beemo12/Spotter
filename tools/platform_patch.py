@@ -41,7 +41,8 @@ window.spotterBack = function(){
   if (UI.tab === 'photos'){ lockVault(); UI.tab = 'progress'; render(); window.scrollTo(0, 0); return true; }
   if (UI.tab === 'review'){ UI.tab = 'profile'; render(); window.scrollTo(0, 0); return true; }
   if (UI.tab === 'checkin'){ UI.tab = UI.ckFrom === 'review' ? 'review' : 'today'; render(); window.scrollTo(0, 0); return true; }
-  if (['lib','settings','notes','learn'].includes(UI.tab)){ UI.tab = 'more'; render(); window.scrollTo(0, 0); return true; }
+  if (UI.tab === 'profileedit'){ UI.tab = UI.peFrom === 'profile' ? 'profile' : 'settings'; render(); window.scrollTo(0, 0); return true; }
+  if (['lib','settings','notes','learn','supps'].includes(UI.tab)){ UI.tab = 'more'; render(); window.scrollTo(0, 0); return true; }
   if (!UI.wiz && UI.tab !== 'today'){ UI.tab = 'today'; render(); window.scrollTo(0, 0); return true; }
   return false;
 };""")

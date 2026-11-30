@@ -69,7 +69,9 @@ Warm-up and test sets are stored separately and never touch these numbers.
 4. **Sets, reps and rest** depend on the role (main lift or accessory), your goal and experience. Priority muscles get an extra set and go first.
 5. **Trimming:** if a workout is too long for your time, or has more exercises than you allow, Spotter removes exercises in this order: not a priority muscle → a muscle that already has another exercise that day → extras before big lifts.
 6. **Week balancing:** every muscle part that needs its own exercise must appear at least once a week. If trimming cut it everywhere, Spotter brings it back, or adds a new exercise for it, in place of an exercise for a part that's already trained elsewhere that week. Every day keeps at least one big lift, and priority muscles are only touched when they're trained twice.
-7. **Top-up:** a muscle part just below its weekly minimum gets an extra set on its exercise, up to 4 sets.
+7. **Rebalance:** if a muscle part can't reach its weekly target even with extra sets, it gets a second exercise on another fitting day, replacing an exercise for a part with more than enough.
+8. **Top-up (Auto sets only):** a muscle part below its weekly minimum gets extra sets: big lifts up to 4, isolation exercises up to 5. A workout never goes past your time limit, or 4 sets per exercise on average. On a full day, a set moves from a muscle part with plenty to spare.
+9. **Feedback:** "too hard" or "too easy" after a workout takes away or adds a set on two of its accessory exercises, next time and in every rebuilt plan. Exercises you didn't like are swapped out and picked last from then on.
 
 ## Muscle parts and weekly sets
 
@@ -87,6 +89,14 @@ Every exercise has a main muscle part and helper muscles. Bench press, for examp
 Fourteen of these need their own exercise every week: upper and mid chest, side and rear delts, lats, upper back, traps, biceps, triceps, quads, hamstrings, glutes, calves and abs. Front delts, lower back, forearms, inner thighs and obliques get enough work from other exercises.
 
 Targets: a whole muscle aims for 10–20 hard sets a week (6–20 on a cut). Muscles split into parts share that, so upper chest and mid chest each aim for half.
+
+## Deload weeks
+
+A lift counts as stalled when its best set of the last three sessions is no better than before. When at least 3 lifts you trained in the last 3 weeks stall, and they're at least 30% of your regular lifts, Spotter suggests a deload week (at most once every 4 weeks). During it, every exercise gets half its sets and about 85% of the weight, deload workouts don't count toward records or progression, and your normal weights return afterwards.
+
+## Supplement reminders
+
+Reminders are scheduled by the phone itself (Android: exact alarms, saved and scheduled again after a restart or update; iPhone: repeating calendar notifications), so they arrive even when Spotter is closed. On Android, ticking a supplement off tells the reminder to stay quiet that day.
 
 ## Strength ranks
 

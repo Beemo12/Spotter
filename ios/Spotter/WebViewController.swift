@@ -55,7 +55,10 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         cancelRest: function () { post('cancelRest'); },
         saveBackup: function (json, name) { post('saveBackup', [String(json), String(name)]); },
         lookupBarcode: function (code) { post('lookupBarcode', [String(code)]); },
-        scanNative: function () { post('scanNative'); }
+        scanNative: function () { post('scanNative'); },
+        scheduleDaily: function (id, supp, h, m, days, title, text) { post('scheduleDaily', [String(id), String(supp), String(h), String(m), String(days), String(title), String(text)]); },
+        cancelDaily: function (id) { post('cancelDaily', [String(id)]); },
+        suppTaken: function () {}
       };
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (window.applyTheme) window.applyTheme(); });
     })();
@@ -127,6 +130,10 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
             lookupBarcode(str(0))
         case "scanNative":
             openScanner()
+        case "scheduleDaily":
+            scheduleDaily(id: Int(str(0)) ?? 0, hour: Int(str(2)) ?? 9, minute: Int(str(3)) ?? 0, days: Int(str(4)) ?? 127, title: str(5), text: str(6))
+        case "cancelDaily":
+            cancelDaily(id: Int(str(0)) ?? 0)
         default:
             break
         }
@@ -155,6 +162,31 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         content.body = text.isEmpty ? "Start your next set" : text
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
         center.add(UNNotificationRequest(identifier: "rest", content: content, trigger: trigger), withCompletionHandler: nil)
+    }
+
+    // MARK: Supplement reminders (repeat every chosen weekday at the chosen time)
+
+    private func scheduleDaily(id: Int, hour: Int, minute: Int, days: Int, title: String, text: String) {
+        let center = UNUserNotificationCenter.current()
+        cancelDaily(id: id)
+        center.requestAuthorization(options: [.alert, .badge, .sound]) { _, _ in }
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = text
+        content.sound = .default
+        for weekday in 0..<7 where days & (1 << weekday) != 0 {
+            var when = DateComponents()
+            when.hour = hour
+            when.minute = minute
+            when.weekday = weekday + 1
+            let trigger = UNCalendarNotificationTrigger(dateMatching: when, repeats: true)
+            center.add(UNNotificationRequest(identifier: "supp-\(id)-\(weekday)", content: content, trigger: trigger), withCompletionHandler: nil)
+        }
+    }
+
+    private func cancelDaily(id: Int) {
+        let ids = (0..<7).map { "supp-\(id)-\($0)" }
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids)
     }
 
     // MARK: Backups (Files app > On My iPhone > Spotter > Backups)

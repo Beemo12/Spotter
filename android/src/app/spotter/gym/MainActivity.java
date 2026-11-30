@@ -155,6 +155,11 @@ public class MainActivity extends Activity {
       restText = text == null ? "" : text;
       Notify.schedule(MainActivity.this, restEnd, restText);
     }
+    @JavascriptInterface public void scheduleDaily(int id, String supp, int hour, int minute, int days, String title, String text) {
+      Reminders.save(MainActivity.this, id, supp, hour, minute, days, title, text);
+    }
+    @JavascriptInterface public void cancelDaily(int id) { Reminders.remove(MainActivity.this, id); }
+    @JavascriptInterface public void suppTaken(String supp, String date) { Reminders.taken(MainActivity.this, supp, date); }
     @JavascriptInterface public void cancelRest() {
       restEnd = 0;
       Notify.cancelAlarm(MainActivity.this);
