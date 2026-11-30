@@ -46,6 +46,7 @@ I built it because every gym app I tried was either a blank logbook or wanted a 
 - **Swap or remove any exercise.** Pick a different muscle and Spotter explains what that does to your week first.
 - **93 exercises** with step-by-step instructions, the science on why each one works, breathing, tempo and common mistakes.
 - **Body check:** anterior or posterior pelvic tilt, rounded shoulders, sensitive knees, lower back or shoulders change your warm-up and swap out exercises that tend to hurt.
+- - **Profile settings:** choose your own split, rep ranges, rest times, how hard to push, free weights or machines, up to 3 priority muscles, favourite exercises and exercises to never use.
 
 ### Food and recovery
 - **Calorie and macro tracker** with 100+ common foods, meals, saved meals, water and a 7-day chart.
@@ -53,6 +54,9 @@ I built it because every gym app I tried was either a blank logbook or wanted a 
 - **Pre-workout tracking** with caffeine for 22 popular pre-workouts (Redcon1 Total War, Ghost, C4, ABE, XXL Nutrition, Body & Fit, Upfront, Basic-Fit and more). It warns you above the EU safety limits and when caffeine could hurt your sleep.
 - **Pre-workout snack timer:** when your banana or dates kick in, when to start, and whether you need carbs during your workout.
 - **Sleep, cardio and body weight** logging, plus a 10-minute massage chair timer.
+- **Two-tap feedback after every workout:** tell Spotter how it felt and which exercises you didn't like or loved, and your next workouts adjust.
+- **Deload weeks:** when several lifts stall at once, Spotter suggests an easy week with lighter weights and half the sets.
+- **Supplement tracker** for creatine and more, with a daily streak and reminders at the times you choose.
 
 ### Progress and motivation
 - **Levels, XP and 14 badges.**
@@ -61,6 +65,7 @@ I built it because every gym app I tried was either a blank logbook or wanted a 
 - **Weekly check-in** with a score out of 100 and one thing to focus on next week.
 - **Private progress photos** behind a PIN, with a big side-by-side compare. Never in your gallery, screenshots blocked.
 - **Copy for AI:** one tap exports your whole profile in a format an AI understands, so you can ask for feedback.
+- **Your week, wrapped:** a Spotify Wrapped-style story with your workouts, total weight lifted, sets that beat last time, records and sets per muscle.
 
 ### Privacy
 - No account, no ads, no tracking, no server.
@@ -173,8 +178,8 @@ Go to **Settings → Pages → Source** and choose **GitHub Actions**. Every pus
 
 ## Roadmap
 - [ ] Exercise pictures for the most common exercises
-- [ ] Deload weeks when several lifts stall at once
-- [ ] Creatine and supplement tracker with reminders
+- [x] Deload weeks when several lifts stall at once
+- [x] Creatine and supplement tracker with reminders
 - [ ] Compare strength with friends by QR code
 - [ ] Dutch translation
 - [ ] Play Store release
@@ -183,7 +188,7 @@ Go to **Settings → Pages → Source** and choose **GitHub Actions**. Every pus
 Spotter gives general fitness information, not medical advice. If something hurts, stop and see a doctor or physiotherapist. Caffeine amounts come from product labels and can differ between countries. Spotter isn't affiliated with any gym chain or supplement brand.
 
 ## License
-[MIT](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the libraries and data Spotter uses.
+All rights reserved. You can read the code and use the official app, but you may not copy, change, republish or sell it without permission. See [LICENSE](LICENSE), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the libraries and data Spotter uses.
 
 ## Acknowledgements
 Some parts of Spotter were made with help from **[Claude](https://www.anthropic.com/)**, like the 93 exercises and 21 warm-up drills, which would have taken a long time to write by hand.
