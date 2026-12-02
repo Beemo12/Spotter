@@ -65,11 +65,7 @@ I built it because every gym app I tried was either a blank logbook or wanted a 
 - **Rest timer on the lock screen** with a vibration when rest is over.
 - **Warm-up, test and drop sets** that never mess up your progress or records.
 - **Deload weeks** when lifts stall or red flags show up: lighter weights and half the sets.
-<<<<<<< Updated upstream
-- **93 exercises** with step-by-step instructions, the science on why each one works, and common mistakes.
-=======
 - **149 exercises** with step-by-step instructions, the science on why each one works, and common mistakes.
->>>>>>> Stashed changes
 - **Body check:** pelvic tilt, rounded shoulders, sensitive knees, lower back or shoulders change your warm-up and swap out exercises that tend to hurt.
 
 ### Food and recovery
