@@ -43,35 +43,26 @@ I built it because every gym app I tried was either a blank logbook or wanted a 
 ## Features
 
 ### Training
-- **A plan built around you:** experience, goal, days per week, time per workout, priority muscles and the equipment your gym actually has. It plans by weekday, so you always know what today is.
-- **Every set progresses on its own** (dynamic double progression). Hit the top of the rep range and that set gets heavier next time; the others keep beating their reps.
-- **Sets that fit you:** weekly ranges per muscle part from training research (minimum, ideal, maximum), at most 6–8 sets per muscle in one workout, 22 sets on upper days and 18 on leg days, and at most 7 exercises. Big lifts first.
-- **Guided sets:** tap Start, lift, tap Stop, adjust the reps, and the rest timer starts. When rest is over, the panel turns green and says “Start next set.” No sound.
-- **Rest timer on the lock screen** with a live countdown notification and a vibration when rest is over, even with your phone in your pocket.
+- **A plan built around you:** experience, goal, days per week, time per workout, priority muscles and the equipment your gym actually has.
+- **Every set progresses on its own** (dynamic double progression). Hit the top of the rep range and that set gets heavier next time.
+- **Sets that fit you:** weekly ranges per muscle part from training research (minimum, ideal, maximum), at most 6–8 sets per muscle in one workout, 22 sets on upper days and 18 on leg days, 7 exercises at most. Big lifts first.
+- **Rest timer on the lock screen** with a vibration when rest is over.
 - **Warm-up, test and drop sets** that never mess up your progress or records.
-- **Every muscle part, every week:** Spotter tracks 19 muscle parts, like upper chest, rear delts and traps, and makes sure 14 get their own exercise every week, with enough sets.
-- **Swap or remove any exercise.** Pick a different muscle and Spotter explains what that does to your week first.
-- **93 exercises** with step-by-step instructions, the science on why each one works, breathing, tempo and common mistakes.
-- **Body check:** anterior or posterior pelvic tilt, rounded shoulders, sensitive knees, lower back or shoulders change your warm-up and swap out exercises that tend to hurt.
-- **Profile settings:** choose your own split, rep ranges, rest times, how hard to push, free weights or machines, up to 3 priority muscles, favourite exercises and exercises to never use.
+- **Deload weeks** when lifts stall or red flags show up: lighter weights and half the sets.
+- **93 exercises** with step-by-step instructions, the science on why each one works, and common mistakes.
+- **Body check:** pelvic tilt, rounded shoulders, sensitive knees, lower back or shoulders change your warm-up and swap out exercises that tend to hurt.
 
 ### Food and recovery
 - **Calorie and macro tracker** with 100+ common foods, saved meals and water.
 - **Barcode scanner** for food and pre-workouts, using Open Food Facts.
-- **Pre-workout tracking** with caffeine for 22 popular pre-workouts, including Redcon1 Total War, Ghost, C4, ABE, XXL Nutrition, Body & Fit, Upfront and Basic-Fit. It warns you above EU safety limits and when caffeine could hurt your sleep.
-- **Pre-workout snack timer:** when your banana or dates kick in, when to start, and whether you need carbs during your workout.
-- **Sleep, cardio and body weight** logging, plus a 10-minute massage chair timer.
-- **Two-tap feedback after every workout:** tell Spotter how it felt and which exercises you liked or disliked, and your next workouts adjust.
-- **Supplement tracker** for creatine and more, with a daily streak and reminders at the times you choose.
+- **Pre-workout caffeine tracking** that warns above EU safety limits and when caffeine could hurt your sleep.
+- **Supplements** with reminders, and **sleep, cardio and body weight** logging.
 
-### Progress and motivation
-- **Levels, XP and 14 badges.**
-- **Strength map:** a body diagram where each muscle is Iron, Bronze, Silver, Gold or Diamond, compared with standards for your body weight, height, age and sex.
-- **Your review:** weight change, strength per exercise, sleep, and personal insights like “You lift about 6% more after sleeping 7+ hours.”
-- **Weekly check-in** with a score out of 100 and one thing to focus on next week.
-- **Private progress photos** behind a PIN, with a side-by-side compare. Never in your gallery; screenshots are blocked.
-- **Copy for AI:** one tap exports your whole profile in a format an AI understands, so you can ask for feedback.
-- **Your week, wrapped:** a Spotify Wrapped-style story with your workouts, total weight lifted, sets that beat last time, records and sets per muscle.
+### Progress
+- **Strength ranks** per muscle, compared with standards for your body weight, height, age and sex.
+- **Your review** and a **weekly recap** with a score out of 100 and one thing to focus on.
+- **Private progress photos** behind a PIN, never in your gallery.
+- **Copy for AI:** export your profile in a format an AI understands, to ask for feedback.
 
 ### Privacy
 - No account, no ads, no tracking, no server.
@@ -187,9 +178,6 @@ Go to **Settings → Pages → Source** and choose **GitHub Actions**. Every pus
 ## Roadmap
 - [ ] iPhone app on 3.0
 - [ ] Exercise pictures for the most common exercises
-- [x] Deload weeks when several lifts stall at once
-- [x] Creatine and supplement tracker with reminders
-- [ ] Compare strength with friends by QR code
 - [ ] Dutch translation
 - [ ] Play Store release
 
