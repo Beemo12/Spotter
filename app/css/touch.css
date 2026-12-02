@@ -1,0 +1,28 @@
+/* Spotter is used one-handed at the gym: every tap target is at least 48 × 48 px
+   (Android's minimum). Small-looking controls get an invisible hit area instead. */
+:root{--tap:48px}
+.chip,.btn,.btn.sm,.pill3b,.seg3 button,.mm-sides .chip,.fm-pm button,.fm-rbtns button,.fm-nav button,.back,.link,
+.wn-main,.collapser,.pl8,.ex3-name,.fm-name,#tabs .pill3 button{min-height:var(--tap)}
+.chip,.btn.sm{min-width:var(--tap)}
+.chip{padding-top:9px;padding-bottom:9px}
+.ic3,.ic3.sm,.t3-av,.wn-x,.iconbtn,.sw3,label.sw3{width:var(--tap);height:var(--tap);min-width:var(--tap)}
+.link,.back{display:inline-flex;align-items:center}
+.prose .link,.note .link,.small .link,.pf3-xp .link{min-height:var(--tap);padding:0 4px}
+/* set dots: the dot stays small, the button around it is full size */
+.fm-dots{gap:2px}
+.fm-dotb{width:var(--tap);height:var(--tap);display:grid;place-items:center}
+.fm-dots > i{margin:9px}
+/* the set number badge in the list */
+.n3{width:40px;height:40px;position:relative}
+.n3::before,.sw::before,.cal-d::before{content:"";position:absolute;inset:-8px}
+.set3{grid-template-columns:40px 1fr 12px 1fr 52px}
+/* switches look the same but are easier to hit */
+.sw{margin:8px 0}
+/* calendar days */
+.cal{gap:1px}
+.cal-d{position:relative;min-height:44px}
+.back{min-width:var(--tap)}
+p .link,p button.link{display:inline-flex!important;align-items:center;min-height:var(--tap);vertical-align:middle}
+/* small inline links and switches: bigger invisible hit area */
+.link.inl,.sw{position:relative}
+.link.inl::before{content:"";position:absolute;inset:-14px -6px}

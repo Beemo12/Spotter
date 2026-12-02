@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Creates a platform build of Spotter from the single source file app/index.html.
+Creates a platform build of Spotter from the single source file dist/index.html.
 
     python3 tools/platform_patch.py android android/build/assets/index.html
     python3 tools/platform_patch.py ios     ios/Spotter/web/index.html
@@ -15,7 +15,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, 'app', 'index.html')
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'dist', 'index.html')  # made by tools/build.py
 
 
 def patch(html, mode):
@@ -26,13 +26,7 @@ def patch(html, mode):
         html = html.replace(old, new)
 
     if mode in ('android', 'ios'):
-        rep("function applyTheme(){ const r = document.documentElement; if (S.settings.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', S.settings.theme); }",
-            """function applyTheme(){
-  const r = document.documentElement; let t = S.settings.theme;
-  if (t === 'auto' && window.Android) t = Android.isDark() ? 'dark' : 'light';
-  if (t === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', t);
-  if (window.Android) try { Android.setBars(t === 'dark'); } catch(e) {}
-}
+        rep("\nrender();\nif (S.active && wantAwake()) requestWake();", """
 window.spotterBack = function(){
   if (UI.story){ closeStory(); return true; }
   if (UI.sheet){ closeSheet(); render(); return true; }
@@ -42,10 +36,14 @@ window.spotterBack = function(){
   if (UI.tab === 'review'){ UI.tab = 'profile'; render(); window.scrollTo(0, 0); return true; }
   if (UI.tab === 'checkin'){ UI.tab = UI.ckFrom === 'review' ? 'review' : 'today'; render(); window.scrollTo(0, 0); return true; }
   if (UI.tab === 'profileedit'){ UI.tab = UI.peFrom === 'profile' ? 'profile' : 'settings'; render(); window.scrollTo(0, 0); return true; }
-  if (['lib','settings','notes','learn','supps'].includes(UI.tab)){ UI.tab = 'more'; render(); window.scrollTo(0, 0); return true; }
+  if (['lib','settings','notes','learn','supps','look'].includes(UI.tab)){ UI.tab = 'more'; render(); window.scrollTo(0, 0); return true; }
+  if (UI.tab === 'more'){ UI.tab = 'profile'; render(); window.scrollTo(0, 0); return true; }
   if (!UI.wiz && UI.tab !== 'today'){ UI.tab = 'today'; render(); window.scrollTo(0, 0); return true; }
   return false;
-};""")
+};
+render();
+if (S.active && wantAwake()) requestWake();""")
+
         rep("function restDone(){ if (S.settings.vibrate && navigator.vibrate)",
             "function restDone(){ if (S.settings.vibrate && window.Android){ try { Android.vibrate(450); } catch(e) {} return; } if (S.settings.vibrate && navigator.vibrate)")
         rep("async function requestWake(){ try {",
@@ -54,7 +52,7 @@ window.spotterBack = function(){
             "function releaseWake(){ if (window.Android){ Android.keepAwake(false); return; } try {")
         rep("    const box = $('#exbox');\n",
             "    const box = $('#exbox');\n    if (window.Android){ Android.copy(box.value); toast('Backup copied'); return; }\n")
-        rep("Everything is saved only in this browser on this phone. Clearing your browser data deletes it, so make a backup now and then.",
+        rep("Everything is saved only on this phone, so make a backup now and then.",
             "Everything is saved only on this phone. Uninstalling Spotter deletes it, so make a backup now and then.")
 
     if mode == 'android':

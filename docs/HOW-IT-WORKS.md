@@ -88,7 +88,50 @@ Every exercise has a main muscle part and helper muscles. Bench press, for examp
 
 Fourteen of these need their own exercise every week: upper and mid chest, side and rear delts, lats, upper back, traps, biceps, triceps, quads, hamstrings, glutes, calves and abs. Front delts, lower back, forearms, inner thighs and obliques get enough work from other exercises.
 
-Targets: a whole muscle aims for 10–20 hard sets a week (6–20 on a cut). Muscles split into parts share that, so upper chest and mid chest each aim for half.
+Every muscle part has its own weekly range, because muscles differ: side delts recover fast and grow with lots of sets, while front delts already get plenty from every press. Ranges follow Renaissance Periodization's volume landmarks (Dr. Mike Israetel), adjusted for counting helper muscles as half a set, the method that best predicted growth in the largest meta-regression on training volume so far (Pelland et al., 2024, 67 studies).
+
+Weekly hard sets (0–4 reps in reserve). Research groups are split over Spotter's parts: chest 6–8 / 10–16 / 18–22 over upper and mid chest, back 6–8 / 12–18 / 20–24 over lats and upper back.
+
+Flat presses also count half a set for upper chest, and incline presses half a set for mid chest: both heads work in every press.
+
+| Part | Minimum | Ideal | Maximum |
+|---|---|---|---|
+| Upper chest | 3 | 5–8 | 11 |
+| Mid chest | 4 | 6–9 | 12 |
+| Front delts | 0 | 4–8 | 12 |
+| Side delts | 6 | 8–14 | 22 |
+| Rear delts | 4 | 6–12 | 20 |
+| Lats | 4 | 7–11 | 14 |
+| Upper back | 3 | 5–9 | 12 |
+| Traps | 2 | 4–10 | 16 |
+| Biceps | 4 | 8–14 | 20 |
+| Triceps | 4 | 8–14 | 20 |
+| Quads | 6 | 10–16 | 24 |
+| Hamstrings | 4 | 8–14 | 20 |
+| Glutes | 4 | 8–14 | 20 |
+| Calves | 4 | 6–12 | 20 |
+| Abs | 0 | 4–10 | 16 |
+
+These are for an intermediate lifter. Beginners need about 30% less, on a cut the minimum drops by 40% (less is enough to keep muscle), and advanced lifters get about 10–15% more room. Spotter warns below the minimum and above the maximum. With Auto sets, the plan builder aims for the ideal range, as long as it fits your workout time, and never plans more than the maximum. The full table is `VOLUME` in `app/js/training/muscle-parts.js`.
+
+### Per workout
+
+- **Exercises:** at most 7 on upper body days, 6 on leg days (Auto). Upper A starts with a press, Upper B with a row; Lower A with a squat, Lower B with a hinge.
+- **Working sets:** at most 22 on upper days, 18 on leg days (2 fewer for beginners).
+- **Per muscle:** 6–8 direct sets when it's trained twice a week (back 8, chest, quads and side delts 7, the rest 6). Once a week: 8, or 10 for a big muscle.
+- **Per exercise:** 2–4 sets. Big lifts keep at least 3 (2 for beginners).
+- **Order:** big lifts first, isolation after, abs last. Priority muscles go first within each group.
+- **Filling sets:** two rounds. First every muscle to the bottom of its ideal range, then toward a target (beginners low, intermediates middle, advanced high). Full days move sets from muscles with plenty to muscles that need them.
+- **Cutting sets:** fewer accessory sets first, priority muscles last. Above the weekly maximum, an extra exercise is dropped if the muscle still stays in range.
+- Traps no longer need their own exercise: rows, raises and deadlifts cover them.
+
+Sources: Pelland et al. 2024 (PMC8884877 and follow-ups), RP Strength volume landmarks and frequency guide.
+
+## Splits
+
+Pick a known split (full body, upper/lower, push/pull/legs, Arnold, bro split, Sam Sulek style and more), build your own from 18 day types, or let Spotter choose. Every split runs through the same volume rules above.
+
+**Let Spotter choose** builds every split that fits your days and scores it: muscle parts in their ideal range, muscles trained twice a week (2× beats 1× at the same weekly sets), priority muscles count double and like 3×, nothing above its maximum. Beginners get a small bonus for simple splits (full body, upper/lower). The code is in `app/js/plan/splits.js`.
 
 ## Deload weeks
 
@@ -97,6 +140,32 @@ A lift counts as stalled when its best set of the last three sessions is no bett
 ## Supplement reminders
 
 Reminders are scheduled by the phone itself (Android: exact alarms, saved and scheduled again after a restart or update; iPhone: repeating calendar notifications), so they arrive even when Spotter is closed. On Android, ticking a supplement off tells the reminder to stay quiet that day.
+
+## Your plan, your way
+
+- **Your own exercises** are saved with their main muscle part, helper muscles, equipment, type, rep range, rest and weight jumps, and work everywhere built-in exercises do. Deleting one removes it from your plan but keeps your history.
+- **Your changes last.** Every swap, added or removed exercise and superset is remembered as a small instruction (for example "swap A for B on Upper A"). When the plan rebuilds because you changed your days, goal or workout size, Spotter applies them again. Rebuild lets you keep them or start fresh.
+- **Multiple plans.** A plan is its settings (days, split, workout size, goal, training style) plus your changes. Switching saves the current plan and builds the other one. History and weights are shared.
+- **Supersets** pair an exercise with the next one: after a set of the first you go straight to the second, and rest only after that.
+- **Drop sets** come straight after your last set, about 20% lighter, for as many reps as you can. Like warm-up and test sets, they don't change your progression.
+
+## Focus mode
+
+During a workout, Spotter shows one exercise at a time by default:
+
+- **The muscle map, zoomed in** on the exercise's main muscle (in your accent colour) with its helper muscles in a softer shade. It's the same drawing as on the Profile tab: Spotter measures the muscle with `getBBox()` and moves the SVG's `viewBox` onto it, so when the next exercise trains a different muscle, the camera glides over.
+- **Big − and + buttons** for weight and reps, pre-filled with your target. The weight changes by your gym's real weight steps (for example 2 kg dumbbells), seconds by 5 for timed exercises. You can still tap the number to type.
+- **One Log set button.** It uses exactly the same logging, progression and rest timer as the list, so both views always agree.
+- **A rest screen** with a countdown ring, −15/+15/Skip and a preview of your next set.
+- **Swipe** left or right to change exercise, or open the Overview (the full list) with ☰.
+
+Look and feel › Workout screen lets you choose Focus mode or List as the default.
+
+## How the screen updates
+
+Every screen is a function that returns HTML for the current state. Replacing the whole screen with that HTML on every change is simple, but you can see it: photos flash, drawings are rebuilt, and a text field loses your cursor while you type.
+
+So Spotter uses a small DOM diff, `morph()`, of about 30 lines. It parses the new HTML into a `<template>`, walks it next to what's on screen, and only changes what differs: text, attributes, or a node that's really new. Everything else, like the photo on Today or the muscle map drawing, stays the same element. A text field you're typing in is never overwritten. Events are handled once on the whole document, so nothing needs to be re-attached after an update.
 
 ## Strength ranks
 

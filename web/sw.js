@@ -1,6 +1,7 @@
 // Spotter offline support: keeps the app working with no signal in the gym.
-const CACHE = 'spotter-v2';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'spotter-v5';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
+  './img/arms-curl.webp', './img/deadlift.webp', './img/dumbbell-press.webp', './img/dumbbell-rack.webp', './img/gear-flatlay.webp', './img/gear-wall.webp', './img/gym-floor.webp', './img/gym-interior.webp', './img/lat-pulldown.webp', './img/pull-up.webp', './img/stairs-sprint.webp'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

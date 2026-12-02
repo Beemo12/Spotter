@@ -25,9 +25,11 @@ jobs:
 
       - name: Build site
         run: |
+          python3 tools/build.py
           python3 tools/platform_patch.py pwa dist/index.html
           cp web/manifest.webmanifest web/sw.js dist/
           cp -r web/icons dist/icons
+          cp -r app/img dist/img
 
       - uses: actions/configure-pages@v5
 

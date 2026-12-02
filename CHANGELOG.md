@@ -1,5 +1,39 @@
 # Changelog
 
+## 3.0.0
+The biggest update yet: a new look, splits you can pick or build, and training volume based on research.
+
+**New look**
+- Dark first with a Volt accent, real gym photos, and bigger buttons (at least 48 px) that are easy to tap mid-set.
+- Make it yours: accent colour, light or dark, corners, tab order, cards on Today, and three styles: Default, Light and Effects.
+- New app icon.
+
+**Splits**
+- 13 known splits: full body, upper/lower, push/pull/legs, PPL x2, PPL + upper/lower, upper/lower + arm day or leg day, Arnold, bro split, and Sam Sulek style.
+- Build your own split from 18 day types.
+- Let Spotter choose: it scores every split for your days, goal, experience and priority muscles, and tells you why it picked one.
+
+**Sets that fit you**
+- Weekly sets per muscle part follow training research: a minimum, an ideal range and a maximum.
+- Per workout: at most 6–8 sets per muscle, 22 sets on upper days, 18 on leg days, and 7 exercises.
+- Big lifts come first. Sets are shared fairly, so one muscle can't take them all.
+- Early warnings: if lifts go down, workouts feel too hard, or sleep drops, Spotter suggests a deload week.
+
+**Workouts**
+- Focus mode: one exercise at a time with big numbers. Tap a finished set to fix it.
+- Supersets, drop sets, warm-up and test sets.
+- kg or lbs, a plate calculator that follows what you type, and a machine's own weight for records.
+- Just let me log: no XP, badges, tips or recaps.
+
+**Your plan, your way**
+- Your own exercises, edits that stay when the plan rebuilds, and several plans.
+- Muscle map with 19 muscle parts, front and back, on one Iron to Diamond scale.
+
+**Removed**
+- The massage chair timer.
+
+**Note:** the iPhone app stays on 2.3 for now.
+
 ## 2.3.0
 **Profile settings**
 - A new Profile settings page with everything in one place: about you, goal and nutrition, schedule and split, training style, priority muscles, exercises, body check, your gym, and what happens during workouts. Changes apply right away.

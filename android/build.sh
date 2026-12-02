@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds android/build/Spotter.apk from app/index.html without Gradle.
+# Builds android/build/Spotter.apk from the app in app/ (bundled by tools/build.py), without Gradle.
 #
 # Needs: Java 17 (javac), python3, and the Android build tools.
 #   - With an Android SDK: set ANDROID_HOME (GitHub's Ubuntu runners already have it).
@@ -29,8 +29,10 @@ fi
 echo "Using android.jar: $JAR"
 
 echo "1/5 Web app"
+python3 tools/build.py
 python3 tools/platform_patch.py android "$OUT/assets/index.html"
 cp android/assets/zxing.min.js "$OUT/assets/"
+cp -r app/img "$OUT/assets/img"
 
 echo "2/5 Java"
 javac -nowarn --release 8 -Xlint:none -classpath "$JAR" -d "$OUT/obj" android/src/app/spotter/gym/*.java 2>&1 | grep -v "^warning" || true

@@ -111,7 +111,7 @@ public class MainActivity extends Activity {
   boolean isDark() { return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES; }
 
   void setBars(boolean dark) {
-    int color = dark ? 0xFF15181B : 0xFFF2F3EF;
+    int color = dark ? 0xFF0B0C0E : 0xFFF3F4F0;
     getWindow().setStatusBarColor(color);
     getWindow().setNavigationBarColor(color);
     getWindow().getDecorView().setSystemUiVisibility(dark ? 0 : (View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | 0x10));
@@ -160,6 +160,17 @@ public class MainActivity extends Activity {
     }
     @JavascriptInterface public void cancelDaily(int id) { Reminders.remove(MainActivity.this, id); }
     @JavascriptInterface public void suppTaken(String supp, String date) { Reminders.taken(MainActivity.this, supp, date); }
+    /** Colours the status and navigation bars to match the theme the user picked. */
+    @JavascriptInterface public void setBarColor(final String hex, final boolean dark) {
+      runOnUiThread(new Runnable() { public void run() {
+        try {
+          int c = android.graphics.Color.parseColor(hex);
+          getWindow().setStatusBarColor(c);
+          getWindow().setNavigationBarColor(c);
+          getWindow().getDecorView().setSystemUiVisibility(dark ? 0 : (View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | 0x10));
+        } catch (Exception e) {}
+      } });
+    }
     @JavascriptInterface public void cancelRest() {
       restEnd = 0;
       Notify.cancelAlarm(MainActivity.this);
