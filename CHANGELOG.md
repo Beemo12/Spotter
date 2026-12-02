@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.3.0
+A cleaner Spotter: every feature has one place, and less on every screen.
+
+- **One Settings screen** behind ☰ on Today, Plan, Progress and Profile. It replaces the menu, More, and the separate settings screens.
+- **Today** shows your workout and your week, nothing else unless you switch it on.
+- **Extras** stay off until you want them, one switch each in Settings: food tracker, pre-workout caffeine, supplements, cardio, progress photos, levels and badges, several plans, reps in reserve, and gym detection. Existing users keep what they already use.
+- **Workout screen:** weight, reps and Log set. Drop sets and rest-pause sets moved into the ⋯ menu of each exercise.
+- **Plan:** a sets-per-muscle chart for your plan and for this week. Gym days and workout size moved into Your split.
+- **Progress:** Recaps are a tab (weekly, monthly, yearly). Your review is in the yearly recap.
+- **What's new** pops up once after an update, then lives in Settings › About.
+- Removed: the Quick log card, the More page and the duplicate menu links. Notes are no longer offered; old notes stay readable in Settings.
+
 ## 3.2.0
 Your best split, and Spotter knows when you're at the gym.
 

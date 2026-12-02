@@ -59,7 +59,7 @@ function vToday(){
   const greet = hr < 5 ? 'Good night' : hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
   let h = `<header class="t3-top"><div><small>${now.toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'short'})}</small><h1>${greet}${prof.name ? ', ' + esc(prof.name) : ''}</h1></div><button class="t3-av" data-a="tab" data-t="profile" aria-label="Your profile">${esc((prof.name || 'You').slice(0, 1).toUpperCase())}</button></header>`;
   const parts = {whatsnew:whatsNewCard, recap:() => { const w = checkinDue(); return w ? checkinCard(w) : ''; }, deload:deloadCard, hero:heroCard, week:weekStrip3, stats:statTiles, fuel:fuelPart, supps:suppCard, quick:quickTiles, food:foodCard3};
-  L.cards.forEach(c => { if (c.on && parts[c.id] && !(simple() && SIMPLE_HIDE.includes(c.id))) h += parts[c.id](); });
+  L.cards.forEach(c => { if (c.on && parts[c.id] && !(simple() && SIMPLE_HIDE.includes(c.id)) && (typeof cardAllowed !== 'function' || cardAllowed(c.id))) h += parts[c.id](); });
   return h;
 }
 

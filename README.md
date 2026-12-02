@@ -61,15 +61,17 @@ I built it because every gym app I tried was either an empty logbook or wanted m
 ### Your progress
 - **Muscle map** of the front and back of your body: sets this week, strength, and which muscles are still recovering.
 - **Recaps** for every week, month and year, with a heatmap of the days you trained.
+- **Sets per muscle** on Plan: too few, just right or too many, for your plan and this week.
 - **Strength ranks** from Iron to Diamond, compared with standards for your body weight, age and sex.
 - **Edit any past workout**, or log one you did without your phone.
-- **Private progress photos** behind a PIN, never in your gallery.
-- **Levels, XP and 14 badges**, or turn all that off with "Just let me log".
 
-### Food and recovery
+### Extras (off until you switch them on)
 - **Calories and macros** with 100+ common foods, saved meals, water and a barcode scanner.
 - **Pre-workout caffeine** for 22 popular brands, with a warning above safe limits or when it could hurt your sleep.
-- **Supplements** with reminders, plus sleep, cardio and body weight.
+- **Supplements** with reminders, cardio, progress photos, and levels and badges. Sleep and body weight are always there.
+
+### Simple to find your way
+- Four tabs (Today, Plan, Progress, Profile) and one Settings screen behind ☰. Every feature has exactly one place.
 
 ### Make it yours
 - Accent colour, light or dark, corners, tab order, which cards show on Today, and three styles: Default, Light and Effects.

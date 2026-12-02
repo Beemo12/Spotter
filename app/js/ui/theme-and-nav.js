@@ -1,6 +1,6 @@
 'use strict';
 /* ===================== Spotter 3.0: look and feel ===================== */
-const APP_VERSION = '3.2.0';
+const APP_VERSION = '3.3.0';
 const IMG = n => (window.SPOTTER_IMG && window.SPOTTER_IMG[n]) || `img/${n}.webp`;
 
 /* ---- colour helpers ---- */
@@ -130,19 +130,12 @@ SHEETS.fab = () => {
 };
 
 /* ---- What's new ---- */
-const WHATSNEW = {v:'3.2.0', title:'Spotter 3.2', tag:'Your best split, and it knows when you’re at the gym', items:[
-  ['Find your best split', 'A few questions about you and your week, then Spotter explains the split that gets you the most out of your time. Plan › Your split.'],
-  ['Knows when you’re at the gym', 'Android app: a nudge when you arrive, the right gym’s equipment, and a reminder to finish when you leave. Your gyms › Know when I’m at the gym.'],
-  ['Smarter sets', 'Every muscle gets its minimum first, leg days get room when you train legs once a week, and big weight jumps wait for a few extra reps.'],
-  ['Easy comeback', 'Coming back after a break? Your first 2 weeks have fewer sets, so you don’t get wrecked and quit.'],
-  ['One menu, top right', 'Settings, your split, your gyms and recaps are always one tap away. Tap ☰ on any main screen.'],
-  ['56 new exercises', 'Single-arm pushdowns and cable curls, chin-ups, deadlifts, front squats, preacher curls, Nordic curls and more. 149 in total.'],
-  ['Fix a past workout', 'Typo in last week’s weights, or trained without your phone? Progress › History: edit any workout or log a past one.'],
-  ['Recaps for every week, month and year', 'Look back at any week, see monthly totals, and a year of training at a glance.'],
-  ['Recovery on your muscle map', 'See which muscles are still recovering and which are ready. Profile › Recovery.'],
-  ['Rest-pause and pyramid sets', 'Plus, if you want, log how many reps you had left in the tank.'],
-  ['Several gyms', 'Basic-Fit on weekdays, SportCity in the weekend? Each gym gets its own equipment and weights.'],
-  ['Bring your history', 'Import from Strong, Hevy or FitNotes, and save yours as a spreadsheet. Settings › Spreadsheet.']
+const WHATSNEW = {v:'3.3.0', title:'Spotter 3.3', tag:'A cleaner Spotter', items:[
+  ['Everything has one place', 'Settings are behind ☰ on every main screen. Recaps are a tab in Progress. Nothing shows up twice.'],
+  ['A calmer Today', 'Just your workout and your week. Extras like the food tracker, supplements and badges stay off until you switch them on in Settings › Extras.'],
+  ['A simpler workout screen', 'Weight, reps, Log set. Drop sets and rest-pause sets are in the ⋯ menu of each exercise.'],
+  ['Sets per muscle on Plan', 'See which muscles get too few or too many sets, for your plan and for this week.'],
+  ['Your split in one place', 'Plan › Your split now holds your split, your gym days and workout size, and Find my best split.']
 ]};
 function whatsNewCard(){
   if (S.settings.seenNew === WHATSNEW.v) return '';

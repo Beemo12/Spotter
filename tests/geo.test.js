@@ -6,11 +6,11 @@ const html=fs.readFileSync(process.env.SPOTTER_HTML || __dirname + '/../dist/ind
  const w=dom.window,d=w.document; w.scrollTo=()=>{}; const errs=[]; w.addEventListener('error',e=>errs.push(e.message));
  const click=sel=>{const el=d.querySelector(sel);if(!el)throw new Error('missing '+sel);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));};
  await sleep(500); for(let i=0;i<9;i++) click('[data-a="wznext"]'); w.eval('S.settings.seenNew="9"; save()');
- w.eval('ACT.gyms()'); ok('switch shows in the app', !!d.querySelector('[data-a="geotog"]'));
- click('[data-a="geotog"]'); ok('explains first', /stay on this phone/.test(d.querySelector('#sheetroot').textContent));
+ w.eval('ACT.menu()'); ok('switch shows in Settings › Extras', !!d.querySelector('[data-a="extra"][data-k="geo"]'));
+ click('[data-a="extra"][data-k="geo"]'); ok('explains first', /stay on this phone/.test(d.querySelector('#sheetroot').textContent));
  click('[data-a="geostart"]'); await sleep(50); ok('asks all the time next', /Allow all the time/.test(d.querySelector('#sheetroot').textContent));
  click('[data-a="geobg"]'); await sleep(50); ok('turned on', w.eval('S.settings.geo')===true);
- click('[data-a="geohere"]'); await sleep(50); ok('location saved', w.eval('curGym().lat')===52.37);
+ w.eval('ACT.gyms()'); click('[data-a="geohere"]'); await sleep(50); ok('location saved', w.eval('curGym().lat')===52.37);
  const lastSet=JSON.parse(calls.filter(c=>c[0]==='set').pop()[1]); ok('sent gyms to Android: '+JSON.stringify(lastSet), lastSet.on && lastSet.gyms.length===1 && lastSet.next);
  // second gym, arrive there
  w.eval('S.gyms.push({id:"g2",name:"SportCity",...gymSnap(),lat:52.1,lng:4.3}); save()');

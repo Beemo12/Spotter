@@ -442,3 +442,20 @@ body.fmode #coach{display:none!important}
 .btn.sq-start{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:6px 0 10px;min-height:60px}
 .sq-start small{font-size:12px;font-weight:500;opacity:.75}
 .gym-loc{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+/* sets per muscle on Plan */
+.mv-seg{margin-bottom:12px}
+.mv{display:grid;gap:7px}
+.mv-row{display:grid;grid-template-columns:96px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:14px}
+.mv-row b{text-align:right;font-variant-numeric:tabular-nums}
+.mv-track{position:relative;height:12px;border-radius:6px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+.mv-zone{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--acc) 30%,transparent)}
+.mv-fill{position:absolute;left:0;top:3px;bottom:3px;border-radius:3px;background:var(--acc-ink,var(--acc))}
+.mv-row.low .mv-fill{background:#E5484D}
+.mv-row.low b{color:#E5484D}
+.mv-row.high .mv-fill{background:#E3A21E}
+.mv-key{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);margin:12px 0 6px}
+.mv-k{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.mv-k.zone{background:color-mix(in srgb,var(--acc) 30%,transparent)}
+.mv-k.low{background:#E5484D}.mv-k.high{background:#E3A21E}
+.pg-tabs button{font-size:13px;padding-inline:4px}
+.rc-sub{margin-top:-4px}

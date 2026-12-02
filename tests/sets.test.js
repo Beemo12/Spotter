@@ -7,8 +7,8 @@ const html=fs.readFileSync(process.env.SPOTTER_HTML || __dirname + '/../dist/ind
  // history so targets exist
  w.eval('startWorkout(0); S.active.ex.forEach(x=>x.sets.forEach(s=>{s.done=true;s.w="40";s.r="10"})); finishWorkout(); closeSheet()');
  w.eval('S.settings.rir=true; startWorkout(0); UI.wFocus=0; render()');
- ok('rest-pause button in focus mode', !!d.querySelector('[data-a="addrp"]'));
- click('[data-a="addrp"]'); const ri=w.eval('S.active.ex[0].sets.findIndex(s=>s.kind==="rp")');
+ ok('no extra buttons on the main workout screen', !d.querySelector('[data-a="addrp"]') && !d.querySelector('[data-a="adddrop"]'));
+ w.eval('openSheet({type:"exmenu",ei:0})'); ok('rest-pause is in the ⋯ menu', !!d.querySelector('[data-a="exadd"][data-k="rp"]')); click('[data-a="exadd"][data-k="rp"]'); const ri=w.eval('S.active.ex[0].sets.findIndex(s=>s.kind==="rp")');
  ok('rest-pause set added at '+ri, ri>0);
  ok('rest before it is 15 s', w.eval(`setRest(S.active.ex[0], ${ri-1})`)===15);
  ok('same weight as the set before: '+w.eval(`setTarget(S.active.ex[0], ${ri}).w`), w.eval(`setTarget(S.active.ex[0], ${ri}).w`)===w.eval(`setTarget(S.active.ex[0], ${ri-1}).w`));

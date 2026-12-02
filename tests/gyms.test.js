@@ -4,7 +4,7 @@ const html=fs.readFileSync(process.env.SPOTTER_HTML || __dirname + '/../dist/ind
  const errs=[]; w.addEventListener('error',e=>errs.push(e.message));
  const click=sel=>{const el=d.querySelector(sel);if(!el)throw new Error('missing '+sel);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));};
  await sleep(400); for(let i=0;i<9;i++) click('[data-a="wznext"]'); w.eval('S.settings.seenNew="3.0.0"; save()');
- w.eval('UI.tab="today"; render()'); click('[data-a="menu"]'); ok('menu has Your gyms', !!d.querySelector('[data-go="gyms"]')); click('[data-go="gyms"]');
+ w.eval('UI.tab="today"; render()'); click('[data-a="menu"]'); ok('☰ opens Settings with Your gyms', !!d.querySelector('#view [data-a="gyms"]')); click('#view [data-a="gyms"]');
  ok('gyms page: My gym', /My gym/.test(d.querySelector('#view').textContent));
  click('[data-a="gymren"]'); d.getElementById('gymname').value='Basic-Fit'; click('[data-a="gymrensave"]'); ok('renamed', w.eval('curGym().name')==='Basic-Fit');
  click('[data-a="gymadd"]'); d.getElementById('gymnew').value='SportCity'; click('[data-a="gymaddsave"]'); ok('added and switched', w.eval('curGym().name')==='SportCity');

@@ -13,7 +13,7 @@ Open `index.html` in a browser to run Spotter straight from these files. For And
 | `js/plan/` | Workout templates (`templates.js`) and splits: presets, build your own, Spotter's pick (`splits.js`) |
 | `js/views/` | One file per screen: `today.js`, `workout.js`, `plan.js`, `progress.js`, `profile.js`, `muscle-map.js`, `setup.js`, settings and more |
 | `js/actions/` | What happens when you tap something |
-| `js/features/` | Check-ins, the weekly recap, reviews, cardio, photos, barcodes, the Android bridge, and `my-plan.js` (your own exercises, plan edits, multiple plans, supersets, drop sets), `history-edit.js`, `recaps.js`, `recovery.js`, `set-types.js`, `gyms.js`, `csv.js`, `menu.js`, `geo.js` (at the gym), `split-quiz.js` (find your best split) |
+| `js/features/` | Check-ins, the weekly recap, reviews, cardio, photos, barcodes, the Android bridge, and `my-plan.js` (your own exercises, plan edits, multiple plans, supersets, drop sets), `history-edit.js`, `recaps.js`, `recovery.js`, `set-types.js`, `gyms.js`, `csv.js`, `menu.js`, `geo.js` (at the gym), `split-quiz.js` (find your best split), `simplify.js` (loaded last: decides what shows where, Extras, the one Settings screen) |
 | `js/ui/` | Theme colours, Look and feel, the tab bar |
 | `js/main.js` | Starts the app |
 | `img/` | The gym photos (credits in `img/CREDITS.md`) |
