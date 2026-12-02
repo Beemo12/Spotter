@@ -1,6 +1,6 @@
 'use strict';
 /* ===================== Spotter 3.0: look and feel ===================== */
-const APP_VERSION = '3.0.0';
+const APP_VERSION = '3.2.0';
 const IMG = n => (window.SPOTTER_IMG && window.SPOTTER_IMG[n]) || `img/${n}.webp`;
 
 /* ---- colour helpers ---- */
@@ -130,21 +130,19 @@ SHEETS.fab = () => {
 };
 
 /* ---- What's new ---- */
-const WHATSNEW = {v:'3.0.0', title:'Spotter 3.0', tag:'Make it yours', items:[
-  ['Sets that fit you', 'Research-based sets per muscle, per workout and per week. And if you’re doing too much, Spotter tells you to take a lighter week.'],
-  ['Your split, your way', 'Bro split, Arnold, Sam Sulek style, PPL and more, or build your own. Or let Spotter pick the best one for you. Plan › Your split.'],
-  ['A brand-new look', 'Cleaner screens, less text, and real gym photos.'],
-  ['Make it yours', 'Pick your accent colour, background, corners, icons, tab order and the cards on Today. Profile › More › Look and feel.'],
-  ['Three styles', 'Default, Light (simple and fast) and Effects (glass, glow and motion).'],
-  ['Four tabs and a + button', 'Today, Plan, Progress and Profile. The + button logs anything in two taps.'],
-  ['Your weekly recap', 'Your week in a story you tap through, under a new name.'],
-  ['Your own exercises', 'Create exercises with their muscles, equipment, reps and rest. Exercises › Create your own.'],
-  ['Your changes stay', 'Swaps, added or removed exercises and supersets survive when your plan rebuilds.'],
-  ['More than one plan', 'Keep a plan for every goal, like a cut and a bulk, and switch in two taps. Plan › Your plans.'],
-  ['Supersets and drop sets', 'Pair two exercises and rest only after the second. Add a drop set after your last set.'],
-  ['kg or lbs', 'Settings › Units. Weight steps become real plate steps.'],
-  ['Plate calculator', 'Barbell and plate-loaded exercises show which plates go on each side.'],
-  ['Just let me log', 'Settings › Features. No XP, tips or recaps, and weight suggestions can go too.']
+const WHATSNEW = {v:'3.2.0', title:'Spotter 3.2', tag:'Your best split, and it knows when you’re at the gym', items:[
+  ['Find your best split', 'A few questions about you and your week, then Spotter explains the split that gets you the most out of your time. Plan › Your split.'],
+  ['Knows when you’re at the gym', 'Android app: a nudge when you arrive, the right gym’s equipment, and a reminder to finish when you leave. Your gyms › Know when I’m at the gym.'],
+  ['Smarter sets', 'Every muscle gets its minimum first, leg days get room when you train legs once a week, and big weight jumps wait for a few extra reps.'],
+  ['Easy comeback', 'Coming back after a break? Your first 2 weeks have fewer sets, so you don’t get wrecked and quit.'],
+  ['One menu, top right', 'Settings, your split, your gyms and recaps are always one tap away. Tap ☰ on any main screen.'],
+  ['56 new exercises', 'Single-arm pushdowns and cable curls, chin-ups, deadlifts, front squats, preacher curls, Nordic curls and more. 149 in total.'],
+  ['Fix a past workout', 'Typo in last week’s weights, or trained without your phone? Progress › History: edit any workout or log a past one.'],
+  ['Recaps for every week, month and year', 'Look back at any week, see monthly totals, and a year of training at a glance.'],
+  ['Recovery on your muscle map', 'See which muscles are still recovering and which are ready. Profile › Recovery.'],
+  ['Rest-pause and pyramid sets', 'Plus, if you want, log how many reps you had left in the tank.'],
+  ['Several gyms', 'Basic-Fit on weekdays, SportCity in the weekend? Each gym gets its own equipment and weights.'],
+  ['Bring your history', 'Import from Strong, Hevy or FitNotes, and save yours as a spreadsheet. Settings › Spreadsheet.']
 ]};
 function whatsNewCard(){
   if (S.settings.seenNew === WHATSNEW.v) return '';

@@ -25,7 +25,7 @@ class Backup {
         if (q != null) { if (q.moveToFirst()) target = ContentUris.withAppendedId(coll, q.getLong(0)); q.close(); }
         if (target == null) {
           ContentValues v = new ContentValues();
-          v.put("_display_name", name); v.put("mime_type", "application/json"); v.put("relative_path", rel);
+          v.put("_display_name", name); v.put("mime_type", name.endsWith(".csv") ? "text/csv" : "application/json"); v.put("relative_path", rel);
           target = cr.insert(coll, v);
         }
         if (target == null) return false;

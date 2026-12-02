@@ -1,0 +1,16 @@
+const {JSDOM}=require('jsdom'); const fs=require('fs');
+const w=new JSDOM(fs.readFileSync(process.env.SPOTTER_HTML || __dirname + '/../dist/index.html','utf8'),{runScripts:'dangerously',url:'https://example.test/',pretendToBeVisual:true}).window; w.scrollTo=()=>{}; w.HTMLElement.prototype.scrollIntoView=function(){};
+const d=w.document, errs=[]; w.addEventListener('error',e=>errs.push(e.message)); const ok=(n,v)=>console.log((v?'PASS ':'FAIL ')+n);
+const click=sel=>{const el=d.querySelector(sel);if(!el)throw new Error('missing '+sel);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));};
+setTimeout(()=>{ try{ for(let i=0;i<9;i++) click('[data-a="wznext"]');
+ w.eval('startWorkout(S.program.next); S.active.ex.unshift(makeEx("bb_bench",{rep:[6,10],rest:150,role:"main",sets:3,p:"hpush"})); UI.wFocus=0; render()');
+ click('.fm-go'); w.eval('stopRest(); render()'); click('.fm-go'); w.eval('stopRest(); render()');
+ ok('two sets logged, done dots are tappable', d.querySelectorAll('.fm-dotb').length===2);
+ click('.fm-dotb[data-s="0"]'); ok('tapping set 1 opens it for changes', /Changing a logged set/.test(d.getElementById('fm').textContent) && /Save changes/.test(d.querySelector('.fm-go').textContent));
+ click('[data-a="fmstep"][data-f="r"][data-d="-1"]'); click('[data-a="fmsave"]');
+ ok('changed reps saved, set still done, back on set 3', w.eval('S.active.ex[0].sets[0].done') && d.querySelector('.fm-dots i.c').textContent==='3');
+ click('.fm-dotb[data-s="1"]'); click('[data-a="fmundo"]'); ok('Undo makes set 2 open again', !w.eval('S.active.ex[0].sets[1].done') && d.querySelector('.fm-dots i.c').textContent==='2');
+ const inp=d.querySelector('.fm-num[data-in="w"]'); inp.value='100'; inp.dispatchEvent(new w.Event('input',{bubbles:true}));
+ ok('typing 100 updates the plates: '+d.getElementById('fm-plates').textContent, /25 \+ 15/.test(d.getElementById('fm-plates').textContent));
+ ok('…while the field keeps your typing', d.querySelector('.fm-num[data-in="w"]')===inp);
+ console.log('errors', errs); }catch(e){console.log('FAIL',e.message,errs)} process.exit(0); },400);

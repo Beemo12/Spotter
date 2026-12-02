@@ -1,0 +1,25 @@
+# Tests
+
+Each test loads the built app in [jsdom](https://github.com/jsdom/jsdom) and clicks through it like a person would.
+
+```bash
+python3 tools/build.py          # builds dist/index.html
+npm install jsdom               # once
+node tests/splits.test.js       # one test
+for t in tests/*.test.js; do node "$t"; done
+```
+
+| Test | What it checks |
+|---|---|
+| `audit.test.js` | Builds plans for about 2,500 random profiles and checks every set rule: weekly minimum and maximum per muscle part, sets per muscle per workout, workout totals, exercise count, time and equipment |
+| `longrun.test.js` | Follows a plan for 12 weeks and looks for bad targets and weight jumps |
+| `splits.test.js` | Every split against the limits, Spotter's pick, the split picker and building your own |
+| `hist.test.js` | Editing past workouts and logging a missed one |
+| `sets.test.js` | Rest-pause, pyramid sets and reps in reserve |
+| `gyms.test.js` | Several gyms with their own equipment |
+| `geo.test.js` | Arriving at and leaving the gym, with a fake Android bridge |
+| `csv.test.js` | CSV export and import from Strong and Hevy |
+| `recov.test.js` | Overreaching warnings |
+| `m3.test.js`, `edit.test.js` | kg and lbs, plate calculator, fixing a logged set |
+| `exnew.test.js` | All 149 exercises load, have muscles and show up as swaps |
+| `sweep.test.js` | Opens every screen in kg and lbs and fails on any error |

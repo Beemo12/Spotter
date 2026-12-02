@@ -1,5 +1,50 @@
 # Changelog
 
+## 3.2.0
+Your best split, and Spotter knows when you're at the gym.
+
+**Find your best split**
+- A short story you tap through, like the weekly recap: have you trained before, on and off or steadily, how long you've been going this time, your days, time, goal, priority muscles, what you like and how you sleep.
+- Spotter builds every split that fits and explains the best one in plain words: why it fits, your week, sets per muscle, and what to do.
+- Coming back after a break: your first 2 weeks get fewer sets, so you don't get wrecked and quit.
+- Short on sleep: sets aim for the bottom of the ideal range.
+
+**At the gym (Android)**
+- Save your gym's location once. When you arrive: a nudge to start today's workout, and Spotter switches to that gym's equipment. When you leave with a workout open: a reminder to finish it.
+- Off by default. Your locations never leave your phone.
+
+**Smarter sets**
+- Every muscle part gets its weekly minimum first, then its ideal range, then its target.
+- Leg days get room for every leg muscle when you train legs once a week. Full body days can have up to 25 sets.
+- Abs (no weekly minimum) make room first when a workout is full.
+- A muscle that's short on sets gets an extra exercise on a day with room, instead of swapping out a big lift.
+- "Too easy" after a workout only adds sets where they're safe: never past a muscle's maximum or the workout limits.
+- When a muscle is short, Spotter tries each fix for real and only suggests the ones that work.
+- Big weight jumps (more than 12% heavier) wait until you can do 3 extra reps.
+
+## 3.1.0
+Easier to find, and more ways to train.
+
+**Easier to find**
+- One menu button, top right on Today, Plan, Progress and Profile: profile settings, your split, your gyms, recaps, look and feel, settings and more.
+
+**Your history**
+- Edit any past workout: weights, reps, sets, exercises, date and length. Your next weight suggestions update with it.
+- Log a workout you did without your phone, starting from one of your plan's workouts.
+- Recaps for every week, month and year. The current week isn't graded until it's over.
+- A year of training at a glance, lifetime kilos lifted, and your strength compared with your body weight.
+- Save your history as a CSV, and bring it in from Strong, Hevy or FitNotes.
+
+**Training**
+- 56 new exercises (149 in total): single-arm pushdowns and cable curls, preacher curls, chin-ups, close-grip pulldowns, Pendlay rows, deadlifts, sumo deadlifts, front squats, Nordic curls, cable pull-throughs, ab wheel, woodchops and more.
+- Recovery on the muscle map: recovering, almost ready or ready, per muscle part.
+- Rest-pause sets: 15 seconds rest, then as many reps as you can with the same weight.
+- Pyramid sets, per exercise: heavier with fewer reps every set.
+- Optional: log how many reps you had left in the tank (RIR) after each set.
+
+**Gyms**
+- Several gyms, each with its own name, equipment, dumbbells, plates and weight jumps. Switch and your plan rebuilds with what that gym has.
+
 ## 3.0.0
 The biggest update yet: a new look, splits you can pick or build, and training volume based on research.
 

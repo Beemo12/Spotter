@@ -1,0 +1,21 @@
+const {JSDOM}=require('jsdom'); const fs=require('fs');
+const html=fs.readFileSync(process.env.SPOTTER_HTML || __dirname + '/../dist/index.html','utf8'); const sleep=ms=>new Promise(r=>setTimeout(r,ms)); let fails=0; const ok=(n,v)=>{ if(!v) fails++; console.log((v?'PASS ':'FAIL ')+n); };
+(async()=>{ try { const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.test/',pretendToBeVisual:true}); const w=dom.window,d=w.document; w.scrollTo=()=>{}; w.HTMLElement.prototype.scrollIntoView=function(){};
+ const errs=[]; w.addEventListener('error',e=>errs.push(e.message));
+ const click=sel=>{const el=d.querySelector(sel);if(!el)throw new Error('missing '+sel);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));};
+ await sleep(400); for(let i=0;i<9;i++) click('[data-a="wznext"]'); w.eval('S.settings.seenNew="3.0.0"; save()');
+ w.eval('UI.tab="today"; render()'); click('[data-a="menu"]'); ok('menu has Your gyms', !!d.querySelector('[data-go="gyms"]')); click('[data-go="gyms"]');
+ ok('gyms page: My gym', /My gym/.test(d.querySelector('#view').textContent));
+ click('[data-a="gymren"]'); d.getElementById('gymname').value='Basic-Fit'; click('[data-a="gymrensave"]'); ok('renamed', w.eval('curGym().name')==='Basic-Fit');
+ click('[data-a="gymadd"]'); d.getElementById('gymnew').value='SportCity'; click('[data-a="gymaddsave"]'); ok('added and switched', w.eval('curGym().name')==='SportCity');
+ // SportCity: no smith, no barbell, dumbbells to 30
+ w.eval('P().equip.smith=false; P().equip.bb=false; P().dbMax=30; save(); buildProgram()');
+ const usesSmith=()=>w.eval('S.program.workouts.some(x=>x.slots.some(s=>["smith","bb"].includes(EXM[s.ex].eq)))');
+ ok('SportCity plan has no Smith or barbell', !usesSmith());
+ const bf=w.eval('S.gyms.find(g=>g.name==="Basic-Fit").id'); w.eval(`ACT.gymuse({dataset:{id:"${bf}"}})`);
+ ok('back at Basic-Fit: equipment restored', w.eval('P().equip.smith')===true && w.eval('P().dbMax')===40);
+ ok('SportCity kept its own settings', w.eval('S.gyms.find(g=>g.name==="SportCity").dbMax')===30);
+ w.eval('UI.tab="today"; render()'); ok('Today shows the gym chip', /At Basic-Fit/.test(d.querySelector('#view').textContent));
+ w.eval('UI.tab="profileedit"; render()'); ok('profile settings shows gym name', /Your gym: Basic-Fit/.test(d.querySelector('#view').textContent));
+ ok('no errors '+JSON.stringify(errs), !errs.length); console.log(fails? fails+' FAILED':'ALL PASS');
+} catch(e){ console.log('CRASH', e.stack); } process.exit(0); })();

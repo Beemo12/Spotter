@@ -21,14 +21,14 @@ const FAMILY = {
 };
 const FAM_OF = {};
 Object.entries({
-  hpress:'bb_bench db_bench smith_bench machine_chest incline_db incline_smith incline_bb pushup cg_bench', vpress:'db_ohp machine_ohp smith_ohp bb_ohp arnold',
-  fly:'pec_deck cable_fly low_cable_fly db_fly', vpull:'lat_pulldown neutral_pulldown single_arm_pulldown pullup assisted_pullup straight_arm db_pullover',
-  row:'seated_row machine_row cs_db_row one_arm_row bb_row', raise:'db_lat_raise cable_lat_raise rev_pec_deck face_pull db_rear_fly', shrug:'db_shrug smith_shrug',
-  curl:'db_curl incline_curl hammer_curl ez_curl cable_curl bayesian rope_hammer spider_curl conc_curl', ext:'rope_pushdown bar_pushdown oh_cable_ext db_oh_ext ez_skull db_skull kickback',
-  dip:'dip assisted_dip', squat:'bb_squat smith_squat hack_squat leg_press goblet', lunge:'bulgarian walking_lunge reverse_lunge step_up smith_split',
-  hinge:'bb_rdl db_rdl smith_rdl single_rdl back_ext kb_swing', thrust:'bb_hip_thrust smith_hip_thrust glute_machine db_glute_bridge cable_kickback',
-  legiso:'leg_ext leg_curl db_leg_curl hip_abd hip_add', calf:'calf_machine leg_press_calf smith_calf db_calf',
-  core:'cable_crunch hanging_knee reverse_crunch dead_bug plank side_plank pallof bird_dog'
+  hpress:'bb_bench db_bench smith_bench machine_chest incline_db incline_smith incline_bb pushup cg_bench decline_db low_incline_db incline_machine deficit_pushup', vpress:'db_ohp machine_ohp smith_ohp bb_ohp arnold',
+  fly:'pec_deck cable_fly low_cable_fly db_fly single_cable_fly high_low_fly incline_db_fly', vpull:'lat_pulldown neutral_pulldown single_arm_pulldown pullup assisted_pullup straight_arm db_pullover chinup cg_pulldown rope_pullover',
+  row:'seated_row machine_row cs_db_row one_arm_row bb_row single_cable_row pendlay_row smith_row inverted_row rear_delt_row', raise:'db_lat_raise cable_lat_raise rev_pec_deck face_pull db_rear_fly lean_lat_raise cable_y_raise cable_upright_row db_front_raise cable_rear_fly', shrug:'db_shrug smith_shrug cable_shrug bb_shrug',
+  curl:'db_curl incline_curl hammer_curl ez_curl cable_curl bayesian rope_hammer spider_curl conc_curl single_cable_curl preacher_ez db_preacher drag_curl zottman cross_hammer rev_curl', ext:'rope_pushdown bar_pushdown oh_cable_ext db_oh_ext ez_skull db_skull kickback single_pushdown cross_pushdown ez_oh_ext jm_press',
+  dip:'dip assisted_dip bench_dip', squat:'bb_squat smith_squat hack_squat leg_press goblet front_squat heel_goblet single_leg_press', lunge:'bulgarian walking_lunge reverse_lunge step_up smith_split smith_reverse_lunge',
+  hinge:'bb_rdl db_rdl smith_rdl single_rdl back_ext kb_swing bb_deadlift sumo_deadlift smith_good_morning rack_pull cable_pullthrough', thrust:'bb_hip_thrust smith_hip_thrust glute_machine db_glute_bridge cable_kickback single_hip_thrust',
+  legiso:'leg_ext leg_curl db_leg_curl hip_abd hip_add single_leg_ext single_leg_curl nordic cable_abd', calf:'calf_machine leg_press_calf smith_calf db_calf seated_db_calf single_calf',
+  core:'cable_crunch hanging_knee reverse_crunch dead_bug plank side_plank pallof bird_dog ab_wheel woodchop hanging_leg_raise weighted_crunch copenhagen hollow_hold'
 }).forEach(([f, ids]) => ids.split(' ').forEach(id => FAM_OF[id] = f));
 
 const WU_WHY = {

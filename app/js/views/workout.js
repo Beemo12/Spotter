@@ -16,7 +16,7 @@ function ring(done, total, size = 40){
 function setRow3(x, ei, s, si, e){
   const bw = isBW(e), k = kindOf(s), t = setTarget(x, si), wn = workIdx(x, si);
   const ph = t.r == null ? 'reps' : t.rr ? `${x.rep[0]}–${x.rep[1]}` : String(t.r);
-  const badge = k === 'warm' ? 'W' : k === 'test' ? 'T' : k === 'drop' ? 'D' : String(wn + 1), label = k === 'warm' ? 'Warm-up set' : k === 'test' ? 'Test set' : k === 'drop' ? 'Drop set' : `Set ${wn + 1}`;
+  const badge = k === 'warm' ? 'W' : k === 'test' ? 'T' : k === 'drop' ? 'D' : k === 'rp' ? 'RP' : String(wn + 1), label = k === 'warm' ? 'Warm-up set' : k === 'test' ? 'Test set' : k === 'drop' ? 'Drop set' : k === 'rp' ? 'Rest-pause set' : `Set ${wn + 1}`;
   const wl = bw ? '+' + U() : e.eq === 'assist' ? 'help ' + U() : U(), rl = e.k === 't' ? 'sec' : 'reps';
   const p = pending(), nx = p && p.ei === ei && p.si === si;
   return `<div class="set3 ${s.done ? 'done' : ''} ${nx ? 'next' : ''} ${k !== 'work' ? 'xk ' + k : ''}" data-st="${t.st}">`
@@ -115,7 +115,7 @@ function fmRest(a){
   if (p){
     const x = a.ex[p.ei], e = EXM[x.ex], t = setTarget(x, p.si), wn = workIdx(x, p.si), kind = kindOf(x.sets[p.si]);
     const tw = t.w == null ? '' : isBW(e) && !t.w ? '' : `${wfmt(t.w)} × `, tr = t.r == null ? `${x.rep[0]}–${x.rep[1]}` : t.r;
-    nextCard = `<div class="fm-next">${zoomPic(x.ex, 'fmmini', true)}<div><small>Next · ${kind === 'warm' ? 'warm-up set' : kind === 'test' ? 'test set' : kind === 'drop' ? 'drop set' : `set ${wn + 1} of ${workCount(x)}`}</small><b>${esc(e.n)}</b><em>${tw}${tr}${e.k === 't' ? ' sec' : ''}</em></div></div>`;
+    nextCard = `<div class="fm-next">${zoomPic(x.ex, 'fmmini', true)}<div><small>Next · ${kind === 'warm' ? 'warm-up set' : kind === 'test' ? 'test set' : kind === 'drop' ? 'drop set' : kind === 'rp' ? 'rest-pause set' : `set ${wn + 1} of ${workCount(x)}`}</small><b>${esc(e.n)}</b><em>${tw}${tr}${e.k === 't' ? ' sec' : ''}</em></div></div>`;
   }
   const tip = REST_TIPS[a.ex.reduce((n, x) => n + x.sets.filter(s => s.done).length, 0) % REST_TIPS.length];
   return `<div class="fm-rest"><div class="fm-ring"><svg viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="118" fill="none" stroke="var(--surface2)" stroke-width="12"/><circle id="fm-rp" cx="130" cy="130" r="118" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - k)).toFixed(1)}" transform="rotate(-90 130 130)"/></svg><div><span><small>Rest</small><b id="fm-rt">${mmss(left)}</b></span></div></div>
@@ -131,7 +131,7 @@ function vWorkoutFocus(){
   let si = x.sets.findIndex(s => !s.done);
   const ed = UI.fmEdit, editing = !!(ed && ed.ei === ei && x.sets[ed.si] && x.sets[ed.si].done);
   if (editing) si = ed.si;
-  const dots = cur => `<div class="fm-dots">${x.sets.map((z, j) => { const kk = kindOf(z), lab = z.done ? '✓' : kk === 'warm' ? 'W' : kk === 'test' ? 'T' : kk === 'drop' ? 'D' : workIdx(x, j) + 1, cls = `${z.done ? 'd' : ''} ${j === cur ? 'c' : ''} ${kk !== 'work' ? 'xk' : ''}`;
+  const dots = cur => `<div class="fm-dots">${x.sets.map((z, j) => { const kk = kindOf(z), lab = z.done ? '✓' : kk === 'warm' ? 'W' : kk === 'test' ? 'T' : kk === 'drop' ? 'D' : kk === 'rp' ? 'RP' : k === 'rp' ? 'RP' : workIdx(x, j) + 1, cls = `${z.done ? 'd' : ''} ${j === cur ? 'c' : ''} ${kk !== 'work' ? 'xk' : ''}`;
     return z.done ? `<button class="fm-dotb" data-a="fmedit" data-e="${ei}" data-s="${j}" aria-label="Change set ${j + 1}"><i class="${cls}">${lab}</i></button>` : `<i class="${cls}">${lab}</i>`; }).join('')}<span>${editing ? 'Changing a logged set' : cur < 0 ? 'Tap a ✓ to change a set' : ''}</span></div>`;
   const prev = a.ex[ei - 1], next = a.ex[ei + 1];
   const nav = `<div class="fm-nav">${prev ? `<button data-a="wfocus" data-e="${ei - 1}">‹ ${esc(EXM[prev.ex].n)}</button>` : '<span></span>'}${next ? `<button data-a="wfocus" data-e="${ei + 1}">${esc(EXM[next.ex].n)} ›</button>` : '<span></span>'}</div>`;
@@ -141,7 +141,7 @@ function vWorkoutFocus(){
   h += `<div class="ex3-chips">${ssChip(ei)}<span>${GN(MG(e.id))}</span><span>${workCount(x)} × ${x.rep[0]}–${x.rep[1]} ${e.k === 't' ? 'sec' : 'reps'}</span><span>Rest ${restLabel(x.rest)}</span></div>`;
   if (si < 0) return h + dots(-1) + `<div class="fm-done"><div class="fm-donei">${CHECK_I}</div><p class="big">${esc(e.n)} done</p>${next ? `<button class="fm-go" data-a="wfocus" data-e="${ei + 1}">Next: ${esc(EXM[next.ex].n)}</button>` : ''}</div>${nav}</div>`;
   const s = x.sets[si], t = setTarget(x, si), k = kindOf(s), bw = isBW(e), wn = workIdx(x, si);
-  const label = k === 'warm' ? 'Warm-up set' : k === 'test' ? 'Test set' : k === 'drop' ? 'Drop set' : `Set ${wn + 1} of ${workCount(x)}`;
+  const label = k === 'warm' ? 'Warm-up set' : k === 'test' ? 'Test set' : k === 'drop' ? 'Drop set' : k === 'rp' ? 'Rest-pause set' : `Set ${wn + 1} of ${workCount(x)}`;
   h += dots(si).replace('<span></span>', `<span>${label}</span>`);
   const wph = t.w == null ? '0' : bw && !t.w ? '0' : wNum(t.w), rph = t.r == null ? String(x.rep[0]) : String(t.r);
   const stepper = (fld, title, ph, unit, mode) => `<div class="fm-st"><small>${title}</small><label class="fm-val"><input class="fm-num" inputmode="${mode}" data-in="${fld}" data-e="${ei}" data-s="${si}" value="${esc(fld === 'w' ? wNum(s[fld]) : s[fld])}" placeholder="${ph}" aria-label="${title}, ${label}">${unit ? `<span class="fm-unit">${unit}</span>` : ''}</label><div class="fm-pm"><button data-a="fmstep" data-f="${fld}" data-d="-1" data-e="${ei}" data-s="${si}" aria-label="Less ${title.toLowerCase()}">−</button><button data-a="fmstep" data-f="${fld}" data-d="1" data-e="${ei}" data-s="${si}" aria-label="More ${title.toLowerCase()}">+</button></div></div>`;
@@ -150,7 +150,7 @@ function vWorkoutFocus(){
   const hint = exHint(x, ei, wFocusFirstMain(a));
   h += `<p class="fm-note">${hint}${t.msg && !/Last time/.test(t.msg) ? ` <b>${esc(t.msg)}.</b>` : ''}</p>`;
   if (editing) return h + `<button class="fm-go" data-a="fmsave">${CHECK_I}Save changes</button><div class="fm-more"><button class="pill3b" data-a="fmundo" data-e="${ei}" data-s="${si}">Undo this set</button><button class="pill3b" data-a="fmsave">Back</button></div>` + nav + `</div>`;
-  h += `<button class="fm-go" data-a="set" data-e="${ei}" data-s="${si}">${CHECK_I}Log ${k === 'warm' ? 'warm-up set' : k === 'test' ? 'test set' : k === 'drop' ? 'drop set' : 'set'}</button><div class="fm-more"><button class="pill3b" data-a="adddrop" data-e="${ei}">+ Drop set</button></div>` + nav + `</div>`;
+  h += `<button class="fm-go" data-a="set" data-e="${ei}" data-s="${si}">${CHECK_I}Log ${k === 'warm' ? 'warm-up set' : k === 'test' ? 'test set' : k === 'drop' ? 'drop set' : k === 'rp' ? 'rest-pause set' : 'set'}</button><div class="fm-more"><button class="pill3b" data-a="adddrop" data-e="${ei}">+ Drop set</button></div>` + nav + `</div>`;
   return h;
 }
 const wFocusFirstMain = a => a.ex.findIndex(x => x.role === 'main' && !isBW(EXM[x.ex]) && EXM[x.ex].eq !== 'assist');

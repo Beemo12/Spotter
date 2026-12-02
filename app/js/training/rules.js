@@ -57,6 +57,9 @@ function target0(exId, idx, rep){
   if (r >= hi){
     if (e.eq === 'assist') { const nw = Math.max(0, Math.round((w - s) * 100) / 100); return {w:nw, r:lo, rr:true, st:'up', msg:`${wfmt(w-nw)} less help, earned`}; }
     if (e.eq === 'db' && w + s > P().dbMax) return {w, r:r+1, st:'reps', msg:'Heaviest dumbbell: add reps'};
+    // A big jump (more than 12% heavier, like 5 kg on a 20 kg cable raise): earn it with a few extra reps first,
+    // so the heavier weight doesn't drop you far below the range.
+    if (w > 0 && s / w > 0.12 && r < hi + 3) return {w, r:r + 1, st:'reps', msg:`The next step is a big jump: get ${hi + 3} reps first`};
     return {w:Math.round((w + s) * 100) / 100, r:lo, rr:true, st:'up', msg:`+${wfmt(s)} earned`};
   }
   if (r < lo - 2){

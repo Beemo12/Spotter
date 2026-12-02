@@ -29,6 +29,22 @@ I built it because every gym app I tried was either a blank logbook or wanted a 
 | **Muscle map** | **Progress** | **Look and feel** | **Light mode** |
 | <img src="docs/screenshots/profile.png" width="200"> | <img src="docs/screenshots/progress.png" width="200"> | <img src="docs/screenshots/look.png" width="200"> | <img src="docs/screenshots/today-light.png" width="200"> |
 
+## What's new in 3.2
+- **Find your best split:** a short story with questions about you, then a plain-words explanation of the split that fits you best.
+- **Knows when you're at the gym** (Android): a nudge when you arrive, the right gym's equipment, and a reminder to finish when you leave. Off by default, locations stay on your phone.
+- **Smarter sets:** minimums first, room on once-a-week leg days, safe "too easy" tweaks, and fixes Spotter has actually tested.
+- **Easy comeback:** 2 lighter weeks after a break.
+
+## What's new in 3.1
+- **One menu**, top right on every main screen, for settings, your split, your gyms and recaps.
+- **Edit past workouts** or log one you did without your phone.
+- **Recaps** for every week, month and year, with a yearly heatmap.
+- **Recovery** on the muscle map.
+- **Rest-pause and pyramid sets**, and optional reps-in-reserve logging.
+- **Several gyms**, each with its own equipment.
+- **CSV export**, and import from Strong, Hevy and FitNotes.
+- **56 new exercises**, like single-arm pushdowns and cable curls, chin-ups, deadlifts, front squats, Nordic curls and more.
+
 ## What's new in 3.0
 - **A new look:** dark first, a Volt accent, real gym photos, and every button at least 48 px so it's easy to tap mid-set.
 - **Make it yours:** accent colour, light or dark, corners, tab order, which cards show on Today, and three styles (Default, Light, Effects).
@@ -49,7 +65,11 @@ I built it because every gym app I tried was either a blank logbook or wanted a 
 - **Rest timer on the lock screen** with a vibration when rest is over.
 - **Warm-up, test and drop sets** that never mess up your progress or records.
 - **Deload weeks** when lifts stall or red flags show up: lighter weights and half the sets.
+<<<<<<< Updated upstream
 - **93 exercises** with step-by-step instructions, the science on why each one works, and common mistakes.
+=======
+- **149 exercises** with step-by-step instructions, the science on why each one works, and common mistakes.
+>>>>>>> Stashed changes
 - **Body check:** pelvic tilt, rounded shoulders, sensitive knees, lower back or shoulders change your warm-up and swap out exercises that tend to hurt.
 
 ### Food and recovery

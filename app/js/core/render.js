@@ -12,6 +12,7 @@ const ICONS = {
   settings:'<path d=""M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'
 };
 
+const VIEWS = {}; // screens added by later files: VIEWS.name = () => html
 function render(){
   applyTheme();
   if (!S.onboarded && !UI.wiz) UI.wiz = {i:0, d:clone(S.profile), food:S.food.enabled, edit:false};
@@ -21,7 +22,7 @@ function render(){
   if (UI.wiz) morph(v, vWizard());
   else {
     const sub = backFor(UI.tab);
-    morph(v, sub + ({today:vToday, plan:vPlan, lib:vLib, progress:vProgress, food:vFood, settings:vSettings, notes:vNotes, more:vMore, profile:vProfile, learn:vLearn, photos:vPhotos, review:vReview, checkin:vCheckin, profileedit:vProfileEdit, supps:vSupps, look:vLook}[UI.tab] || vToday)());
+    morph(v, sub + ({today:vToday, plan:vPlan, lib:vLib, progress:vProgress, food:vFood, settings:vSettings, notes:vNotes, more:vMore, profile:vProfile, learn:vLearn, photos:vPhotos, review:vReview, checkin:vCheckin, profileedit:vProfileEdit, supps:vSupps, look:vLook}[UI.tab] || VIEWS[UI.tab] || vToday)());
   }
   renderNav(); renderCoach(); tick(); updateSecure();
 }

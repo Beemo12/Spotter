@@ -179,3 +179,44 @@ const splitRow = () => { const x = currentSplit();
   return `<button class="navrow ic" data-a="split">${CAL_I}<span>Your split<small>${esc(x.n)}${x.auto ? ' (Spotter’s pick)' : ''} · ${x.d.length} days</small></span></button>`; };
 { const base = vPlan; vPlan = () => base().replace('<button class="navrow ic" data-a="plansize">', splitRow() + '<button class="navrow ic" data-a="plansize">'); }
 { const base = vProfileEdit; vProfileEdit = () => base().replace(/<p class="small muted mt">Split<\/p><div class="chips">[\s\S]*?<\/div><p class="note">If your split[^<]*<\/p>/, `<p class="small muted mt">Split</p>${splitRow()}`); }
+
+/* ---------- "Too easy" / "Too hard" after a workout ----------
+   More sets only where they help and are safe: never past a muscle's weekly maximum, the per-muscle
+   limit for one workout, or the workout total. Fewer sets come off muscles with the most to spare. */
+function applyTweakOnce(w, sign, ws){
+  ws = ws || (S.program && S.program.workouts.includes(w) ? S.program.workouts : [w]);
+  const f = planFrac(ws), acc = w.slots.filter(sl => sl.role !== 'main');
+  if (sign < 0){
+    acc.filter(sl => sl.sets > 2).sort((a, b) => (f[MG(b.ex)] - partMin(MG(b.ex))) - (f[MG(a.ex)] - partMin(MG(a.ex))) || b.sets - a.sets).slice(0, 2).forEach(sl => { sl.sets--; });
+    return;
+  }
+  let n = 0;
+  acc.filter(sl => sl.sets < 4).sort((a, b) => (f[MG(a.ex)] - partIdealHi(MG(a.ex))) - (f[MG(b.ex)] - partIdealHi(MG(b.ex)))).forEach(sl => {
+    const g = MG(sl.ex), sg = SESS_G(g);
+    if (n >= 2 || wTotal(w) + 1 > sessMax(w) || sgSets(w, sg) + 1 > sessCap(ws, sg) || (WEEK_GROUPS.includes(g) && f[g] + 1 > partMax(g))) return;
+    sl.sets++; setW(sl.ex).forEach(([gg, x]) => { f[gg] = (f[gg] || 0) + x; }); n++;
+  });
+}
+function applyTweaks(ws){ ws.forEach(w => { const n = (S.tweaks || {})[w.key] || 0; for (let i = 0; i < Math.abs(n); i++) applyTweakOnce(w, Math.sign(n), ws); }); }
+
+/* ---------- What would fix a muscle that's short on sets? ----------
+   Spotter tries each change for real (builds the plan with it) and only suggests the ones that work. */
+function lowWith(changes){
+  const real = S.profile; S.profile = {...clone(real), ...changes};
+  try {
+    const sp = currentSplit(S.profile), ws = splitWorkouts(sp.d).map(([k, n], i) => buildWorkout(k, n, i)); balanceWeek(ws);
+    const f = planFrac(ws); return WEEK_GROUPS.filter(g => f[g] < partMin(g) - 0.01).length;
+  } finally { S.profile = real; }
+}
+function volumeAdvice(){
+  const p = P(), now = lowWith({}), opts = [];
+  if (num(p.setsMode) >= 2) opts.push([{setsMode:'auto'}, 'Auto sets per exercise']);
+  if (p.maxEx) opts.push([{maxEx:0}, 'Auto exercises per workout']);
+  [60, 75, 90].filter(m => m > p.minutes).slice(0, 2).forEach(m => opts.push([{minutes:m}, `${m} minutes per workout`]));
+  if (p.split && p.split !== 'auto') opts.push([{split:'auto'}, 'the split Spotter picks for your days']);
+  if (num(p.days) < 6) opts.push([{days:num(p.days) + 1, split:p.split === 'custom' ? 'auto' : p.split, ...(presetById(p.split) ? {split:'auto'} : {})}, `${num(p.days) + 1} gym days`]);
+  const tried = opts.map(([c, l]) => [l, lowWith(c)]).filter(([, n]) => n < now).sort((a, b) => a[1] - b[1]);
+  if (!tried.length) return 'This is the most your time and days allow. It’s still a good plan: every muscle gets trained, a few just a bit less than ideal.';
+  let seenMin = false; const fix = tried.filter(([, n]) => n === 0).map(([l]) => l).filter(l => !/minutes/.test(l) || (!seenMin && (seenMin = true)));
+  return fix.length ? `Fix it with ${andList(fix.slice(0, 3)).replace(/ and ([^,]*)$/, ' or $1')}.` : `It gets better with ${tried[0][0]}.`;
+}

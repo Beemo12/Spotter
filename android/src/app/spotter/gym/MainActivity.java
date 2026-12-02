@@ -33,7 +33,8 @@ import org.json.JSONObject;
  */
 public class MainActivity extends Activity {
   static boolean visible = false;
-  static final int REQ_FILE = 11, REQ_CAM = 12, REQ_NOTIF = 13;
+  static final int REQ_FILE = 11, REQ_CAM = 12, REQ_NOTIF = 13, REQ_LOC = 14, REQ_BG = 15;
+  String pendingGeo = null;
   private WebView web;
   private ValueCallback<Uri[]> fileCb;
   private PermissionRequest pendingPerm;
@@ -75,7 +76,14 @@ public class MainActivity extends Activity {
     web.addJavascriptInterface(new Bridge(), "Android");
     setContentView(web);
     setBars(isDark());
+    pendingGeo = getIntent() != null ? getIntent().getStringExtra("geo") : null;
     if (state != null) web.restoreState(state); else web.loadUrl("file:///android_asset/index.html");
+  }
+
+  @Override protected void onNewIntent(Intent i) {
+    super.onNewIntent(i); setIntent(i);
+    String g = i.getStringExtra("geo");
+    if (g != null) js("window.onGeo && onGeo(" + JSONObject.quote(g) + ")");
   }
 
   @Override protected void onResume() { super.onResume(); visible = true; Notify.cancel(this, Notify.ID_ONGOING); }
@@ -91,6 +99,7 @@ public class MainActivity extends Activity {
   }
 
   @Override public void onRequestPermissionsResult(int req, String[] perms, int[] results) {
+    if (req == REQ_LOC || req == REQ_BG) { Geo.registerAll(this); js("window.onGeoPerm && onGeoPerm('" + Geo.status(this) + "')"); return; }
     if (req == REQ_CAM && pendingPerm != null) {
       if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) pendingPerm.grant(pendingPerm.getResources()); else pendingPerm.deny();
       pendingPerm = null;
@@ -150,6 +159,19 @@ public class MainActivity extends Activity {
       if (checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
         requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_NOTIF);
     }
+    @JavascriptInterface public void geoSet(String json) { Geo.set(MainActivity.this, json); }
+    @JavascriptInterface public String geoStatus() { return Geo.status(MainActivity.this); }
+    @JavascriptInterface public void geoAsk() {
+      if (Geo.hasFine(MainActivity.this)) { js("window.onGeoPerm && onGeoPerm('" + Geo.status(MainActivity.this) + "')"); return; }
+      requestPermissions(new String[]{"android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION"}, REQ_LOC);
+    }
+    @JavascriptInterface public void geoAskBackground() {
+      if (Build.VERSION.SDK_INT < 29 || Geo.hasBackground(MainActivity.this)) { js("window.onGeoPerm && onGeoPerm('" + Geo.status(MainActivity.this) + "')"); return; }
+      requestPermissions(new String[]{"android.permission.ACCESS_BACKGROUND_LOCATION"}, REQ_BG);
+    }
+    @JavascriptInterface public void geoHere() { runOnUiThread(new Runnable() { public void run() { Geo.here(MainActivity.this); } }); }
+    @JavascriptInterface public String geoLast() { return Geo.prefs(MainActivity.this).getString("last", ""); }
+    @JavascriptInterface public String geoTake() { String g = pendingGeo; pendingGeo = null; return g == null ? "" : g; }
     @JavascriptInterface public void scheduleRest(String end, String text) {
       try { restEnd = Long.parseLong(end); } catch (Exception e) { return; }
       restText = text == null ? "" : text;

@@ -133,6 +133,33 @@ Pick a known split (full body, upper/lower, push/pull/legs, Arnold, bro split, S
 
 **Let Spotter choose** builds every split that fits your days and scores it: muscle parts in their ideal range, muscles trained twice a week (2× beats 1× at the same weekly sets), priority muscles count double and like 3×, nothing above its maximum. Beginners get a small bonus for simple splits (full body, upper/lower). The code is in `app/js/plan/splits.js`.
 
+## Find your best split
+
+Questions: training history (new, on and off with how long this time and how long you usually lasted, or steady with years), days, minutes, goal, priority muscles, style (whole body more often or one or two muscle groups a day) and sleep. Experience follows from the history. Spotter builds every split for your days with the real planner, scores them (see Splits), and picks the best, within your style if you chose one. On and off and back less than a month: 2 comeback weeks at beginner volume (`comebackUntil`). Under 6 hours of sleep: Auto sets aim for the bottom of the ideal range. Code: `app/js/features/split-quiz.js`.
+
+## At the gym (Android)
+
+Android's built-in proximity alerts (`LocationManager.addProximityAlert`, 150 m) in `android/src/app/spotter/gym/Geo.java`. Arriving: a notification to start the next workout (at most once per gym per 3 hours, not during a workout), and the app switches to that gym when opened. Leaving with a workout open: a reminder to finish. Needs location "Allow all the time" to work in the background. Locations are stored only on the phone. JS side: `app/js/features/geo.js`.
+
+## How sets are filled
+
+1. Templates give each exercise its starting sets.
+2. Missing muscle parts get an exercise (on a day with room first, otherwise in place of something with sets to spare; abs, with no weekly minimum, go first).
+3. Every workout is brought under its limits.
+4. Three rounds of top-up: every part to its minimum, then its ideal range, then its target. When a day is full, sets move from parts that are above the round's level.
+5. Parts above the maximum lose sets, then a duplicate exercise.
+6. Big lifts first, isolation after, abs last.
+
+Tested with `tests/audit.js`-style runs over about 2,500 random profiles: with Auto settings, misses remain only where time or days make the minimum impossible (mostly 45-minute workouts or splits that train a muscle once a week on 2–3 days), and Spotter says so with a fix it has tested.
+
+## Recovery
+
+Per muscle part, Spotter looks at the last 4 days: sets on that part in each workout (helpers count half) and the hours since. A big muscle (chest, back, quads, hamstrings, glutes) needs about 72 hours after hard training, a small one about 48, scaled by sets (×0.5 for 3 sets up to ×1.5 for 9 or more). Under 60% of that is Recovering, 60–99% Almost ready, then Ready. Code: `app/js/features/recovery.js`.
+
+## Overreaching warnings
+
+Red flags from research: lifts going down (the last two times both 5% under your best before), 2 workouts that felt too hard in 2 weeks, under 6 hours of sleep a night, or feeling tired or exhausted in the weekly recap. Two flags, or 2 lifts going down, suggest a deload week (lighter weights, half the sets). Not within 3 weeks of the last deload.
+
 ## Deload weeks
 
 A lift counts as stalled when its best set of the last three sessions is no better than before. When at least 3 lifts you trained in the last 3 weeks stall, and they're at least 30% of your regular lifts, Spotter suggests a deload week (at most once every 4 weeks). During it, every exercise gets half its sets and about 85% of the weight, deload workouts don't count toward records or progression, and your normal weights return afterwards.
