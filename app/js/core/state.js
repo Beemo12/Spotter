@@ -36,7 +36,7 @@ const TIPS = [
 function defaultEquip(){ const e = {}; EQL.forEach(([k]) => e[k] = true); e.hacksquat = false; e.glutemachine = false; e.calf = false; return e; }
 function defaultProfile(){
   return {name:'', sex:'m', age:25, height:178, weight:75, exp:'beginner', goal:'muscle', days:3, minutes:60,
-    autoDays:true, weekdays:[1,3,5], focus:['arms'], issues:[], equip:defaultEquip(), dbMax:40, dbStep:2, barStep:2.5, cableStep:5, machineStep:5};
+    autoDays:false, weekdays:[1,3,5], focus:['arms'], issues:[], equip:defaultEquip(), dbMax:40, dbStep:2, barStep:2.5, cableStep:5, machineStep:5};
 }
 function fresh(){
   return {v:1, onboarded:false, profile:defaultProfile(), program:null, sessions:[], lastSets:{}, bw:[],

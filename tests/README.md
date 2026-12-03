@@ -19,6 +19,7 @@ for t in tests/*.test.js; do node "$t"; done
 | `gyms.test.js` | Several gyms with their own equipment |
 | `geo.test.js` | Arriving at and leaving the gym, with a fake Android bridge |
 | `csv.test.js` | CSV export and import from Strong and Hevy |
+| `new34.test.js` | Muscle feel ratings and their safety limits, famous programs, the extra day, Health Connect and steps with a fake Android bridge, back-to-back gym days, recap sharing and the tour |
 | `recov.test.js` | Overreaching warnings |
 | `m3.test.js`, `edit.test.js` | kg and lbs, plate calculator, fixing a logged set |
 | `exnew.test.js` | All 149 exercises load, have muscles and show up as swaps |

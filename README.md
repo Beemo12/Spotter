@@ -34,6 +34,8 @@ I built it because every gym app I tried was either an empty logbook or wanted m
 ### Your plan
 - **Find your best split.** Answer a few questions about you and your week, and Spotter tells you in plain words which split gets you the most out of your time, and why.
 - **13 ready-made splits:** full body, upper/lower, push/pull/legs, Arnold, bro split, Sam Sulek style and more. Or build your own from 18 day types.
+- **Famous programs:** StrongLifts 5×5, GZCLP, PHUL and Reddit PPL, done as written.
+- **Extra day:** on a rest day, hit the muscles you want or use your own exercises. Save it for next time.
 - **Built around you:** your experience, goal, days, time per workout, priority muscles and the equipment your gym actually has.
 - **Coming back after a break?** Your first 2 weeks are lighter, so you don't get wrecked and quit.
 - **Change anything:** swap, add or remove exercises, make supersets, keep several plans. Your changes stay when the plan rebuilds.
@@ -42,7 +44,9 @@ I built it because every gym app I tried was either an empty logbook or wanted m
 - **Every muscle part, every week.** Spotter tracks 19 muscle parts, like upper chest, side delts and hamstrings, and gives each one enough sets to grow, but not so many that you can't recover.
 - **Safe limits:** at most 6–8 sets per muscle in one workout, at most 22 sets on upper body days and 18 on leg days, and at most 7 exercises.
 - **Big lifts first**, while you're fresh.
+- **No same muscles on back-to-back days:** workouts are ordered around your gym days.
 - **Honest:** if your time or days are too short for a muscle, Spotter says so and suggests a fix it has actually tested.
+- **Listens to your body:** after a workout, rate each muscle Easy, Good or Too much, and Spotter adds or takes away sets for it next week.
 - **Lighter weeks:** when your lifts stop going up or go down, or you're sleeping badly, Spotter suggests a deload week.
 
 ### At the gym
@@ -60,18 +64,21 @@ I built it because every gym app I tried was either an empty logbook or wanted m
 
 ### Your progress
 - **Muscle map** of the front and back of your body: sets this week, strength, and which muscles are still recovering.
-- **Recaps** for every week, month and year, with a heatmap of the days you trained.
+- **Recaps** for every week, month and year, with a heatmap of the days you trained. Share any of them to your Instagram, WhatsApp or Snapchat story.
 - **Sets per muscle** on Plan: too few, just right or too many, for your plan and this week.
 - **Strength ranks** from Iron to Diamond, compared with standards for your body weight, age and sex.
 - **Edit any past workout**, or log one you did without your phone.
+- **Health Connect** (Android 14+): your workouts show up in Samsung Health, Google Fit and Fitbit.
 
 ### Extras (off until you switch them on)
 - **Calories and macros** with 100+ common foods, saved meals, water and a barcode scanner.
 - **Pre-workout caffeine** for 22 popular brands, with a warning above safe limits or when it could hurt your sleep.
+- **Steps** from Samsung Health or Google Fit (Android 14+), with a daily goal.
 - **Supplements** with reminders, cardio, progress photos, and levels and badges. Sleep and body weight are always there.
 
 ### Simple to find your way
 - Four tabs (Today, Plan, Progress, Profile) and one Settings screen behind ☰. Every feature has exactly one place.
+- A short tour shows you around the first time, and any time from Settings.
 
 ### Make it yours
 - Accent colour, light or dark, corners, tab order, which cards show on Today, and three styles: Default, Light and Effects.
@@ -79,7 +86,7 @@ I built it because every gym app I tried was either an empty logbook or wanted m
 ### Privacy
 - No account, no ads, no tracking, no server.
 - Everything is saved on your phone, with automatic daily backups to `Downloads/Spotter`.
-- Spotter only goes online to look up a barcode you scan.
+- Spotter only goes online to look up a barcode you scan. Health Connect is off until you switch it on. Spotter writes your workouts to it and reads only your steps, if you switch Steps on.
 - Bring your history from Strong, Hevy or FitNotes, or save yours as a spreadsheet.
 
 ## Install
@@ -179,6 +186,7 @@ For the web version: **Settings › Pages › Source › GitHub Actions**. Every
 
 ### Roadmap
 - [ ] Exercise pictures or animations
+- [ ] Wear OS app
 - [ ] iPhone app on 3.x
 - [ ] Dutch translation
 - [ ] Play Store release

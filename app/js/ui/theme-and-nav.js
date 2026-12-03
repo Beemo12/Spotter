@@ -1,6 +1,6 @@
 'use strict';
 /* ===================== Spotter 3.0: look and feel ===================== */
-const APP_VERSION = '3.3.0';
+const APP_VERSION = '3.4.0';
 const IMG = n => (window.SPOTTER_IMG && window.SPOTTER_IMG[n]) || `img/${n}.webp`;
 
 /* ---- colour helpers ---- */
@@ -130,12 +130,14 @@ SHEETS.fab = () => {
 };
 
 /* ---- What's new ---- */
-const WHATSNEW = {v:'3.3.0', title:'Spotter 3.3', tag:'A cleaner Spotter', items:[
-  ['Everything has one place', 'Settings are behind ☰ on every main screen. Recaps are a tab in Progress. Nothing shows up twice.'],
-  ['A calmer Today', 'Just your workout and your week. Extras like the food tracker, supplements and badges stay off until you switch them on in Settings › Extras.'],
-  ['A simpler workout screen', 'Weight, reps, Log set. Drop sets and rest-pause sets are in the ⋯ menu of each exercise.'],
-  ['Sets per muscle on Plan', 'See which muscles get too few or too many sets, for your plan and for this week.'],
-  ['Your split in one place', 'Plan › Your split now holds your split, your gym days and workout size, and Find my best split.']
+const WHATSNEW = {v:'3.4.0', title:'Spotter 3.4', tag:'Your coach listens', items:[
+  ['How did each muscle feel?', 'After a workout, rate each muscle: Easy, Good or Too much. Spotter adds or takes away sets for that muscle next week.'],
+  ['Extra day', 'On a rest day, hit the muscles you want or use your own exercises. Save it to do again with one tap. Find it on Today or in Pick a workout.'],
+  ['Famous programs', 'StrongLifts 5×5, GZCLP, PHUL and Reddit PPL, done as written. Find them in Your split.'],
+  ['Health Connect', 'Android 14 and newer: your workouts show up in Samsung Health, Google Fit and Fitbit. Switch it on in Settings › Your data.'],
+  ['Steps', 'Your daily steps from Samsung Health or Google Fit, under your week on Today. Switch it on in Settings › Extras.'],
+  ['Share to your story', 'Every weekly, monthly and yearly recap turns into a picture for Instagram, WhatsApp or Snapchat.'],
+  ['Smarter gym days', 'Back-to-back days now train different muscles. And Show me around in Settings gives you a quick tour.']
 ]};
 function whatsNewCard(){
   if (S.settings.seenNew === WHATSNEW.v) return '';

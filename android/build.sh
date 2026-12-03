@@ -35,7 +35,9 @@ cp android/assets/zxing.min.js "$OUT/assets/"
 cp -r app/img "$OUT/assets/img"
 
 echo "2/5 Java"
-javac -nowarn --release 8 -Xlint:none -classpath "$JAR" -d "$OUT/obj" android/src/app/spotter/gym/*.java 2>&1 | grep -v "^warning" || true
+rm -rf "$OUT/obj"; mkdir -p "$OUT/obj"
+# stop on a compile error instead of packing old classes
+if ! javac -nowarn --release 8 -Xlint:none -classpath "$JAR" -d "$OUT/obj" android/src/app/spotter/gym/*.java 2> "$OUT/javac.log"; then grep -v "^warning\|^Picked up" "$OUT/javac.log"; echo "Java compile failed"; exit 1; fi
 ls "$OUT"/obj/app/spotter/gym/MainActivity.class >/dev/null
 
 echo "3/5 Dex"

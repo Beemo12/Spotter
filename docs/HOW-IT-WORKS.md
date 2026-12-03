@@ -152,6 +152,34 @@ Android's built-in proximity alerts (`LocationManager.addProximityAlert`, 150 m)
 
 Tested with `tests/audit.js`-style runs over about 2,500 random profiles: with Auto settings, misses remain only where time or days make the minimum impossible (mostly 45-minute workouts or splits that train a muscle once a week on 2–3 days), and Spotter says so with a fix it has tested.
 
+## How each muscle felt
+After a workout you rate up to 6 muscles you trained (the ones with the most sets): **Easy** (barely felt it, recovered well), **Good** or **Too much** (still sore from last time, or wiped out). This follows the idea behind RP Hypertrophy's pump, soreness and workload check-ins, folded into one question so it takes seconds.
+
+Spotter works the result out again from your last 8 weeks of ratings every time the plan builds, so editing or deleting a workout keeps it right:
+- Easy: +1 set a week for that muscle, up to +4.
+- Good: no change.
+- Too much: back off at once, to 1 set below where you were (down to −3).
+- A deload week starts it over.
+
+Extra sets go to isolation exercises with the fewest sets first, and only while the exercise stays at 4 sets or fewer (5 for an isolation exercise), the workout stays under its per-muscle and total limits, and no muscle part (including helper muscles) passes its weekly maximum. Fewer sets come off accessories first, never below an exercise's minimum. Famous programs skip this: they are done as written.
+
+## Famous programs
+StrongLifts 5×5, GZCLP, PHUL and Reddit PPL are stored as fixed workouts: exercise, sets, rep range and rest. If your gym lacks the equipment, Spotter swaps in the closest exercise for the same muscle part. Progression is Spotter's own (hit the top of the rep range and that set gets heavier), which for 5 × 5 works like the original: 5 reps on every set, then more weight. AMRAP sets and the original failure stages of GZCLP are not copied.
+
+## Back-to-back days
+A muscle needs about 48–72 hours to recover from a hard workout. When two of your gym days follow each other (Sunday to Monday counts too), Spotter counts how many muscle parts get at least 1.5 sets on both days. It tries every order of your workouts (the first one stays first) and keeps the one with the least overlap. "Let Spotter choose" takes 0.8 points off a split for every overlapping muscle part, so with Monday, Tuesday and Wednesday it picks a split like Push/Pull/Legs or Arnold over 3 full-body days. If you choose a split that still overlaps, the Gym days sheet says so.
+
+## Sharing recaps
+A recap picture is drawn on a 1080 × 1920 canvas (story size): the big number, four stats, the days you trained and your biggest gains. On Android it is written to Spotter's private cache and handed to the app you pick through a small read-only content provider, so no storage permission is needed. On the web it uses the Web Share API, or downloads the picture.
+
+## Extra day
+Pick muscles and Spotter takes 2 exercises per muscle when you pick 1 or 2, otherwise 1 (6 at most), favourites first, each at 3 sets. You can add your own and save the day. It is logged like any workout (so it counts in your week, your recovery and the muscle map) but doesn't move the plan to the next workout. Muscles that are still recovering are marked.
+
+## Health Connect
+Android 14 and newer have Health Connect built in. Spotter writes each finished workout as an `ExerciseSessionRecord` of type strength training, with its title and the sets as a note. Each record has a client id (`spotter-<workout id>`), so sending it again updates it instead of duplicating it. The Java code uses reflection, so the app still builds against an older `android.jar` and runs on older phones, where the option says it needs Android 14. Spotter asks for `WRITE_EXERCISE`, and for `READ_STEPS` only when you switch on Steps.
+
+**Steps** are read with Health Connect's `aggregate` call (`StepsRecord.STEPS_COUNT_TOTAL`) for each of the last 7 days, local midnight to midnight. Health Connect merges steps from Samsung Health, Google Fit and watches without counting them twice. Spotter reads them when the app opens or comes back to the front, at most once a minute, and keeps 60 days. The default goal is 8,000 a day: in Paluch et al. (2022, Lancet Public Health, 15 studies) the drop in mortality levelled off around 6,000–8,000 steps a day for people over 60 and 8,000–10,000 for younger adults.
+
 ## Recovery
 
 Per muscle part, Spotter looks at the last 4 days: sets on that part in each workout (helpers count half) and the hours since. A big muscle (chest, back, quads, hamstrings, glutes) needs about 72 hours after hard training, a small one about 48, scaled by sets (×0.5 for 3 sets up to ×1.5 for 9 or more). Under 60% of that is Recovering, 60–99% Almost ready, then Ready. Code: `app/js/features/recovery.js`.

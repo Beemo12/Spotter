@@ -33,7 +33,8 @@ import org.json.JSONObject;
  */
 public class MainActivity extends Activity {
   static boolean visible = false;
-  static final int REQ_FILE = 11, REQ_CAM = 12, REQ_NOTIF = 13, REQ_LOC = 14, REQ_BG = 15;
+  static final int REQ_FILE = 11, REQ_CAM = 12, REQ_NOTIF = 13, REQ_LOC = 14, REQ_BG = 15, REQ_HC = 16, REQ_STEPS = 17;
+  boolean pendingHcPrivacy = false;
   String pendingGeo = null;
   private WebView web;
   private ValueCallback<Uri[]> fileCb;
@@ -77,6 +78,7 @@ public class MainActivity extends Activity {
     setContentView(web);
     setBars(isDark());
     pendingGeo = getIntent() != null ? getIntent().getStringExtra("geo") : null;
+    pendingHcPrivacy = getIntent() != null && "android.intent.action.VIEW_PERMISSION_USAGE".equals(getIntent().getAction());
     if (state != null) web.restoreState(state); else web.loadUrl("file:///android_asset/index.html");
   }
 
@@ -84,6 +86,7 @@ public class MainActivity extends Activity {
     super.onNewIntent(i); setIntent(i);
     String g = i.getStringExtra("geo");
     if (g != null) js("window.onGeo && onGeo(" + JSONObject.quote(g) + ")");
+    if ("android.intent.action.VIEW_PERMISSION_USAGE".equals(i.getAction())) js("window.onHealthPrivacy && onHealthPrivacy()");
   }
 
   @Override protected void onResume() { super.onResume(); visible = true; Notify.cancel(this, Notify.ID_ONGOING); }
@@ -99,6 +102,8 @@ public class MainActivity extends Activity {
   }
 
   @Override public void onRequestPermissionsResult(int req, String[] perms, int[] results) {
+    if (req == REQ_STEPS) { js("window.onStepsPerm && onStepsPerm('" + Health.stepsStatus(this) + "')"); return; }
+    if (req == REQ_HC) { js("window.onHealthPerm && onHealthPerm('" + Health.status(this) + "')"); return; }
     if (req == REQ_LOC || req == REQ_BG) { Geo.registerAll(this); js("window.onGeoPerm && onGeoPerm('" + Geo.status(this) + "')"); return; }
     if (req == REQ_CAM && pendingPerm != null) {
       if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) pendingPerm.grant(pendingPerm.getResources()); else pendingPerm.deny();
@@ -159,6 +164,20 @@ public class MainActivity extends Activity {
       if (checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
         requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_NOTIF);
     }
+    @JavascriptInterface public String hcStatus() { return Health.status(MainActivity.this); }
+    @JavascriptInterface public void hcAsk() {
+      if (Health.supported(MainActivity.this)) requestPermissions(new String[]{Health.PERM}, REQ_HC);
+      else js("window.onHealthPerm && onHealthPerm('unsupported')");
+    }
+    @JavascriptInterface public String stepsStatus() { return Health.stepsStatus(MainActivity.this); }
+    @JavascriptInterface public void stepsAsk() {
+      if (Health.supported(MainActivity.this)) requestPermissions(new String[]{Health.STEPS}, REQ_STEPS);
+      else js("window.onStepsPerm && onStepsPerm('unsupported')");
+    }
+    @JavascriptInterface public void stepsRead(int days) { Health.steps(MainActivity.this, Math.max(1, Math.min(31, days))); }
+    @JavascriptInterface public void hcOpen() { Health.openSettings(MainActivity.this); }
+    @JavascriptInterface public void hcWrite(String json) { Health.write(MainActivity.this, json); }
+    @JavascriptInterface public boolean hcPrivacyTake() { boolean b = pendingHcPrivacy; pendingHcPrivacy = false; return b; }
     @JavascriptInterface public void geoSet(String json) { Geo.set(MainActivity.this, json); }
     @JavascriptInterface public String geoStatus() { return Geo.status(MainActivity.this); }
     @JavascriptInterface public void geoAsk() {
@@ -197,6 +216,30 @@ public class MainActivity extends Activity {
       restEnd = 0;
       Notify.cancelAlarm(MainActivity.this);
       Notify.cancel(MainActivity.this, Notify.ID_ONGOING);
+    }
+    /* Share a recap picture (PNG as base64) through Android's share sheet: Instagram story, WhatsApp, Snapchat... */
+    @JavascriptInterface public void shareImage(final String b64, final String text) {
+      new Thread(new Runnable() { public void run() {
+        try {
+          java.io.File dir = ShareProvider.dir(MainActivity.this);
+          java.io.File[] old = dir.listFiles(); if (old != null) for (java.io.File f : old) f.delete();
+          String name = "spotter-recap-" + System.currentTimeMillis() + ".png";
+          java.io.FileOutputStream out = new java.io.FileOutputStream(new java.io.File(dir, name));
+          out.write(android.util.Base64.decode(b64, android.util.Base64.DEFAULT)); out.close();
+          final android.net.Uri uri = ShareProvider.uriFor(name);
+          runOnUiThread(new Runnable() { public void run() {
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("image/png");
+            i.putExtra(Intent.EXTRA_STREAM, uri);
+            if (text != null && text.length() > 0) i.putExtra(Intent.EXTRA_TEXT, text);
+            i.setClipData(android.content.ClipData.newRawUri("Spotter recap", uri));
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Intent ch = Intent.createChooser(i, "Share your recap");
+            ch.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(ch);
+          }});
+        } catch (Throwable t) { js("window.toast && toast('Couldn’t share the picture.')"); }
+      }}).start();
     }
     @JavascriptInterface public void saveBackup(final String json, final String name) {
       new Thread(new Runnable() { public void run() {

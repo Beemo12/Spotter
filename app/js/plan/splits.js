@@ -90,7 +90,7 @@ function focusParts(){ const p = P(); return [...new Set((p.focus || []).flatMap
 const FOCUS_PARTS = {arms:['biceps','triceps'], chest:['chestU','chestM'], back:['lats','upperback'], shoulders:['delt_s','delt_r'], legs:['quads','hams','calves'], glutes:['glutes']};
 let splitMemo = {sig:'', all:null};
 function splitScores(){
-  const p = P(), sig = JSON.stringify(PLAN_KEYS.map(k => p[k])) + JSON.stringify(S.myEx || []) + JSON.stringify(S.disliked || []);
+  const p = P(), sig = JSON.stringify(PLAN_KEYS.map(k => p[k])) + JSON.stringify(p.weekdays) + JSON.stringify(S.myEx || []) + JSON.stringify(S.disliked || []);
   if (splitMemo.sig === sig) return splitMemo.all;
   const all = {}; SPLIT_PRESETS.forEach(x => { const r = scoreDays(x.d); all[x.id] = {score:r.score, ideal:r.ideal, twice:r.twice, low:r.low, high:r.high}; });
   splitMemo = {sig, all}; return all;

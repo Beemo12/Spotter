@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.4.0
+Your coach listens.
+
+- **How did each muscle feel?** After a workout you rate up to 6 muscles you trained: Easy, Good or Too much. Easy adds a set a week for that muscle (up to 4 extra), Too much takes sets away right away. Always inside the weekly maximum and the limits for one workout. A deload week starts it over. This replaces the old "Too easy / Too hard" rating for the whole workout.
+- **Extra day:** on a rest day, pick the muscles you want to hit (Spotter picks the exercises) or add your own. Shows which muscles are still recovering. Save it and start it again with one tap. It counts toward your week but doesn't move your plan along. On the rest-day card and in Pick a workout.
+- **Famous programs** in Your split: StrongLifts 5×5, GZCLP, PHUL and Reddit PPL, done as written with Spotter's weight progression. Missing equipment is swapped for the closest exercise your gym has.
+- **Health Connect** (Android 14 and newer): every finished workout is saved as a strength training session, so it shows up in Samsung Health, Google Fit, Fitbit and other apps. Spotter only writes, never reads. Settings › Your data.
+- **Steps** (an Extra, Android 14 and newer): today's steps from Samsung Health, Google Fit or a watch through Health Connect, under your week on Today. Tap for the last 7 days and a daily goal (8,000 by default).
+- **Share to your story:** every weekly, monthly and yearly recap has a Share button that makes a story-sized picture (1080 × 1920) and opens the share sheet for Instagram, WhatsApp, Snapchat and more.
+- **Show me around:** a short tour that lights up where everything is. Runs once after setup (and once after this update), and any time from Settings › About.
+- **Gym days:** new users pick their own days ("Let Spotter pick" is off by default), and tapping days sets how many. Workouts on back-to-back days now train different muscles: Spotter orders them that way, prefers splits that allow it, and warns you when it can't.
+- New users no longer see "What's new" right after setup.
+- The Android build now stops on a Java compile error instead of packing old code.
+
 ## 3.3.0
 A cleaner Spotter: every feature has one place, and less on every screen.
 
