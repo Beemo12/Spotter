@@ -74,9 +74,11 @@ function volScale(){
   return x;
 }
 const volOf = (g, k) => { const v = VOLUME[g] || [2, 4, 10, 16], i = {min:0, lo:1, hi:2, max:3}[k]; return Math.round(v[i] * volScale()[k] * 2) / 2; };
-const partMin = g => volOf(g, 'min');
-const partIdeal = g => volOf(g, 'lo');
-const partIdealHi = g => volOf(g, 'hi');
+// "Stay fit" only asks for the big muscle groups; small ones (side delts, arms, calves) get what the big lifts give them
+const fitSkip = g => typeof FIT_NEED !== 'undefined' && P().goal === 'general' && !FIT_NEED.includes(g);
+const partMin = g => fitSkip(g) ? 0 : volOf(g, 'min');
+const partIdeal = g => fitSkip(g) ? 0 : volOf(g, 'lo');
+const partIdealHi = g => fitSkip(g) ? 0 : volOf(g, 'hi');
 // A priority muscle may go about 20% above the usual maximum: extra work for one lagging muscle while the rest stay normal (specialisation)
 const partMax = g => { const m = volOf(g, 'max'); return typeof focusParts === 'function' && focusParts().includes(g) ? Math.round(m * 1.2 * 2) / 2 : m; };
 const lowLine = g => partMin(g);
@@ -183,7 +185,7 @@ function balanceWeekCore(ws){
   const maxEx = P().maxEx || 7;
   const fits = dayFits;
   WEEK_GROUPS.forEach(g => {
-    const c = weekCover(ws); if (c[g]) return;
+    const c = weekCover(ws); if (c[g] || fitSkip(g)) return;
     const victim = w => {
       const mains = w.slots.filter(s => s.role === 'main').length;
       return w.slots.map((s, j) => ({s, j, n:c[MG(s.ex)] || 0, req:WEEK_GROUPS.includes(MG(s.ex)) ? 1 : 0, main:s.role === 'main' ? 1 : 0}))

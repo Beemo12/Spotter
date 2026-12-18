@@ -1,11 +1,14 @@
 # Spotter for iPhone
 
 A native iPhone app (Swift + WKWebView) around the same Spotter web app. It adds a native barcode scanner,
-silent rest-timer notifications, haptics, backups to the Files app, and hides progress photos in the app switcher.
+silent rest-timer notifications (in your language), haptics, backups to the Files app, the iPhone share sheet for
+"Share to your story", a status bar that follows your theme, and hides progress photos in the app switcher.
+
+Version 3.4.0, the same as the Android app. Health Connect, steps and gym visits are Android only, so they don't show on iPhone.
 
 ## Build and install (Mac with Xcode, free Apple ID)
 
-1. Regenerate the app files: `python3 tools/platform_patch.py ios ios/Spotter/web/index.html`
+1. Update the app files: `bash tools/ios_sync.sh` (builds the web app, patches it for iOS and copies the photos)
 2. Open `ios/Spotter.xcodeproj` in Xcode.
 3. **Xcode → Settings → Accounts**: sign in with your Apple ID.
 4. Select the **Spotter** target → **Signing & Capabilities**: set **Team** to your Personal Team and change the

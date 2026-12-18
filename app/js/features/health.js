@@ -52,5 +52,5 @@ Object.assign(ACT, {
   hcopen: () => nat('hcOpen')
 });
 // One row in Settings › Your data, Android app only
-on('settings.data', () => { if (!NATIVE) return ''; const on = hcOn();
+on('settings.data', () => { if (!ANDROID_()) return ''; const on = hcOn();
   return `<button class="navrow ic" data-a="health">${MORE_I.notes}<span>Health Connect<small>${on ? 'On: workouts go to Samsung Health, Google Fit and more' : 'Send your workouts to Samsung Health, Google Fit and more'}</small></span></button>`; });

@@ -16,6 +16,7 @@ const EXTRAS = [
   ['rir', 'Reps left in the tank', 'Log how many more reps you could have done (RIR)'],
   ['geo', 'Know when I’m at the gym', 'Android app: a welcome and a gym timer when you arrive, how long you trained when you leave']
 ];
+if (window.SPOTTER_IOS) EXTRAS.splice(EXTRAS.findIndex(x => x[0] === 'geo'), 1); // gym visits need Android
 function extrasInit(){
   if (S.settings.extras) return;
   const ses = S.sessions.length > 0; // existing users keep what they already use

@@ -9,6 +9,19 @@ function wizInit(edit){
   if (!edit){ Object.assign(UI.wiz.d, {age:0, height:0, weight:0, sex:'', focus:[]}); } // no priority muscle picked for you either
   UI.wiz.d.gymName = edit && S.gyms && S.gyms.length ? curGym().name : '';
 }
+// Height: centimetres, or feet and inches when you use pounds. Always stored in centimetres.
+function heightInput(cm, kind){
+  const at = kind === 'wz' ? 'data-wz="height"' : 'data-in="pf2" data-k="height"';
+  if (!isLb()) return `<label class="f"><span>Height (cm)</span><input class="t" inputmode="numeric" ${at} value="${cm || ''}" placeholder="178"></label>`;
+  const tin = cm ? Math.round(cm / 2.54) : 0;
+  return `<label class="f"><span>Height (ft, in)</span><span class="hft"><input class="t" inputmode="numeric" data-ht="ft" data-kind="${kind}" value="${tin ? Math.floor(tin / 12) : ''}" placeholder="5" aria-label="Feet"><input class="t" inputmode="numeric" data-ht="in" data-kind="${kind}" value="${tin ? tin % 12 : ''}" placeholder="10" aria-label="Inches"></span></label>`;
+}
+const htCm = el => { const box = el.closest('.hft'), ft = num(box.querySelector('[data-ht="ft"]').value), inch = num(box.querySelector('[data-ht="in"]').value); return ft ? Math.round((ft * 12 + inch) * 2.54) : 0; };
+document.addEventListener('input', ev => { const t = ev.target; if (t.dataset.ht && t.dataset.kind === 'wz' && UI.wiz) UI.wiz.d.height = htCm(t); });
+document.addEventListener('change', ev => { const t = ev.target; if (!t.dataset.ht || t.dataset.kind !== 'pf') return;
+  const cm = htCm(t); if (!(cm >= 120 && cm <= 230)){ toast('Enter a height between 4 ft 0 in and 7 ft 6 in.'); return; }
+  P().height = cm; save(); toast('Saved'); replan();
+});
 function wzOpt(k, v, title, sub, multi){
   const d = UI.wiz.d; const on = multi ? d[k].includes(v) : d[k] === v;
   return `<button class="opt" aria-pressed="${on}" data-a="${multi ? 'wzmulti' : 'wzset'}" data-k="${k}" data-v="${v}"><b>${title}</b>${sub ? `<span>${sub}</span>` : ''}</button>`;
@@ -28,7 +41,7 @@ function vWizard(){
     h += `<h1 class="pagetitle">About you</h1><p class="muted">Used for starting weights and calories.</p>
       <label class="f"><span>First name (optional)</span><input class="t" data-wz="name" value="${esc(d.name)}" autocomplete="given-name"></label>
       <div class="chips">${wzChip('sex','m','Male')}${wzChip('sex','f','Female')}</div>
-      <p class="small muted mt">Units</p>${unitChips()}<div class="g3 mt"><label class="f"><span>Age</span><input class="t" inputmode="numeric" data-wz="age" value="${d.age || ''}" placeholder="25"></label><label class="f"><span>Height (cm)</span><input class="t" inputmode="numeric" data-wz="height" value="${d.height || ''}" placeholder="178"></label><label class="f"><span>Weight (${U()})</span><input class="t" inputmode="decimal" data-wz="weight" value="${d.weight ? wNum(d.weight) : ''}" placeholder="${U() === 'lb' ? 165 : 75}"></label></div>`;
+      <p class="small muted mt">Units</p>${unitChips()}<div class="g3 mt"><label class="f"><span>Age</span><input class="t" inputmode="numeric" data-wz="age" value="${d.age || ''}" placeholder="25"></label>${heightInput(d.height, 'wz')}<label class="f"><span>Weight (${U()})</span><input class="t" inputmode="decimal" data-wz="weight" value="${d.weight ? wNum(d.weight) : ''}" placeholder="${U() === 'lb' ? 165 : 75}"></label></div>`;
   } else if (step === 'level'){
     h += `<h1 class="pagetitle">Experience</h1>${EXPS.map(([v, t, s]) => wzOpt('exp', v, t, s)).join('')}<h2>Main goal</h2>${GOALS.map(([v, t, s]) => wzOpt('goal', v, t, s)).join('')}`;
   } else if (step === 'schedule'){
@@ -74,7 +87,7 @@ function wzValidate(){
   if (step === 'you'){
     if (!d.sex) return 'Pick male or female. It’s used for starting weights and strength levels.';
     if (!(d.age >= 13 && d.age <= 99)) return 'Enter an age between 13 and 99.';
-    if (!(d.height >= 120 && d.height <= 230)) return 'Enter your height in centimetres, between 120 and 230.';
+    if (!(d.height >= 120 && d.height <= 230)) return isLb() ? 'Enter your height in feet and inches, between 4 ft 0 in and 7 ft 6 in.' : 'Enter your height in centimetres, between 120 and 230.';
     if (!(d.weight >= 30 && d.weight <= 250)) return 'Enter your weight in kilograms, between 30 and 250.';
   }
   if (step === 'schedule' && !d.autoDays && !d.weekdays.length) return 'Pick at least one gym day, or let Spotter pick.';
@@ -87,6 +100,7 @@ function wzFinish(){
   S.profile = clone(z.d);
   S.profile.weekdays.sort();
   S.food.enabled = z.food;
+  if (!z.edit && z.d.goal === 'general'){ extrasInit(); S.settings.extras.cardio = true; } // Stay fit: your weekly cardio minutes show up too
   if (z.look){ const L = look(); S.settings.simple = !!z.look.simple; L.workout = z.look.workout; L.text = z.look.text; S.settings.theme = z.look.theme; }
   buildProgram();
   if (!S.bw.length) S.bw.push({d:dkey(), kg:S.profile.weight});

@@ -1,6 +1,7 @@
 'use strict';
 /* ---------- native bridge (Android app only) ---------- */
 const NATIVE = !!window.Android;
+const ANDROID_ = () => !!window.Android && !window.SPOTTER_IOS; // Health Connect, steps and gym visits are Android only
 function nat(fn, ...args){ try { if (window.Android && typeof Android[fn] === 'function') return Android[fn](...args); } catch(e) {} return undefined; }
 function restNextText(){ const p = pending(); return p ? `${T('Start next set:')} ${T(setTag(p.ei, p.si))}` : T('Rest is over'); }
 function autoBackup(force){

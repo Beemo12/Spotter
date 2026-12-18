@@ -1,0 +1,415 @@
+{
+"Before and now": [
+"Voor en nu",
+"Vorher und jetzt",
+"Avant et maintenant",
+"Antes y ahora",
+"До и сейчас"
+],
+"{0} weeks apart": [
+"{0} weken ertussen",
+"{0} Wochen dazwischen",
+"{0} semaines d’écart",
+"{0} semanas de diferencia",
+"{0} нед. между ними"
+],
+"{0} months apart": [
+"{0} maanden ertussen",
+"{0} Monate dazwischen",
+"{0} mois d’écart",
+"{0} meses de diferencia",
+"{0} мес. между ними"
+],
+"{0} days apart": [
+"{0} dagen ertussen",
+"{0} Tage dazwischen",
+"{0} jours d’écart",
+"{0} días de diferencia",
+"{0} дн. между ними"
+],
+"{0} day apart": [
+"{0} dag ertussen",
+"{0} Tag dazwischen",
+"{0} jour d’écart",
+"{0} día de diferencia",
+"{0} дн. между ними"
+],
+"{0} years apart": [
+"{0} jaar ertussen",
+"{0} Jahre dazwischen",
+"{0} ans d’écart",
+"{0} años de diferencia",
+"{0} г. между ними"
+],
+"{0} weeks": [
+"{0} weken",
+"{0} Wochen",
+"{0} semaines",
+"{0} semanas",
+"{0} нед."
+],
+"{0} months": [
+"{0} maanden",
+"{0} Monate",
+"{0} mois",
+"{0} meses",
+"{0} мес."
+],
+"{0} years": [
+"{0} jaar",
+"{0} Jahre",
+"{0} ans",
+"{0} años",
+"{0} г."
+],
+"Take at least two photos, a few weeks apart, and your before and now shows up here. Same spot, same light and the same pose makes the difference easiest to see.": [
+"Maak minstens twee foto’s, een paar weken uit elkaar, en je voor en nu verschijnt hier. Dezelfde plek, hetzelfde licht en dezelfde pose maken het verschil het best zichtbaar.",
+"Mach mindestens zwei Fotos im Abstand von ein paar Wochen, dann erscheint hier dein Vorher und Jetzt. Gleicher Ort, gleiches Licht und gleiche Pose zeigen den Unterschied am besten.",
+"Prends au moins deux photos, à quelques semaines d’écart, et ton avant et maintenant apparaît ici. Même endroit, même lumière et même pose montrent le mieux la différence.",
+"Haz al menos dos fotos, con unas semanas de diferencia, y tu antes y ahora aparece aquí. Mismo sitio, misma luz y misma pose muestran mejor la diferencia.",
+"Сделай хотя бы два фото с разницей в несколько недель — здесь появится «до и сейчас». Одно место, один свет и одна поза лучше всего показывают разницу."
+],
+"Before": [
+"Voor",
+"Vorher",
+"Avant",
+"Antes",
+"До"
+],
+"Pick other photos": [
+"Kies andere foto’s",
+"Andere Fotos wählen",
+"Choisir d’autres photos",
+"Elegir otras fotos",
+"Выбрать другие фото"
+],
+"Tap a photo below": [
+"Tik hieronder op een foto",
+"Tippe unten auf ein Foto",
+"Touche une photo ci-dessous",
+"Toca una foto abajo",
+"Нажми на фото ниже"
+],
+"Tap your before photo": [
+"Tik op je voor-foto",
+"Tippe auf dein Vorher-Foto",
+"Touche ta photo avant",
+"Toca tu foto de antes",
+"Нажми на фото «до»"
+],
+"Now tap your now photo": [
+"Tik nu op je nu-foto",
+"Tippe jetzt auf dein Jetzt-Foto",
+"Touche maintenant ta photo actuelle",
+"Ahora toca tu foto de ahora",
+"Теперь нажми на фото «сейчас»"
+],
+"Add a photo": [
+"Foto toevoegen",
+"Foto hinzufügen",
+"Ajouter une photo",
+"Añadir una foto",
+"Добавить фото"
+],
+"This photo is:": [
+"Deze foto is:",
+"Dieses Foto ist:",
+"Cette photo est :",
+"Esta foto es:",
+"Это фото:"
+],
+"From gallery": [
+"Uit galerij",
+"Aus der Galerie",
+"Depuis la galerie",
+"De la galería",
+"Из галереи"
+],
+"A photo from your gallery keeps the day it was taken, so an old photo can be your before.": [
+"Een foto uit je galerij houdt de dag waarop hij gemaakt is, dus een oude foto kan je voor-foto zijn.",
+"Ein Foto aus der Galerie behält das Aufnahmedatum, so kann ein altes Foto dein Vorher sein.",
+"Une photo de ta galerie garde le jour où elle a été prise : une ancienne photo peut être ton avant.",
+"Una foto de tu galería conserva el día en que se hizo, así que una foto antigua puede ser tu antes.",
+"Фото из галереи сохраняет дату съёмки, так что старое фото может стать твоим «до»."
+],
+"All photos": [
+"Alle foto’s",
+"Alle Fotos",
+"Toutes les photos",
+"Todas las fotos",
+"Все фото"
+],
+"Side by side": [
+"Naast elkaar",
+"Nebeneinander",
+"Côte à côte",
+"Lado a lado",
+"Рядом"
+],
+"Slider": [
+"Schuif",
+"Schieberegler",
+"Curseur",
+"Deslizador",
+"Ползунок"
+],
+"Show my weight": [
+"Toon mijn gewicht",
+"Mein Gewicht zeigen",
+"Afficher mon poids",
+"Mostrar mi peso",
+"Показать мой вес"
+],
+"On the screen and in the picture you share": [
+"Op het scherm en in de afbeelding die je deelt",
+"Auf dem Bildschirm und im Bild, das du teilst",
+"À l’écran et sur l’image que tu partages",
+"En la pantalla y en la imagen que compartes",
+"На экране и на картинке, которой делишься"
+],
+"Making your picture…": [
+"Je afbeelding wordt gemaakt…",
+"Dein Bild wird erstellt…",
+"Création de ton image…",
+"Creando tu imagen…",
+"Создаём картинку…"
+],
+"Couldn’t make the picture. Try again.": [
+"De afbeelding kon niet worden gemaakt. Probeer opnieuw.",
+"Das Bild konnte nicht erstellt werden. Versuch es noch mal.",
+"Impossible de créer l’image. Réessaie.",
+"No se pudo crear la imagen. Inténtalo de nuevo.",
+"Не удалось создать картинку. Попробуй ещё раз."
+],
+"Pick a different photo for now.": [
+"Kies een andere foto voor nu.",
+"Wähle ein anderes Foto für jetzt.",
+"Choisis une autre photo pour maintenant.",
+"Elige otra foto para ahora.",
+"Выбери другое фото для «сейчас»."
+],
+"Photo saved privately, with the day it was taken": [
+"Foto privé opgeslagen, met de dag waarop hij gemaakt is",
+"Foto privat gespeichert, mit dem Aufnahmedatum",
+"Photo enregistrée en privé, avec le jour où elle a été prise",
+"Foto guardada en privado, con el día en que se hizo",
+"Фото сохранено приватно, с датой съёмки"
+],
+"Date of this photo": [
+"Datum van deze foto",
+"Datum dieses Fotos",
+"Date de cette photo",
+"Fecha de esta foto",
+"Дата фото"
+],
+"Date changed": [
+"Datum gewijzigd",
+"Datum geändert",
+"Date modifiée",
+"Fecha cambiada",
+"Дата изменена"
+],
+"MY PROGRESS": [
+"MIJN VOORTGANG",
+"MEIN FORTSCHRITT",
+"MES PROGRÈS",
+"MI PROGRESO",
+"МОЙ ПРОГРЕСС"
+],
+"This was me before.": [
+"Dit was ik eerst.",
+"Das war ich vorher.",
+"C’était moi avant.",
+"Este era yo antes.",
+"Это был я раньше."
+],
+"This is me now.": [
+"Dit ben ik nu.",
+"Das bin ich jetzt.",
+"C’est moi maintenant.",
+"Este soy yo ahora.",
+"А это я сейчас."
+],
+"BEFORE": [
+"VOOR",
+"VORHER",
+"AVANT",
+"ANTES",
+"ДО"
+],
+"NOW": [
+"NU",
+"JETZT",
+"MAINTENANT",
+"AHORA",
+"СЕЙЧАС"
+],
+"between these photos": [
+"tussen deze foto’s",
+"zwischen diesen Fotos",
+"entre ces photos",
+"entre estas fotos",
+"между этими фото"
+],
+"Your gym coach": [
+"Je gymcoach",
+"Dein Gym-Coach",
+"Ton coach de salle",
+"Tu entrenador de gimnasio",
+"Твой тренер в зале"
+],
+"Slide between before and now": [
+"Schuif tussen voor en nu",
+"Zwischen vorher und jetzt schieben",
+"Glisse entre avant et maintenant",
+"Desliza entre antes y ahora",
+"Сдвигай между «до» и «сейчас»"
+],
+"Height (ft, in)": [
+"Lengte (ft, in)",
+"Größe (ft, in)",
+"Taille (ft, in)",
+"Altura (ft, in)",
+"Рост (фт, дюйм)"
+],
+"Feet": [
+"Voet",
+"Fuß",
+"Pieds",
+"Pies",
+"Футы"
+],
+"Inches": [
+"Inch",
+"Zoll",
+"Pouces",
+"Pulgadas",
+"Дюймы"
+],
+"Enter your height in feet and inches, between {0} ft {1} in and {2} ft {3} in.": [
+"Vul je lengte in voet en inch in, tussen {0} ft {1} in en {2} ft {3} in.",
+"Gib deine Größe in Fuß und Zoll ein, zwischen {0} ft {1} in und {2} ft {3} in.",
+"Entre ta taille en pieds et pouces, entre {0} ft {1} in et {2} ft {3} in.",
+"Escribe tu altura en pies y pulgadas, entre {0} ft {1} in y {2} ft {3} in.",
+"Введи рост в футах и дюймах, от {0} фт {1} дюйм до {2} фт {3} дюйм."
+],
+"Enter a height between {0} ft {1} in and {2} ft {3} in.": [
+"Vul een lengte in tussen {0} ft {1} in en {2} ft {3} in.",
+"Gib eine Größe zwischen {0} ft {1} in und {2} ft {3} in ein.",
+"Entre une taille entre {0} ft {1} in et {2} ft {3} in.",
+"Escribe una altura entre {0} ft {1} in y {2} ft {3} in.",
+"Введи рост от {0} фт {1} дюйм до {2} фт {3} дюйм."
+],
+"Stay fit, full body": [
+"Fit blijven, hele lichaam",
+"Fit bleiben, Ganzkörper",
+"Rester en forme, corps entier",
+"Mantenerse en forma, cuerpo completo",
+"Форма, всё тело"
+],
+"Every big muscle, balance and core, twice a week.": [
+"Elke grote spier, balans en core, twee keer per week.",
+"Jeder große Muskel, Gleichgewicht und Rumpf, zweimal pro Woche.",
+"Chaque grand muscle, l’équilibre et la sangle, deux fois par semaine.",
+"Cada músculo grande, equilibrio y core, dos veces por semana.",
+"Все крупные мышцы, равновесие и кор, два раза в неделю."
+],
+"Every big muscle, balance and core, three times a week.": [
+"Elke grote spier, balans en core, drie keer per week.",
+"Jeder große Muskel, Gleichgewicht und Rumpf, dreimal pro Woche.",
+"Chaque grand muscle, l’équilibre et la sangle, trois fois par semaine.",
+"Cada músculo grande, equilibrio y core, tres veces por semana.",
+"Все крупные мышцы, равновесие и кор, три раза в неделю."
+],
+"Four short full-body workouts with balance and core.": [
+"Vier korte trainingen voor je hele lichaam, met balans en core.",
+"Vier kurze Ganzkörpertrainings mit Gleichgewicht und Rumpf.",
+"Quatre courtes séances corps entier avec équilibre et sangle.",
+"Cuatro entrenamientos cortos de cuerpo completo con equilibrio y core.",
+"Четыре коротких тренировки на всё тело с равновесием и кором."
+],
+"Single-leg balance": [
+"Balans op één been",
+"Einbeinstand",
+"Équilibre sur une jambe",
+"Equilibrio a una pierna",
+"Баланс на одной ноге"
+],
+"Farmer’s walk": [
+"Farmer’s walk",
+"Farmer’s Walk",
+"Marche du fermier",
+"Paseo del granjero",
+"Прогулка фермера"
+],
+"Stand next to a wall or chair, one hand close by": [
+"Sta naast een muur of stoel, één hand dichtbij",
+"Stell dich neben eine Wand oder einen Stuhl, eine Hand in der Nähe",
+"Tiens-toi près d’un mur ou d’une chaise, une main tout près",
+"Ponte junto a una pared o silla, con una mano cerca",
+"Встань у стены или стула, одна рука рядом"
+],
+"Lift one foot and stand tall on the other": [
+"Til één voet op en sta rechtop op de andere",
+"Heb einen Fuß an und steh aufrecht auf dem anderen",
+"Lève un pied et tiens-toi droit sur l’autre",
+"Levanta un pie y mantente erguido sobre el otro",
+"Подними одну ногу и стой ровно на другой"
+],
+"Hold, then switch legs. Too easy? Close your eyes or stand on a cushion": [
+"Houd vast en wissel van been. Te makkelijk? Sluit je ogen of sta op een kussen",
+"Halten, dann Bein wechseln. Zu leicht? Augen schließen oder auf ein Kissen stellen",
+"Tiens, puis change de jambe. Trop facile ? Ferme les yeux ou mets-toi sur un coussin",
+"Aguanta y cambia de pierna. ¿Muy fácil? Cierra los ojos o ponte sobre un cojín",
+"Задержись и смени ногу. Слишком легко? Закрой глаза или встань на подушку"
+],
+"A heavy dumbbell in each hand, arms by your sides": [
+"Een zware dumbbell in elke hand, armen langs je zij",
+"Eine schwere Kurzhantel in jeder Hand, Arme seitlich",
+"Un haltère lourd dans chaque main, bras le long du corps",
+"Una mancuerna pesada en cada mano, brazos a los lados",
+"Тяжёлая гантель в каждой руке, руки вдоль тела"
+],
+"Stand tall, shoulders down": [
+"Sta rechtop, schouders laag",
+"Aufrecht stehen, Schultern unten",
+"Tiens-toi droit, épaules basses",
+"Erguido, hombros abajo",
+"Стой ровно, плечи опущены"
+],
+"Walk with short, steady steps for the time": [
+"Loop met korte, rustige passen voor de tijd",
+"Geh mit kurzen, ruhigen Schritten für die Zeit",
+"Marche à petits pas réguliers pendant le temps indiqué",
+"Camina con pasos cortos y firmes durante el tiempo",
+"Иди короткими ровными шагами заданное время"
+],
+"Balance gets worse with age unless you train it. A few holds a week lowers the risk of falling, research shows, and makes everyday moves steadier.": [
+"Balans wordt slechter met de jaren, tenzij je het traint. Een paar keer per week vasthouden verlaagt het risico op vallen, blijkt uit onderzoek, en maakt alledaagse bewegingen stabieler.",
+"Das Gleichgewicht lässt mit dem Alter nach, wenn man es nicht trainiert. Ein paar Halteübungen pro Woche senken laut Forschung das Sturzrisiko und machen Alltagsbewegungen sicherer.",
+"L’équilibre se dégrade avec l’âge si on ne l’entraîne pas. Quelques maintiens par semaine réduisent le risque de chute, selon la recherche, et rendent les gestes du quotidien plus stables.",
+"El equilibrio empeora con la edad si no lo entrenas. Unas pocas series a la semana reducen el riesgo de caídas, según la investigación, y dan más estabilidad en el día a día.",
+"Равновесие с возрастом ухудшается, если его не тренировать. Несколько удержаний в неделю, по данным исследований, снижают риск падений и делают движения устойчивее."
+],
+"Carrying heavy things is everyday strength: grip, shoulders, core and legs together. Grip strength is one of the best signs of healthy ageing.": [
+"Zware dingen dragen is kracht voor elke dag: grip, schouders, core en benen samen. Gripkracht is een van de beste tekenen van gezond ouder worden.",
+"Schweres tragen ist Alltagskraft: Griff, Schultern, Rumpf und Beine zusammen. Griffkraft ist eines der besten Zeichen für gesundes Altern.",
+"Porter du lourd, c’est la force du quotidien : prise, épaules, sangle et jambes ensemble. La force de préhension est l’un des meilleurs signes d’un vieillissement en bonne santé.",
+"Cargar cosas pesadas es fuerza para el día a día: agarre, hombros, core y piernas a la vez. La fuerza de agarre es uno de los mejores indicadores de envejecer con salud.",
+"Переноска тяжестей — это сила на каждый день: хват, плечи, кор и ноги вместе. Сила хвата — один из лучших признаков здорового старения."
+],
+"Progress photos: before and now": [
+"Voortgangsfoto’s: voor en nu",
+"Fortschrittsfotos: vorher und jetzt",
+"Photos de progrès : avant et maintenant",
+"Fotos de progreso: antes y ahora",
+"Фото прогресса: до и сейчас"
+],
+"Your first and latest photo side by side, or with a slider. Share to your story: “This was me before. This is me now.” Gallery photos keep the day they were taken.": [
+"Je eerste en laatste foto naast elkaar, of met een schuif. Deel in je story: “Dit was ik eerst. Dit ben ik nu.” Foto’s uit je galerij houden hun datum.",
+"Dein erstes und letztes Foto nebeneinander oder mit Schieberegler. In deiner Story teilen: „Das war ich vorher. Das bin ich jetzt.“ Galeriefotos behalten ihr Datum.",
+"Ta première et ta dernière photo côte à côte, ou avec un curseur. Partage en story : « C’était moi avant. C’est moi maintenant. » Les photos de la galerie gardent leur date.",
+"Tu primera y última foto lado a lado, o con un deslizador. Compártelo en tu historia: «Este era yo antes. Este soy yo ahora.» Las fotos de la galería conservan su fecha.",
+"Первое и последнее фото рядом или с ползунком. Поделись в сторис: «Это был я раньше. А это я сейчас.» Фото из галереи сохраняют дату."
+]
+}

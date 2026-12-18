@@ -38,6 +38,8 @@
 	<string>Spotter uses the camera to scan food barcodes and to take private progress photos.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Spotter lets you choose progress photos from your library. They are stored privately inside Spotter.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Spotter can save the pictures you share, like your weekly recap or your before and now photo, to your library.</string>
 	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>

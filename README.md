@@ -101,7 +101,7 @@ New versions install over the old one and keep your data.
 
 **Web:** open [beemo12.github.io/Spotter](https://beemo12.github.io/Spotter/) and choose **Add to Home Screen**. It works offline. The lock-screen timer, barcode scanner and gym detection need the Android app.
 
-**iPhone:** the iPhone app is still on version 2.3 for now. See [ios/README.md](ios/README.md).
+**iPhone:** the easiest way is the web app above: open the link in Safari, tap **Share › Add to Home Screen**, and Spotter works like an app, offline too. There is also a native iPhone app (3.4.0, same as Android) with a barcode scanner, rest-timer notifications and the iPhone share sheet. It needs a Mac with Xcode to install: see [ios/README.md](ios/README.md).
 
 ---
 
@@ -135,7 +135,7 @@ Spotter/
 ├── web/                 Web app manifest, offline service worker, icons
 ├── tests/               jsdom tests, including a plan audit over 2,500 random profiles
 ├── docs/                Banner, screenshots, technical docs
-├── ios/                 iPhone app (still 2.3)
+├── ios/                 iPhone app (3.4.0)
 └── .github/workflows/   Android builds, releases and GitHub Pages
 ```
 
@@ -188,8 +188,8 @@ For the web version: **Settings › Pages › Source › GitHub Actions**. Every
 ### Roadmap
 - [ ] Exercise pictures or animations
 - [ ] Wear OS app
-- [ ] iPhone app on 3.x
-- [ ] Dutch translation
+- [x] iPhone app on 3.x
+- [x] Translations: Dutch, German, French, Spanish and Russian
 - [ ] Play Store release
 
 ## Credits

@@ -96,7 +96,7 @@ function splitScores(){
   splitMemo = {sig, all}; return all;
 }
 function bestSplit(days){
-  const sc = splitScores(), list = SPLIT_PRESETS.filter(x => x.d.length === days && !x.strength);
+  const sc = splitScores(), list = SPLIT_PRESETS.filter(x => x.d.length === days && !x.strength && !x.fit);
   return list.slice().sort((a, b) => sc[b.id].score - sc[a.id].score)[0] || SPLIT_PRESETS[1];
 }
 function whyBest(x){

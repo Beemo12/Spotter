@@ -126,6 +126,7 @@ function backFor(t){
 
 /* ---- What's new ---- */
 const WHATSNEW = {v:'3.4.0', title:'Spotter 3.4', tag:'Your coach listens', items:[
+  ['Progress photos: before and now', 'Your first and latest photo side by side, or with a slider. Share to your story: “This was me before. This is me now.” Gallery photos keep the day they were taken.'],
   ['Train at home', 'Pick At home or Bodyweight only in the setup or in Your gyms. Push-ups, pull-ups, split squats and band exercises, and a harder version once one gets easy.'],
   ['Something hurts today', 'In the ⋯ menu during a workout: pick where, and today’s exercises that load it are swapped. Your plan stays the same.'],
   ['A real strength plan', 'Experienced and want to get stronger? A squat, bench, deadlift and press day, each starting heavy at 3–5 reps.'],

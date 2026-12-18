@@ -19,6 +19,10 @@ final class SchemeHandler: NSObject, WKURLSchemeHandler {
         case "html": mime = "text/html; charset=utf-8"
         case "js": mime = "application/javascript; charset=utf-8"
         case "png": mime = "image/png"
+        case "webp": mime = "image/webp"
+        case "jpg", "jpeg": mime = "image/jpeg"
+        case "css": mime = "text/css; charset=utf-8"
+        case "json": mime = "application/json; charset=utf-8"
         default: mime = "application/octet-stream"
         }
         let headers = ["Content-Type": mime, "Content-Length": String(data.count)]
@@ -36,6 +40,12 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
     private var web: WKWebView!
     private var secure = false
     private var shield: UIView?
+    /// Notification texts in the app's language (English to translation), sent by the web app at start
+    private var texts: [String: String] = [:]
+    private var darkBars = false
+    private func tr(_ s: String) -> String { return texts[s] ?? s }
+
+    override var preferredStatusBarStyle: UIStatusBarStyle { return darkBars ? .lightContent : .darkContent }
 
     /// Gives the web app the same `Android` helper object it uses in the Android app,
     /// so one set of app code works on both phones.
@@ -58,7 +68,10 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         scanNative: function () { post('scanNative'); },
         scheduleDaily: function (id, supp, h, m, days, title, text) { post('scheduleDaily', [String(id), String(supp), String(h), String(m), String(days), String(title), String(text)]); },
         cancelDaily: function (id) { post('cancelDaily', [String(id)]); },
-        suppTaken: function () {}
+        suppTaken: function () {},
+        setTexts: function (json) { post('setTexts', [String(json)]); },
+        setBarColor: function (hex, dark) { post('setBarColor', [String(hex), !!dark]); },
+        shareImage: function (b64, text) { post('shareImage', [String(b64), String(text || '')]); }
       };
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (window.applyTheme) window.applyTheme(); });
     })();
@@ -134,6 +147,12 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
             scheduleDaily(id: Int(str(0)) ?? 0, hour: Int(str(2)) ?? 9, minute: Int(str(3)) ?? 0, days: Int(str(4)) ?? 127, title: str(5), text: str(6))
         case "cancelDaily":
             cancelDaily(id: Int(str(0)) ?? 0)
+        case "setTexts":
+            if let data = str(0).data(using: .utf8), let obj = try? JSONSerialization.jsonObject(with: data) as? [String: String] { texts = obj }
+        case "setBarColor":
+            setBarColor(hex: str(0), dark: bool(1))
+        case "shareImage":
+            shareImage(b64: str(0), text: str(1))
         default:
             break
         }
@@ -158,10 +177,37 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         let seconds = endMs / 1000 - Date().timeIntervalSince1970
         guard seconds > 1 else { return }
         let content = UNMutableNotificationContent()
-        content.title = "Rest is over"
-        content.body = text.isEmpty ? "Start your next set" : text
+        content.title = tr("Rest is over")
+        content.body = text.isEmpty ? tr("Start your next set") : text
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
         center.add(UNNotificationRequest(identifier: "rest", content: content, trigger: trigger), withCompletionHandler: nil)
+    }
+
+    // MARK: Status bar and background follow the app's theme
+
+    private func setBarColor(hex: String, dark: Bool) {
+        darkBars = dark
+        let h = hex.trimmingCharacters(in: CharacterSet(charactersIn: "# "))
+        if h.count == 6, let v = UInt32(h, radix: 16) {
+            let c = UIColor(red: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255, blue: CGFloat(v & 0xFF) / 255, alpha: 1)
+            web.backgroundColor = c
+            web.scrollView.backgroundColor = c
+            view.window?.backgroundColor = c
+        }
+        setNeedsStatusBarAppearanceUpdate()
+    }
+
+    // MARK: Share to your story (recaps and before/now photos): the iPhone share sheet
+
+    private func shareImage(b64: String, text: String) {
+        guard let data = Data(base64Encoded: b64, options: .ignoreUnknownCharacters), let image = UIImage(data: data) else { return }
+        var items: [Any] = [image]
+        if !text.isEmpty { items.append(text) }
+        let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        // iPad: the share sheet needs an anchor
+        vc.popoverPresentationController?.sourceView = view
+        vc.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.maxY - 80, width: 1, height: 1)
+        present(vc, animated: true, completion: nil)
     }
 
     // MARK: Supplement reminders (repeat every chosen weekday at the chosen time)

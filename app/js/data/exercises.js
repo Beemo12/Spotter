@@ -1057,6 +1057,20 @@ const EXERCISES = [
           'Hold, then switch sides'],
    why:'Strengthens the inner thighs, which helps prevent groin injuries.'},
 
+  {id:'single_leg_balance', name:'Single-leg balance', muscle:'core', equip:'none', kind:'timed', start:0,
+   main:'abs', helpers:{glutes:0.5}, reps:[20, 45],
+   steps:['Stand next to a wall or chair, one hand close by',
+          'Lift one foot and stand tall on the other',
+          'Hold, then switch legs. Too easy? Close your eyes or stand on a cushion'],
+   why:'Balance gets worse with age unless you train it. A few holds a week lowers the risk of falling, research shows, and makes everyday moves steadier.'},
+
+  {id:'farmer_carry', name:'Farmer’s walk', muscle:'core', equip:'db', kind:'timed', start:12,
+   main:'forearms', helpers:{traps:0.5, abs:0.5, glutes:0.5}, reps:[30, 60],
+   steps:['A heavy dumbbell in each hand, arms by your sides',
+          'Stand tall, shoulders down',
+          'Walk with short, steady steps for the time'],
+   why:'Carrying heavy things is everyday strength: grip, shoulders, core and legs together. Grip strength is one of the best signs of healthy ageing.'},
+
   /* ---------- home and bodyweight (calisthenics) ---------- */
   {id:'bw_squat', name:'Bodyweight squat', muscle:'quads', equip:'none', kind:'bodyweight', start:0,
    main:'quads', helpers:{glutes:0.5, adductors:0.5}, reps:[15, 30],

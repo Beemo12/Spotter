@@ -8,8 +8,8 @@
    (Paluch et al., Lancet Public Health) the health benefit levelled off
    around 6,000–8,000 steps a day for people over 60 and 8,000–10,000 for younger adults.
    ===================================================================== */
-if (NATIVE) EXTRAS.push(['steps', 'Steps', 'Your daily steps from Samsung Health or Google Fit, through Health Connect']);
-const stepsOn = () => !!window.Android && extraOn('steps');
+if (ANDROID_()) EXTRAS.push(['steps', 'Steps', 'Your daily steps from Samsung Health or Google Fit, through Health Connect']);
+const stepsOn = () => ANDROID_() && extraOn('steps');
 const stepGoal = () => num(S.settings.stepGoal) || 8000;
 const stepsDay = (k = dkey()) => (S.steps || {})[k];
 const fmtSteps = n => Math.round(n || 0).toLocaleString('en-US');

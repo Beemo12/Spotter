@@ -67,7 +67,7 @@ Object.assign(ACT, {
 
 /* Your gyms: where each gym is (the on/off switch is in Settings › Extras) */
 function gymLocRow(g){
-  if (!NATIVE || !geoOn()) return '';
+  if (!ANDROID_() || !geoOn()) return '';
   return `<div class="gym-loc small">${g.lat != null ? `Location saved${g.acc ? ` (±${g.acc} m)` : ''} · <button class="link" data-a="geohere" data-id="${g.id}">Set again</button> · <button class="link" data-a="geoclear" data-id="${g.id}">Remove</button>` : `<button class="btn sm" data-a="geohere" data-id="${g.id}">Set location: I’m here now</button>`}</div>`;
 }
 
@@ -83,7 +83,7 @@ function geoDist(a, b, c, d){ const R = 6371000, r = x => x * Math.PI / 180, dl 
   const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
 let geoChecked = 0;
 function geoCheck(force){
-  if (!NATIVE || !geoOn() || geoStatus() === 'none' || UI.geoFor) return;
+  if (!ANDROID_() || !geoOn() || geoStatus() === 'none' || UI.geoFor) return;
   if (!(S.gyms || []).some(g => g.lat != null)) return;
   if (!force && Date.now() - geoChecked < 4 * 60e3) return;
   geoChecked = Date.now(); UI.geoCheck = true; nat('geoHere');

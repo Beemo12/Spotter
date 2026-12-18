@@ -92,7 +92,7 @@ function vProfileEdit(){
   h += `<div class="card"><p style="margin:0"><b>${esc(sp.n)}</b>, ${p.days} days a week, ${p.maxEx ? p.maxEx + ' exercises' : 'up to ' + p.minutes + ' minutes'} per workout.</p><p class="small muted" style="margin:4px 0 0"><span>${GOALS.find(x => x[0] === p.goal)[1]}</span> · <span>${EXPS.find(x => x[0] === p.exp)[1]}</span> · <span>Protein target: ${t.p} g a day.</span></p></div>`;
   h += psSec('you', 'About you', 'Name, body and experience',
     psField('First name', 'name', p.name, 'text') + psChips('sex', [['m','Male'],['f','Female']], p.sex)
-    + `<div class="g3 mt">${psField('Age', 'age', p.age, 'numeric')}${psField('Height (cm)', 'height', p.height, 'numeric')}${psField(`Weight (${U()})`, 'weight', wNum(p.weight))}</div>`
+    + `<div class="g3 mt">${psField('Age', 'age', p.age, 'numeric')}${heightInput(p.height, 'pf')}${psField(`Weight (${U()})`, 'weight', wNum(p.weight))}</div>`
     + `<div class="g2">${psField('Body fat % (optional)', 'bodyFat', p.bodyFat, 'decimal', 'For example 15')}${psField('Years of training (optional)', 'years', p.years, 'decimal', 'For example 1.5')}</div>`
     + `<p class="small muted">Experience</p>${psChips('exp', EXPS.map(([v, l]) => [v, l]), p.exp)}`);
   h += psSec('goal', 'Goal and nutrition', 'What you’re training for and how you eat',
