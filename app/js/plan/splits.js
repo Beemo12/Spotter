@@ -96,7 +96,7 @@ function splitScores(){
   splitMemo = {sig, all}; return all;
 }
 function bestSplit(days){
-  const sc = splitScores(), list = SPLIT_PRESETS.filter(x => x.d.length === days);
+  const sc = splitScores(), list = SPLIT_PRESETS.filter(x => x.d.length === days && !x.strength);
   return list.slice().sort((a, b) => sc[b.id].score - sc[a.id].score)[0] || SPLIT_PRESETS[1];
 }
 function whyBest(x){
@@ -135,8 +135,12 @@ SHEETS.split = () => {
     return `<button class="navrow sp-row" data-a="splitpick" data-v="${x.id}" aria-pressed="${on}"><span>${esc(x.n)}${x.id === best.id ? ' <em class="sp-tag">Spotter’s pick</em>' : ''}<small>${esc(x.about)}</small><small class="sp-meta">${x.d.length} days · ${freqLine(r)}${r.low ? ` · ${r.low} below minimum` : ''}</small></span>${on ? CHECK_I : ''}</button>`; };
   const groups = [2,3,4,5,6].map(n => { const l = SPLIT_PRESETS.filter(x => x.d.length === n); return l.length ? `<h3 class="sp-h">${n} days${n === p.days ? ' (your days)' : ''}</h3>${l.map(row).join('')}` : ''; }).join('');
   return `<h2>Your split</h2><p class="muted" style="margin-top:0">How your week is divided. Every split gets the same sets per muscle rules, so nothing is overworked or left out.</p>
+    <button class="btn primary block sq-start" data-a="splitquiz">Find my best split<small>2 minutes · questions about you and your week</small></button>
+    <h3 class="sp-h">Days and time</h3><button class="navrow" data-a="plandays"><span>Gym days<small>${p.weekdays.slice().sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map(d => DOW[d]).join(', ')}</small></span></button><button class="navrow" data-a="plansize"><span>Workout size<small>${p.maxEx ? p.maxEx + ' exercises' : 'Auto exercises'}, ${p.setsMode === 'auto' || !p.setsMode ? 'auto sets' : p.setsMode + ' sets each'}, up to ${p.minutes} min</small></span></button>
+    <h3 class="sp-h">Pick a split</h3>
     <button class="navrow sp-row sp-auto" data-a="splitpick" data-v="auto" aria-pressed="${isAuto}"><span>Let Spotter choose<small>${esc(best.n)}. ${esc(whyBest(best))}</small></span>${isAuto ? CHECK_I : ''}</button>
     ${groups}
+    ${slot('split.sections')}
     <h3 class="sp-h">Your own</h3>
     <button class="navrow sp-row" data-a="splitown" aria-pressed="${p.split === 'custom'}"><span>${p.split === 'custom' ? esc(cur.n) : 'Build your own split'}<small>${p.split === 'custom' ? cur.d.map(d => DAYS[d].n).join(', ') : 'Pick what you train on each day'}</small></span>${p.split === 'custom' ? CHECK_I : ''}</button>
     <button class="btn block mt" data-a="sclose">Close</button>`;
@@ -176,9 +180,7 @@ Object.assign(ACT, {
 
 /* ---------- where you change it ---------- */
 const splitRow = () => { const x = currentSplit();
-  return `<button class="navrow ic" data-a="split">${CAL_I}<span>Your split<small>${esc(x.n)}${x.auto ? ' (Spotter’s pick)' : ''} · ${x.d.length} days</small></span></button>`; };
-{ const base = vPlan; vPlan = () => base().replace('<button class="navrow ic" data-a="plansize">', splitRow() + '<button class="navrow ic" data-a="plansize">'); }
-{ const base = vProfileEdit; vProfileEdit = () => base().replace(/<p class="small muted mt">Split<\/p><div class="chips">[\s\S]*?<\/div><p class="note">If your split[^<]*<\/p>/, `<p class="small muted mt">Split</p>${splitRow()}`); }
+  return `<button class="navrow ic" data-a="split">${CAL_I}<span>Your split<small>${esc(T(x.n))}${x.auto ? ' ' + T('(Spotter’s pick)') : ''} · ${T(`${x.d.length} days`)}</small></span></button>`; };
 
 /* ---------- "Too easy" / "Too hard" after a workout ----------
    More sets only where they help and are safe: never past a muscle's weekly maximum, the per-muscle

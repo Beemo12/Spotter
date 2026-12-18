@@ -5,12 +5,12 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms)); const ok=(n,v)=>console.log((v
  const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.test/',pretendToBeVisual:true}); const w=dom.window,d=w.document; w.scrollTo=()=>{}; w.HTMLElement.prototype.scrollIntoView=function(){};
  const errs=[]; w.addEventListener('error',e=>errs.push(e.message));
  const click=sel=>{const el=d.querySelector(sel);if(!el)throw new Error('missing '+sel);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));};
- await sleep(400); for(let i=0;i<9;i++) click('[data-a="wznext"]');
+ await sleep(400); w.eval("UI.wiz&&Object.assign(UI.wiz.d,{age:25,height:178,weight:75,sex:\'m\'})"); for(let i=0;i<10;i++) click('[data-a="wznext"]');
  w.eval('S.settings.seenNew="3.0.0"; save(); UI.tab="settings"; render()');
  click('[data-a="unitset"][data-v="lb"]'); ok('switch to pounds', w.eval('U()')==='lb');
  ok('80 kg shows as '+w.eval('wfmt(80)'), w.eval('wfmt(80)')==='176.5 lb');
  ok('dumbbell steps are plate steps in lb', w.eval('Math.round(inc(EXM.db_curl)*LB*10)/10')%2.5===0);
- w.eval('startWorkout(S.program.next)');
+ w.eval('startWorkout(S.program.next); S.active.wuPast=true; render()');
  const inp=d.querySelector('.fm-num[data-in="w"]'); inp.value='100'; inp.dispatchEvent(new w.Event('input',{bubbles:true}));
  ok('typing 100 lb stores '+w.eval('S.active.ex[0].sets[0].w')+' kg', Math.abs(+w.eval('S.active.ex[0].sets[0].w')-45.359)<0.01);
  ok('…and shows 100 again', w.eval('wNum(S.active.ex[0].sets[0].w)')==='100');
@@ -18,7 +18,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms)); const ok=(n,v)=>console.log((v
  ok('72.5 kg bench = 25 + 1.25 per side', w.eval('platesFor(EXM.bb_bench,72.5).list.join("+")')==='25+1.25');
  ok('Smith: no bar subtracted', w.eval('platesFor(EXM.smith_bench,40).list.join("+")')==='20');
  ok('dumbbells: no plates', w.eval('platesFor(EXM.db_bench,20)')===null);
- w.eval('startWorkout(S.program.next); S.active.ex.unshift(makeEx("bb_bench",{rep:[6,10],rest:150,role:"main",sets:3,p:"hpush"})); UI.wFocus=0; render()');
+ w.eval('startWorkout(S.program.next); S.active.wuPast=true; render(); S.active.ex.unshift(makeEx("bb_bench",{rep:[6,10],rest:150,role:"main",sets:3,p:"hpush"})); UI.wFocus=0; render()');
  ok('Focus mode shows plates', /Per side|Just the bar/.test(d.getElementById('fm').textContent));
  click('.pl8'); ok('plate picture opens', !!d.querySelector('.pl8-pic')); w.eval('closeSheet()');
  w.eval('openSheet({type:"exmenu", ei:0})'); ok('⋯ menu has machine weight', !!d.querySelector('[data-a="baseres"]')); w.eval('closeSheet()');
@@ -27,7 +27,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms)); const ok=(n,v)=>console.log((v
  w.eval('S.active=null; save(); UI.tab="settings"; render()'); click('[data-a="simpletog"]');
  w.eval('UI.tab="today"; render()'); ok('simple: no What’s new / Before you train', !d.querySelector('.wn') && !/Before you train/.test(d.querySelector('#view').textContent));
  w.eval('UI.tab="profile"; render()'); ok('simple: no badges or level', !/Badges/.test(d.querySelector('#view').textContent) && !d.querySelector('.pf3-lv'));
- w.eval('S.settings.simple=false; S.settings.noSuggest=true; look().workout="list"; startWorkout(S.program.next)');
+ w.eval('S.settings.simple=false; S.settings.noSuggest=true; look().workout="list"; startWorkout(S.program.next); S.active.wuPast=true; render()');
  ok('suggestions off: empty fields', d.querySelector('#exfocus input[data-in="w"]').getAttribute('placeholder')==='kg');
  click('#exfocus .chk3'); ok('…logging asks you to type first', !w.eval('S.active.ex[0].sets[0].done'));
  console.log('errors', errs);

@@ -6,7 +6,7 @@ const mmSvg = () => document.getElementById('mm' + UI.mm.side);
 function bodyCard(){
   if (typeof MUSCLEMAP === 'undefined') return '';
   const z = UI.mm, mode = UI.bodyMode || 'week', c = mmPalette(), F = mmFills(), pair = z.stage === 'pair', focus = z.stage === 'muscle' && z.part;
-  const tabs = `<div class="chips mm-tabs">${[['week','This week'],['strength','Strength']].map(([k, l]) => `<button class="chip" aria-pressed="${mode === k}" data-a="bodymode" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const tabs = `<div class="chips mm-tabs">${[['week','This week'],['strength','Strength'],['recovery','Recovery']].map(([k, l]) => `<button class="chip" aria-pressed="${mode === k}" data-a="bodymode" data-v="${k}">${l}</button>`).join('')}</div>`;
   const head = pair ? `<span class="mm-hint">Tap the front or the back</span>` : mmHead();
   const figs = ['front','back'].map(sd => {
     const mine = !pair && sd === z.side;

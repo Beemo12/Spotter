@@ -183,3 +183,17 @@ body.fx #view.enter > *:nth-child(5){animation-delay:.16s}
 body.fx #view.enter > *:nth-child(n+6){animation-delay:.2s}
 @keyframes rise3{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){body.fx #view.enter > *{animation:none}.btn{transition:none}}
+
+/* the two labelled buttons under today's workout: see the exercises, change the workout */
+.h3-sub{display:flex;flex-wrap:nowrap;gap:8px;margin-top:10px}
+.h3-sub .h3-lnk{flex:1 1 0;justify-content:center;min-width:0;white-space:nowrap}
+.h3-act>.btn{flex:1 1 0}
+.h3-lnk{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:0 16px;border-radius:24px;border:0;background:var(--surface2);color:var(--ink);font:700 13.5px var(--body)}
+.h3-lnk svg{width:18px;height:18px;flex:none}
+.h3.h3ph .h3-lnk{background:rgba(255,255,255,.16);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* a skipped day: crossed out in the week strip and the calendar */
+.d3.skip i{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+.d3.skip i::after{display:none}
+.cal-d.sk{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+.legend .lg-sk{text-decoration:line-through;color:var(--muted)}

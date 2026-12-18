@@ -60,7 +60,7 @@ function applyPlanOps(ws){
     if (o.t === 'ss'){ const sl = w.slots.find(s => s.ex === o.ex); if (sl){ if (o.on) sl.ss = true; else delete sl.ss; } }
   });
 }
-{ const base = makeProgram; makeProgram = function(){ const pg = base(); applyPlanOps(pg.workouts); return pg; }; }
+
 { const base = applySwap; applySwap = (s, id) => { if (s.ctx === 'plan'){ const w = S.program.workouts[s.wi]; recordOp({t:'swap', wk:w.key, from:s.ex, to:id}); } base(s, id); }; }
 Object.assign(ACT, {
   premove: t => {

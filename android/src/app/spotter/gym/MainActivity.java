@@ -35,6 +35,7 @@ public class MainActivity extends Activity {
   static boolean visible = false;
   static final int REQ_FILE = 11, REQ_CAM = 12, REQ_NOTIF = 13, REQ_LOC = 14, REQ_BG = 15, REQ_HC = 16, REQ_STEPS = 17;
   boolean pendingHcPrivacy = false;
+  android.widget.FrameLayout root;
   String pendingGeo = null;
   private WebView web;
   private ValueCallback<Uri[]> fileCb;
@@ -75,8 +76,19 @@ public class MainActivity extends Activity {
       }
     });
     web.addJavascriptInterface(new Bridge(), "Android");
-    setContentView(web);
+    // Android 15+ draws apps edge to edge: the WebView sits inside a frame that pads it clear of the
+    // status bar, navigation bar, notch and keyboard, and the frame's colour shows behind the bars.
+    root = new android.widget.FrameLayout(this);
+    root.addView(web, new android.widget.FrameLayout.LayoutParams(-1, -1));
+    root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+      @Override public android.view.WindowInsets onApplyWindowInsets(View v, android.view.WindowInsets in) {
+        v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+        return in.consumeSystemWindowInsets();
+      }
+    });
+    setContentView(root);
     setBars(isDark());
+    registerBack();
     pendingGeo = getIntent() != null ? getIntent().getStringExtra("geo") : null;
     pendingHcPrivacy = getIntent() != null && "android.intent.action.VIEW_PERMISSION_USAGE".equals(getIntent().getAction());
     if (state != null) web.restoreState(state); else web.loadUrl("file:///android_asset/index.html");
@@ -116,19 +128,47 @@ public class MainActivity extends Activity {
     web.evaluateJavascript("window.applyTheme && applyTheme()", null);
   }
 
-  @Override public void onBackPressed() {
+  @Override public void onBackPressed() { goBack(); }
+  void goBack() {
     web.evaluateJavascript("window.spotterBack ? spotterBack() : false", new ValueCallback<String>() {
       @Override public void onReceiveValue(String v) { if (!"true".equals(v)) finish(); }
     });
   }
+  /* Android 13+ (and always from Android 16): back gestures go to an OnBackInvokedCallback, not onBackPressed.
+     Done with reflection so the app still builds against an older android.jar. */
+  void registerBack() {
+    if (Build.VERSION.SDK_INT < 33) return;
+    try {
+      Class<?> cbc = Class.forName("android.window.OnBackInvokedCallback");
+      Object cb = java.lang.reflect.Proxy.newProxyInstance(cbc.getClassLoader(), new Class<?>[]{cbc}, new java.lang.reflect.InvocationHandler() {
+        public Object invoke(Object proxy, java.lang.reflect.Method m, Object[] a) {
+          String n = m.getName();
+          if ("onBackInvoked".equals(n)) runOnUiThread(new Runnable() { public void run() { goBack(); } });
+          else if ("hashCode".equals(n)) return System.identityHashCode(proxy);
+          else if ("equals".equals(n)) return a != null && a.length > 0 && proxy == a[0];
+          else if ("toString".equals(n)) return "SpotterBack";
+          return null;
+        }
+      });
+      Object disp = getClass().getMethod("getOnBackInvokedDispatcher").invoke(this);
+      disp.getClass().getMethod("registerOnBackInvokedCallback", int.class, cbc).invoke(disp, 0, cb);
+    } catch (Throwable t) {}
+  }
 
   boolean isDark() { return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES; }
 
-  void setBars(boolean dark) {
-    int color = dark ? 0xFF0B0C0E : 0xFFF3F4F0;
-    getWindow().setStatusBarColor(color);
-    getWindow().setNavigationBarColor(color);
+  void setBars(boolean dark) { paintBars(dark ? 0xFF0B0C0E : 0xFFF3F4F0, dark); }
+  /** Bar colour (Android 14 and older) and the frame behind the see-through bars (Android 15+), with dark or light icons. */
+  void paintBars(int c, boolean dark) {
+    if (root != null) root.setBackgroundColor(c);
+    getWindow().setStatusBarColor(c);
+    getWindow().setNavigationBarColor(c);
     getWindow().getDecorView().setSystemUiVisibility(dark ? 0 : (View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | 0x10));
+    if (Build.VERSION.SDK_INT >= 30) try {
+      Object ic = getWindow().getClass().getMethod("getInsetsController").invoke(getWindow());
+      int light = 8 | 16; // APPEARANCE_LIGHT_STATUS_BARS | APPEARANCE_LIGHT_NAVIGATION_BARS
+      ic.getClass().getMethod("setSystemBarsAppearance", int.class, int.class).invoke(ic, dark ? 0 : light, light);
+    } catch (Throwable t) {}
   }
 
   void js(final String code) { runOnUiThread(new Runnable() { public void run() { web.evaluateJavascript(code, null); } }); }
@@ -150,6 +190,7 @@ public class MainActivity extends Activity {
         else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
       }});
     }
+    @JavascriptInterface public void setTexts(String json) { Txt.set(MainActivity.this, json); }
     @JavascriptInterface public boolean isDark() { return MainActivity.this.isDark(); }
     @JavascriptInterface public void setBars(final boolean dark) {
       runOnUiThread(new Runnable() { public void run() { MainActivity.this.setBars(dark); } });
@@ -178,6 +219,10 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void hcOpen() { Health.openSettings(MainActivity.this); }
     @JavascriptInterface public void hcWrite(String json) { Health.write(MainActivity.this, json); }
     @JavascriptInterface public boolean hcPrivacyTake() { boolean b = pendingHcPrivacy; pendingHcPrivacy = false; return b; }
+    @JavascriptInterface public String geoVisit() { return Geo.visit(MainActivity.this); }
+    @JavascriptInterface public void geoVisitStart(String id) { Geo.startVisit(MainActivity.this, id); }
+    @JavascriptInterface public String geoVisitEnd() { return String.valueOf(Geo.endVisit(MainActivity.this, false)); }
+    @JavascriptInterface public String geoVisits() { return Geo.prefs(MainActivity.this).getString("visits", "[]"); }
     @JavascriptInterface public void geoSet(String json) { Geo.set(MainActivity.this, json); }
     @JavascriptInterface public String geoStatus() { return Geo.status(MainActivity.this); }
     @JavascriptInterface public void geoAsk() {
@@ -205,10 +250,7 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void setBarColor(final String hex, final boolean dark) {
       runOnUiThread(new Runnable() { public void run() {
         try {
-          int c = android.graphics.Color.parseColor(hex);
-          getWindow().setStatusBarColor(c);
-          getWindow().setNavigationBarColor(c);
-          getWindow().getDecorView().setSystemUiVisibility(dark ? 0 : (View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | 0x10));
+          paintBars(android.graphics.Color.parseColor(hex), dark);
         } catch (Exception e) {}
       } });
     }

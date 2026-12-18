@@ -457,7 +457,8 @@ body.fmode #coach{display:none!important}
 .mv-k{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .mv-k.zone{background:color-mix(in srgb,var(--acc) 30%,transparent)}
 .mv-k.low{background:#E5484D}.mv-k.high{background:#E3A21E}
-.pg-tabs button{font-size:13px;padding-inline:4px}
+.pg-tabs{overflow-x:auto;scrollbar-width:none;min-width:0}.pg-tabs::-webkit-scrollbar{display:none}
+.pg-tabs button{font-size:13px;padding-inline:10px;flex:1 0 auto;white-space:nowrap}
 .rc-sub{margin-top:-4px}
 
 /* how each muscle felt, after a workout */
@@ -501,3 +502,56 @@ body.fmode #coach{display:none!important}
 .tour-btns .btn{min-height:48px;padding:0 18px}
 .share-btn{display:flex;align-items:center;justify-content:center;gap:8px}
 @media (prefers-reduced-motion:reduce){.tour-hole{transition:none}}
+/* focus mode tools */
+.fm-dl{margin:6px 0 0;padding:8px 12px;border-radius:12px;background:var(--surface2);font-size:13px;text-align:center}
+.fm-more{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.fm-more .pill3b{min-height:48px}
+/* gym visit timer */
+.visit3{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:18px;padding:10px 12px 10px 16px;margin-bottom:10px;min-height:56px}
+.visit3 > span:nth-child(2){flex:1;min-width:0}
+.visit3 small{display:block;color:var(--muted);font-size:13px}
+.visit3 b{font:700 20px/1.1 var(--display)}
+.visit3 .btn{min-height:48px}
+.visit3-dot{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 30%,transparent);animation:visitpulse 2s ease-in-out infinite}
+@keyframes visitpulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 0%,transparent)}}
+@media (prefers-reduced-motion:reduce){.visit3-dot{animation:none}}
+/* your year */
+.yg-card{padding:20px 18px}
+.yg-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.yg-year{display:flex;align-items:center;gap:2px}
+.yg-year b{font:800 34px/1 var(--display);letter-spacing:-.02em;margin:0 4px}
+.yg-year .ic3{min-width:44px;min-height:44px;font-size:24px;background:none;color:var(--muted)}
+.yg-year .ic3:disabled{opacity:.25}
+.yg-total{font:800 34px/1 var(--display);color:var(--acc)}
+.yg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+.yg-m{display:flex;flex-direction:column;gap:6px;background:none;border:0;padding:4px;margin:-4px;border-radius:12px;color:var(--ink);text-align:left;min-width:0}
+.yg-m:disabled{cursor:default}
+.yg-h{display:flex;justify-content:space-between;align-items:baseline}
+.yg-h b{font-size:13px;font-weight:800;letter-spacing:.04em}
+.yg-h small{font-size:12px;color:var(--muted)}
+.yg-m.cur .yg-h b{color:var(--acc)}
+.yg-d{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.yg-d i{aspect-ratio:1;border-radius:3px;background:var(--surface2)}
+.yg-d i.yg-pad{background:none}
+.yg-d i.on{background:var(--acc);box-shadow:0 0 6px color-mix(in srgb,var(--acc) 45%,transparent)}
+.yg-d i.fut{opacity:.35}
+.yg-d i.today{outline:1.5px solid var(--ink);outline-offset:-1px}
+.rc-card .share-btn{width:100%;max-width:100%;box-sizing:border-box;margin-left:0;margin-right:0}
+/* During a workout in Focus mode the tab bar steps aside, and Log set stays in reach at the bottom */
+body.fmode #tabs{display:none!important}
+body.fmode #view{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+body.fmode .fm-go{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+
+/* exercise feedback after a workout: one row per exercise, two clear choices */
+.fbx-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.fbx-row:first-of-type{border-top:0}
+.fbx-row>span{flex:1;min-width:0;font-weight:600;font-size:14px}
+.fbx-row .chip{min-height:44px;margin:0}
+.fbx-row .chip.fbx{background:var(--surface2);color:var(--ink);border-color:var(--line)}
+.fbx-row .chip.fbx.neg[aria-pressed="true"]{background:var(--red,#d9534f);color:#fff;border-color:transparent}
+.fbx-row .chip.fbx.pos[aria-pressed="true"]{background:var(--acc);color:var(--on-acc);border-color:transparent}
+
+/* workout hints: one thought per line */
+.hl{display:block}
+.hl+.hl{margin-top:4px}
+.hl .link.inl{display:inline-block;margin-top:2px;min-height:40px}

@@ -14,34 +14,8 @@ function missedDay(){
   }
   return null;
 }
-function weekStrip(){
-  const now = new Date(); const mon = addDays(now, -((now.getDay() + 6) % 7)); const tk = dkey(now);
-  let h = '<div class="week" aria-label="This week. Underlined days are gym days, filled days are done.">';
-  for (let i = 0; i < 7; i++){
-    const d = addDays(mon, i), k = dkey(d), dow = d.getDay();
-    const cls = [P().weekdays.includes(dow) ? 'plan' : '', S.sessions.some(s => s.date === k) ? 'done' : '', k === tk ? 'today' : ''].join(' ');
-    h += `<div class="day ${cls}">${DOW[dow]}<b>${d.getDate()}</b></div>`;
-  }
-  return h + '</div>';
-}
 function previewList(w){
   return `<ol class="preview">${w.slots.map(s => `<li>${esc(EXM[s.ex].n)} <span>${s.sets} × ${s.rep[0]}–${s.rep[1]}${EXM[s.ex].k === 't' ? ' s' : ''}</span></li>`).join('')}</ol>`;
-}
-function lastWorkoutText(){
-  if (!S.sessions.length) return 'Your first workout is ready.';
-  const days = Math.round((parseKey(dkey()) - parseKey(S.sessions[0].date)) / 864e5);
-  return days === 0 ? 'You trained today.' : days === 1 ? 'Your last workout was yesterday.' : `Your last workout was ${days} days ago.`;
-}
-function weighCard(){
-  const tk = dkey(); const today = S.bw.find(b => b.d === tk);
-  if (today && !UI.bwEdit){
-    const wk = dkey(addDays(new Date(), -7));
-    const older = S.bw.filter(b => b.d <= wk).sort((a, b) => a.d < b.d ? 1 : -1)[0];
-    const diff = older ? Math.round((today.kg - older.kg) * 10) / 10 : null;
-    const txt = diff === null ? 'Logged today' : diff === 0 ? 'Same as a week ago' : `${diff > 0 ? '+' : ''}${wfmt(diff)} since a week ago`;
-    return `<div class="row-card"><span class="grow"><b>${wfmt(today.kg)} today</b><small>${txt}</small></span><button class="btn sm ghost" data-a="bwedit">Edit</button></div>`;
-  }
-  return `<div class="row-card"><span class="grow"><b>Today’s weight</b><small>Weigh in each morning</small></span><input class="num" id="bwin" inputmode="decimal" placeholder="${wNum(P().weight)}" aria-label="Today’s weight in ${U()}"><button class="btn sm primary" data-a="bwsave">Save</button></div>`;
 }
 function todayList(w){
   return `<ol class="tlist">${w.slots.map(s => { const e = EXM[s.ex]; return `<li><button class="trow" data-a="learn" data-id="${e.id}"><span class="tname">${esc(e.n)}</span><span class="tmeta">${s.sets} × ${s.rep[0]}–${s.rep[1]}${e.k === 't' ? ' s' : ''}</span></button></li>`; }).join('')}</ol>`;
@@ -65,15 +39,22 @@ function exHint(x, ei, firstMain){
     if (up.length) out.push(`<b>${up.length === 1 ? 'Set ' + up[0] : 'Sets ' + andList(up)} earned ${isBW(e) ? 'a step up' : 'more weight'}.</b>`);
     out.push(`Last time: ${setsText(e, hist.slice(0, x.sets.length))}.`);
   }
-  if (ei === firstMain && P().ramp !== false){ const t0 = target(x.ex, 0, x.rep), st = inc(e); if (t0.w > st * 2) out.push(`Ramp up first: 10 × ${wfmt(roundTo(t0.w * .5, st))}, then 5 × ${wfmt(roundTo(t0.w * .75, st))}.${x.sets.some(z => kindOf(z) === 'warm') ? '' : ` <button class="link inl" data-a="addramp" data-e="${ei}">Add as warm-up sets</button>`}`); }
+  if (ei === firstMain && P().ramp !== false && !x.sets.some(z => kindOf(z) === 'warm')){ const t0 = target(x.ex, 0, x.rep), st = inc(e); if (t0.w > st * 2) out.push(`Ramp up first: 10 × ${wfmt(roundTo(t0.w * .5, st))}, then 5 × ${wfmt(roundTo(t0.w * .75, st))}.${x.sets.some(z => kindOf(z) === 'warm') ? '' : ` <button class="link inl" data-a="addramp" data-e="${ei}">Add as warm-up sets</button>`}`); }
   if (S.exNotes[x.ex]) out.push(`Note: ${esc(S.exNotes[x.ex])}`);
-  return out.join(' ');
+  return out.map(x => `<span class="hl">${x}</span>`).join('');
 }
 
 /* ---------- views: plan ---------- */
 const KIND_T = {full:'Full body', upper:'Upper body', lower:'Legs and glutes', push:'Chest and shoulders', pull:'Back and biceps', arms:'Arms'};
 const MUS_KID = {chest:'chest', back:'back', shoulders:'shoulders', traps:'shoulders', biceps:'biceps', triceps:'triceps', quads:'thighs', hamstrings:'hamstrings', glutes:'glutes', adductors:'thighs', calves:'calves', core:'abs'};
-function wTitle(w){ return KIND_T[w.k] || w.name; }
+function wTitle(w){ return (w && typeof STR_T !== 'undefined' && STR_T[w.key]) || KIND_T[w.k] || w.name; }
+// Three workouts called "Full body" can't be told apart: give same-named workouts A, B, C in plan order
+{ const base = wTitle; wTitle = w => {
+  const t = base(w), ws = S.program && S.program.workouts;
+  if (!w || !ws || w.catchup || w.fam) return t;
+  const same = ws.filter(x => base(x) === t), i = same.indexOf(w);
+  return same.length > 1 && i >= 0 ? `${t} ${'ABCDEFG'[i]}` : t;
+}; }
 function wMuscles(w){
   const list = [...new Set(w.slots.map(s => MUS_KID[EXM[s.ex].m]))];
   if (!list.length) return '';

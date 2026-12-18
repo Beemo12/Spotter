@@ -4,7 +4,7 @@ const html=fs.readFileSync(process.env.SPOTTER_HTML || __dirname + '/../dist/ind
  const errs=[]; w.addEventListener('error',e=>errs.push(e.message));
  const click=sel=>{const el=d.querySelector(sel);if(!el)throw new Error('missing '+sel);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));};
  const type=(sel,v)=>{const el=d.querySelector(sel); el.value=v; el.dispatchEvent(new w.Event('input',{bubbles:true}));};
- await sleep(400); for(let i=0;i<9;i++) click('[data-a="wznext"]'); w.eval('S.settings.seenNew="3.0.0"; save()');
+ await sleep(400); w.eval("UI.wiz&&Object.assign(UI.wiz.d,{age:25,height:178,weight:75,sex:\'m\'})"); for(let i=0;i<10;i++) click('[data-a="wznext"]'); w.eval('S.settings.seenNew="3.0.0"; save()');
  // do one workout
  w.eval('startWorkout(S.program.next); S.active.ex.forEach(x=>x.sets.forEach(s=>{s.done=true;s.w="20";s.r="10"})); finishWorkout(); closeSheet()');
  const ex0=w.eval('S.sessions[0].ex[0].ex');

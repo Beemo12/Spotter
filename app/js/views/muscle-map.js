@@ -4,7 +4,6 @@
    Colours, heat levels, strength view and the zoom panel are Spotter's own. */
 const PART_COARSE = {chestU:'chest', chestM:'chest', delt_f:'shoulders', delt_s:'shoulders', delt_r:'shoulders', traps:'back', lats:'back', upperback:'back', lowback:'back',
   biceps:'biceps', triceps:'triceps', abs:'core', obliques:'core', quads:'quads', hams:'hamstrings', glutes:'glutes', calves:'calves'};
-const HEAT_N = ['Not trained', 'A little', 'Getting close', 'On target', 'Lots'];
 function mmPalette(){
   const {v} = themeVars(), s2 = v['--surface2'], ink = v['--ink'], acc = v['--acc'];
   const idle = mix(s2, ink, .17);
@@ -64,7 +63,6 @@ Object.assign(ACT, {
 });
 
 /* ---------- muscle map, step by step: both sides › one side › one muscle ---------- */
-const HEAT_LABELS = ['Rested', 'Light', 'Building', 'On target', 'Above target'];
 UI.mm = UI.mm || {stage:'pair', side:'front', part:null};
 UI.mmBox = UI.mmBox || {};
 

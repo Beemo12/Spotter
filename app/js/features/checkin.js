@@ -100,7 +100,7 @@ function vCheckin(){
   } else {
     h += `<h2>How did this week feel?</h2><div class="chips">${FEELS.map(([v, l]) => `<button class="chip" aria-pressed="${UI.ckFeel === v}" data-a="ckfeel" data-v="${v}">${l}</button>`).join('')}</div>`;
     h += `<label class="f mt"><span>Anything to remember? (optional)</span><textarea class="t ta" data-in="cknote" placeholder="Shoulder felt tight, busy week at work, new PR on bench…">${esc(UI.ckNote || '')}</textarea></label>`;
-    h += `<button class="btn primary block mt" data-a="cksave" data-wk="${wk}">Finish check-in, +30 XP</button>`;
+    h += `<button class="btn primary block mt" data-a="cksave" data-wk="${wk}">${xpOn() ? 'Finish check-in, +30 XP' : 'Finish check-in'}</button>`;
   }
   return h;
 }
@@ -117,7 +117,7 @@ Object.assign(ACT, {
     if (!UI.ckFeel){ toast('Pick how your week felt first.'); return; }
     const wk = t.dataset.wk, r = weekStats(wk);
     S.checkins = [...(S.checkins || []).filter(c => c.wk !== wk), {wk, score:r.score, focus:r.focus, feel:+UI.ckFeel, note:(UI.ckNote || '').trim(), at:Date.now()}];
-    save(); render(); window.scrollTo(0, 0); toast('Check-in done: +30 XP');
+    save(); render(); window.scrollTo(0, 0); toast(xpOn() ? 'Check-in done: +30 XP' : 'Check-in done');
   }
 });
 document.addEventListener('input', ev => { if (ev.target.dataset.in === 'cknote') UI.ckNote = ev.target.value; });

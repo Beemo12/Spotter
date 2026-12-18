@@ -12,6 +12,10 @@ import re, sys, pathlib
 
 app = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'app')
 out = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else 'dist/index.html')
+# Translations first, so js/data/i18n.js always matches i18n/*.json
+if (app / 'i18n').is_dir():
+    import subprocess
+    subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('i18n_build.py'))], check=True)
 html = (app / 'index.html').read_text()
 
 sheets = re.findall(r'<link rel="stylesheet" href="([^"]+)">', html)

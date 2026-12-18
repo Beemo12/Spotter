@@ -1,0 +1,562 @@
+{
+"At a gym": [
+"In een sportschool",
+"Im Fitnessstudio",
+"En salle",
+"En un gimnasio",
+"В зале"
+],
+"Machines, cables and free weights.": [
+"Machines, kabels en vrije gewichten.",
+"Maschinen, Kabelzüge und freie Gewichte.",
+"Machines, poulies et poids libres.",
+"Máquinas, poleas y peso libre.",
+"Тренажёры, блоки и свободные веса."
+],
+"At home": [
+"Thuis",
+"Zu Hause",
+"À la maison",
+"En casa",
+"Дома"
+],
+"Dumbbells, bands or a pull-up bar. Tick what you have.": [
+"Dumbbells, elastieken of een optrekstang. Vink aan wat je hebt.",
+"Kurzhanteln, Bänder oder eine Klimmzugstange. Hake an, was du hast.",
+"Haltères, élastiques ou une barre de traction. Coche ce que tu as.",
+"Mancuernas, bandas o una barra de dominadas. Marca lo que tienes.",
+"Гантели, резинки или турник. Отметь, что у тебя есть."
+],
+"Bodyweight only": [
+"Alleen lichaamsgewicht",
+"Nur Körpergewicht",
+"Poids du corps seulement",
+"Solo peso corporal",
+"Только свой вес"
+],
+"Calisthenics: push-ups, pull-ups, squats. No weights needed.": [
+"Calisthenics: push-ups, optrekken, squats. Geen gewichten nodig.",
+"Calisthenics: Liegestütze, Klimmzüge, Kniebeugen. Keine Gewichte nötig.",
+"Callisthénie : pompes, tractions, squats. Pas besoin de poids.",
+"Calistenia: flexiones, dominadas, sentadillas. Sin pesas.",
+"Калистеника: отжимания, подтягивания, приседания. Веса не нужны."
+],
+"Home": [
+"Thuis",
+"Zuhause",
+"Maison",
+"Casa",
+"Дом"
+],
+"Jumping jacks or marching on the spot": [
+"Jumping jacks of marcheren op de plaats",
+"Hampelmänner oder auf der Stelle marschieren",
+"Jumping jacks ou marche sur place",
+"Jumping jacks o marchar en el sitio",
+"Прыжки «звёздочка» или ходьба на месте"
+],
+"Easy pace, just get warm.": [
+"Rustig tempo, gewoon warm worden.",
+"Lockeres Tempo, einfach warm werden.",
+"Rythme tranquille, juste pour te réchauffer.",
+"Ritmo suave, solo para entrar en calor.",
+"Спокойный темп, просто разогрейся."
+],
+"Copy this gym": [
+"Kopie van deze gym",
+"Wie dieses Studio",
+"Copie de cette salle",
+"Copia de este gimnasio",
+"Как этот зал"
+],
+"A gym": [
+"Een sportschool",
+"Ein Fitnessstudio",
+"Une salle",
+"Un gimnasio",
+"Зал"
+],
+"Change its equipment after.": [
+"Pas de apparatuur daarna aan.",
+"Ändere die Ausstattung danach.",
+"Modifie l’équipement ensuite.",
+"Cambia el equipamiento después.",
+"Оборудование можно изменить потом."
+],
+"Where do you train?": [
+"Waar train je?",
+"Wo trainierst du?",
+"Où t’entraînes-tu ?",
+"¿Dónde entrenas?",
+"Где ты тренируешься?"
+],
+"What do you have?": [
+"Wat heb je?",
+"Was hast du?",
+"Qu’as-tu ?",
+"¿Qué tienes?",
+"Что у тебя есть?"
+],
+"Nothing is fine too. A pull-up bar makes the biggest difference.": [
+"Niets is ook prima. Een optrekstang maakt het grootste verschil.",
+"Nichts ist auch okay. Eine Klimmzugstange macht den größten Unterschied.",
+"Rien, c’est bien aussi. Une barre de traction fait la plus grande différence.",
+"Nada también vale. Una barra de dominadas marca la mayor diferencia.",
+"Ничего — тоже нормально. Больше всего даст турник."
+],
+"Tick everything you have. Spotter fills the gaps with bodyweight exercises.": [
+"Vink alles aan wat je hebt. Spotter vult de gaten met oefeningen met lichaamsgewicht.",
+"Hake alles an, was du hast. Spotter füllt die Lücken mit Körpergewichtsübungen.",
+"Coche tout ce que tu as. Spotter comble les manques avec des exercices au poids du corps.",
+"Marca todo lo que tienes. Spotter llena los huecos con ejercicios de peso corporal.",
+"Отметь всё, что есть. Остальное Spotter заменит упражнениями с собственным весом."
+],
+"Where you train": [
+"Waar je traint",
+"Wo du trainierst",
+"Où tu t’entraînes",
+"Dónde entrenas",
+"Где ты тренируешься"
+],
+"Resistance bands": [
+"Weerstandsbanden",
+"Widerstandsbänder",
+"Élastiques de résistance",
+"Bandas elásticas",
+"Резиновые петли"
+],
+"Rings or a suspension trainer": [
+"Ringen of een suspension trainer",
+"Ringe oder Schlingentrainer",
+"Anneaux ou sangles de suspension",
+"Anillas o TRX",
+"Кольца или петли TRX"
+],
+"{0}, set {1}: top of the range. Ready for {2}: swap it in from the exercise menu.": [
+"{0}, set {1}: bovenkant van de range. Klaar voor {2}: wissel hem via het oefeningmenu.",
+"{0}, Satz {1}: oberes Ende erreicht. Bereit für {2}: tausche sie im Übungsmenü.",
+"{0}, série {1} : haut de la fourchette. Prêt pour {2} : remplace-le via le menu de l’exercice.",
+"{0}, serie {1}: tope del rango. Listo para {2}: cámbialo desde el menú del ejercicio.",
+"{0}, подход {1}: верх диапазона. Пора на {2}: замени в меню упражнения."
+],
+"Warm-up sets": [
+"Warming-upsets",
+"Aufwärmsätze",
+"Séries d’échauffement",
+"Series de calentamiento",
+"Разминочные подходы"
+],
+"Lighter sets before your first heavy exercise of the day": [
+"Lichtere sets voor je eerste zware oefening van de dag",
+"Leichtere Sätze vor deiner ersten schweren Übung des Tages",
+"Des séries plus légères avant ton premier exercice lourd du jour",
+"Series más ligeras antes de tu primer ejercicio pesado del día",
+"Лёгкие подходы перед первым тяжёлым упражнением дня"
+],
+"Shoulder": [
+"Schouder",
+"Schulter",
+"Épaule",
+"Hombro",
+"Плечо"
+],
+"Pressing, dips and deep stretches": [
+"Drukken, dips en diepe rek",
+"Drücken, Dips und tiefe Dehnung",
+"Développés, dips et étirements profonds",
+"Presses, fondos y estiramientos profundos",
+"Жимы, отжимания на брусьях и глубокое растяжение"
+],
+"Heavy bending, deadlifts and barbell squats": [
+"Zwaar bukken, deadlifts en squats met stang",
+"Schweres Beugen, Kreuzheben und Langhantel-Kniebeugen",
+"Flexions lourdes, soulevés de terre et squats à la barre",
+"Flexiones pesadas, peso muerto y sentadillas con barra",
+"Тяжёлые наклоны, становая тяга и приседания со штангой"
+],
+"Knee": [
+"Knie",
+"Knie",
+"Genou",
+"Rodilla",
+"Колено"
+],
+"Deep squats, lunges and jumps": [
+"Diepe squats, lunges en sprongen",
+"Tiefe Kniebeugen, Ausfallschritte und Sprünge",
+"Squats profonds, fentes et sauts",
+"Sentadillas profundas, zancadas y saltos",
+"Глубокие приседания, выпады и прыжки"
+],
+"Something hurts today?": [
+"Doet er vandaag iets pijn?",
+"Tut heute etwas weh?",
+"Quelque chose te fait mal aujourd’hui ?",
+"¿Te duele algo hoy?",
+"Что-то болит сегодня?"
+],
+"Pick where. Spotter swaps the exercises that load it for ones that don’t, just for today.": [
+"Kies waar. Spotter wisselt de oefeningen die het belasten voor oefeningen die dat niet doen, alleen vandaag.",
+"Wähle wo. Spotter tauscht die Übungen, die es belasten, gegen schonende aus, nur für heute.",
+"Choisis où. Spotter remplace les exercices qui le sollicitent par d’autres, juste pour aujourd’hui.",
+"Elige dónde. Spotter cambia los ejercicios que lo cargan por otros que no, solo por hoy.",
+"Выбери где. Spotter заменит упражнения, которые нагружают это место, только на сегодня."
+],
+"Sore or tired all over": [
+"Overal stijf of moe",
+"Überall Muskelkater oder müde",
+"Courbatures ou fatigue partout",
+"Agujetas o cansancio general",
+"Всё болит или устал"
+],
+"Make today a deload: fewer sets, lighter": [
+"Maak van vandaag een deload: minder sets, lichter",
+"Mach heute ein Deload: weniger Sätze, leichter",
+"Fais de ce jour une décharge : moins de séries, plus léger",
+"Haz hoy una descarga: menos series, más ligero",
+"Сделай сегодня разгрузку: меньше подходов, легче"
+],
+"Sharp pain, or pain that doesn’t go away? Stop and see a physio or doctor. If it keeps coming back, add it to your Body check in Settings.": [
+"Scherpe pijn, of pijn die niet weggaat? Stop en ga naar een fysio of arts. Komt het steeds terug, zet het dan in je Lichaamscheck in Instellingen.",
+"Stechender Schmerz oder Schmerz, der nicht weggeht? Hör auf und geh zu Physio oder Arzt. Kommt es immer wieder, trag es in deinen Körpercheck in den Einstellungen ein.",
+"Douleur vive, ou qui ne passe pas ? Arrête et consulte un kiné ou un médecin. Si ça revient souvent, ajoute-le à ton bilan corporel dans Réglages.",
+"¿Dolor agudo o que no se va? Para y consulta a un fisio o médico. Si vuelve una y otra vez, añádelo a tu revisión corporal en Ajustes.",
+"Резкая боль или боль, которая не проходит? Остановись и обратись к физиотерапевту или врачу. Если повторяется, добавь это в проверку тела в настройках."
+],
+"Today’s workout is changed": [
+"De training van vandaag is aangepast",
+"Das heutige Training ist angepasst",
+"La séance du jour est modifiée",
+"El entrenamiento de hoy ha cambiado",
+"Сегодняшняя тренировка изменена"
+],
+"Nothing in today’s workout loads that spot. Go easy, and stop if it hurts.": [
+"Niets in de training van vandaag belast die plek. Doe rustig aan, en stop als het pijn doet.",
+"Nichts im heutigen Training belastet diese Stelle. Mach langsam und hör auf, wenn es weh tut.",
+"Rien dans la séance du jour ne sollicite cet endroit. Vas-y doucement, et arrête si ça fait mal.",
+"Nada del entrenamiento de hoy carga esa zona. Tómatelo con calma y para si duele.",
+"Сегодня это место ничего не нагружает. Не спеши и остановись, если больно."
+],
+"Only today. Your plan stays the same.": [
+"Alleen vandaag. Je plan blijft hetzelfde.",
+"Nur heute. Dein Plan bleibt gleich.",
+"Seulement aujourd’hui. Ton plan ne change pas.",
+"Solo hoy. Tu plan sigue igual.",
+"Только сегодня. План не меняется."
+],
+"Something hurts today": [
+"Er doet vandaag iets pijn",
+"Heute tut etwas weh",
+"Quelque chose fait mal aujourd’hui",
+"Hoy me duele algo",
+"Сегодня что-то болит"
+],
+"Swap the exercises that load it, just for today": [
+"Wissel de oefeningen die het belasten, alleen vandaag",
+"Tausche die belastenden Übungen, nur für heute",
+"Remplace les exercices qui le sollicitent, juste aujourd’hui",
+"Cambia los ejercicios que lo cargan, solo hoy",
+"Заменить упражнения, которые нагружают это место, только сегодня"
+],
+"{0} → {1}": [
+"{0} → {1}",
+"{0} → {1}",
+"{0} → {1}",
+"{0} → {1}",
+"{0} → {1}"
+],
+"{0}: skipped today": [
+"{0}: vandaag overgeslagen",
+"{0}: heute ausgelassen",
+"{0} : sauté aujourd’hui",
+"{0}: saltado hoy",
+"{0}: пропущено сегодня"
+],
+"Squat day": [
+"Squatdag",
+"Kniebeugetag",
+"Jour squat",
+"Día de sentadilla",
+"День приседа"
+],
+"Bench day": [
+"Bankdrukdag",
+"Bankdrücktag",
+"Jour développé couché",
+"Día de press banca",
+"День жима лёжа"
+],
+"Deadlift day": [
+"Deadliftdag",
+"Kreuzhebetag",
+"Jour soulevé de terre",
+"Día de peso muerto",
+"День становой"
+],
+"Press day": [
+"Drukdag",
+"Drücktag",
+"Jour développé militaire",
+"Día de press militar",
+"День жима стоя"
+],
+"Full body strength": [
+"Kracht, hele lichaam",
+"Kraft, Ganzkörper",
+"Force, corps entier",
+"Fuerza, cuerpo completo",
+"Сила, всё тело"
+],
+"Strength, full body": [
+"Kracht, hele lichaam",
+"Kraft, Ganzkörper",
+"Force, corps entier",
+"Fuerza, cuerpo completo",
+"Сила, всё тело"
+],
+"Squat, bench, deadlift and press, heavy, twice a week.": [
+"Squat, bankdrukken, deadlift en drukken, zwaar, twee keer per week.",
+"Kniebeuge, Bankdrücken, Kreuzheben und Schulterdrücken, schwer, zweimal pro Woche.",
+"Squat, développé couché, soulevé de terre et développé militaire, lourd, deux fois par semaine.",
+"Sentadilla, press banca, peso muerto y press militar, pesado, dos veces por semana.",
+"Присед, жим лёжа, становая и жим стоя, тяжело, два раза в неделю."
+],
+"The big lifts three times a week, each heavy at least once.": [
+"De grote lifts drie keer per week, elk minstens één keer zwaar.",
+"Die großen Übungen dreimal pro Woche, jede mindestens einmal schwer.",
+"Les gros mouvements trois fois par semaine, chacun lourd au moins une fois.",
+"Los grandes levantamientos tres veces por semana, cada uno pesado al menos una vez.",
+"Базовые упражнения три раза в неделю, каждое хотя бы раз тяжело."
+],
+"Strength: squat, bench, deadlift, press": [
+"Kracht: squat, bankdrukken, deadlift, drukken",
+"Kraft: Kniebeuge, Bankdrücken, Kreuzheben, Drücken",
+"Force : squat, développé couché, soulevé de terre, développé militaire",
+"Fuerza: sentadilla, banca, peso muerto, press",
+"Сила: присед, жим лёжа, становая, жим стоя"
+],
+"A heavy day for each big lift, plus a lighter version of another.": [
+"Een zware dag voor elke grote lift, plus een lichtere versie van een andere.",
+"Ein schwerer Tag für jede große Übung, plus eine leichtere Variante einer anderen.",
+"Un jour lourd pour chaque gros mouvement, plus une version plus légère d’un autre.",
+"Un día pesado para cada gran levantamiento, más una versión más ligera de otro.",
+"Тяжёлый день для каждого базового упражнения плюс облегчённый вариант другого."
+],
+"Strength + upper body": [
+"Kracht + bovenlichaam",
+"Kraft + Oberkörper",
+"Force + haut du corps",
+"Fuerza + tren superior",
+"Сила + верх тела"
+],
+"The four big-lift days, plus an upper-body day for muscle.": [
+"De vier dagen met grote lifts, plus een bovenlichaamdag voor spiermassa.",
+"Die vier Tage mit großen Übungen, plus ein Oberkörpertag für Muskeln.",
+"Les quatre jours de gros mouvements, plus un jour haut du corps pour le muscle.",
+"Los cuatro días de grandes levantamientos, más un día de tren superior para músculo.",
+"Четыре силовых дня плюс день верха тела для мышц."
+],
+"Strength + upper and lower": [
+"Kracht + boven en onder",
+"Kraft + Ober- und Unterkörper",
+"Force + haut et bas du corps",
+"Fuerza + superior e inferior",
+"Сила + верх и низ"
+],
+"The four big-lift days, plus an upper and a lower day for muscle.": [
+"De vier dagen met grote lifts, plus een boven- en een onderlichaamdag voor spiermassa.",
+"Die vier Tage mit großen Übungen, plus ein Ober- und ein Unterkörpertag für Muskeln.",
+"Les quatre jours de gros mouvements, plus un jour haut et un jour bas du corps pour le muscle.",
+"Los cuatro días de grandes levantamientos, más un día superior y otro inferior para músculo.",
+"Четыре силовых дня плюс день верха и день низа для мышц."
+],
+"How should Spotter look?": [
+"Hoe moet Spotter eruitzien?",
+"Wie soll Spotter aussehen?",
+"À quoi doit ressembler Spotter ?",
+"¿Cómo quieres que se vea Spotter?",
+"Как должен выглядеть Spotter?"
+],
+"You can change all of this later in Settings.": [
+"Je kunt dit later allemaal wijzigen in Instellingen.",
+"Du kannst all das später in den Einstellungen ändern.",
+"Tu peux tout changer plus tard dans Réglages.",
+"Puedes cambiar todo esto luego en Ajustes.",
+"Всё это можно поменять позже в настройках."
+],
+"How much do you want to see?": [
+"Hoeveel wil je zien?",
+"Wie viel möchtest du sehen?",
+"Combien veux-tu en voir ?",
+"¿Cuánto quieres ver?",
+"Сколько всего показывать?"
+],
+"Coach me": [
+"Coach me",
+"Coache mich",
+"Coache-moi",
+"Entréname",
+"Будь моим тренером"
+],
+"Tips, weekly recaps, check-ins, levels and badges.": [
+"Tips, weekoverzichten, check-ins, levels en badges.",
+"Tipps, Wochenrückblicke, Check-ins, Level und Abzeichen.",
+"Conseils, bilans hebdo, check-ins, niveaux et badges.",
+"Consejos, resúmenes semanales, revisiones, niveles e insignias.",
+"Советы, итоги недели, чек-ины, уровни и значки."
+],
+"Keep it simple": [
+"Hou het simpel",
+"Halte es einfach",
+"Reste simple",
+"Mantenlo simple",
+"Попроще"
+],
+"Just your workouts and weights. Nothing else.": [
+"Alleen je trainingen en gewichten. Verder niets.",
+"Nur deine Trainings und Gewichte. Sonst nichts.",
+"Juste tes séances et tes charges. Rien d’autre.",
+"Solo tus entrenamientos y pesos. Nada más.",
+"Только тренировки и веса. Больше ничего."
+],
+"During a workout": [
+"Tijdens een training",
+"Während des Trainings",
+"Pendant une séance",
+"Durante el entrenamiento",
+"Во время тренировки"
+],
+"One exercise at a time": [
+"Eén oefening tegelijk",
+"Eine Übung nach der anderen",
+"Un exercice à la fois",
+"Un ejercicio a la vez",
+"По одному упражнению"
+],
+"Big buttons, the timer and what’s next. Easiest to use at the gym.": [
+"Grote knoppen, de timer en wat er komt. Het makkelijkst in de gym.",
+"Große Tasten, der Timer und was als Nächstes kommt. Am einfachsten im Studio.",
+"De gros boutons, le minuteur et la suite. Le plus simple en salle.",
+"Botones grandes, el temporizador y lo que sigue. Lo más fácil en el gimnasio.",
+"Крупные кнопки, таймер и что дальше. Удобнее всего в зале."
+],
+"All exercises in a list": [
+"Alle oefeningen in een lijst",
+"Alle Übungen in einer Liste",
+"Tous les exercices en liste",
+"Todos los ejercicios en una lista",
+"Все упражнения списком"
+],
+"See and fill in the whole workout at once.": [
+"Zie en vul de hele training in één keer in.",
+"Sieh das ganze Training und trag alles auf einmal ein.",
+"Vois et remplis toute la séance d’un coup.",
+"Ve y rellena todo el entrenamiento de una vez.",
+"Видно и заполняется вся тренировка сразу."
+],
+"Text size": [
+"Tekstgrootte",
+"Textgröße",
+"Taille du texte",
+"Tamaño del texto",
+"Размер текста"
+],
+"Large": [
+"Groot",
+"Groß",
+"Grand",
+"Grande",
+"Крупный"
+],
+"Extra large": [
+"Extra groot",
+"Sehr groß",
+"Très grand",
+"Muy grande",
+"Очень крупный"
+],
+"Light or dark": [
+"Licht of donker",
+"Hell oder dunkel",
+"Clair ou sombre",
+"Claro u oscuro",
+"Светлая или тёмная"
+],
+"Like my phone": [
+"Zoals mijn telefoon",
+"Wie mein Handy",
+"Comme mon téléphone",
+"Como mi móvil",
+"Как в телефоне"
+],
+"Everything in the app gets bigger, buttons too.": [
+"Alles in de app wordt groter, knoppen ook.",
+"Alles in der App wird größer, auch die Tasten.",
+"Tout devient plus grand dans l’appli, les boutons aussi.",
+"Todo en la app se hace más grande, también los botones.",
+"Всё в приложении становится крупнее, кнопки тоже."
+],
+"Your gym:": [
+"Jouw gym:",
+"Dein Studio:",
+"Ta salle :",
+"Tu gimnasio:",
+"Твой зал:"
+],
+"Protein target: {0} g a day.": [
+"Eiwitdoel: {0} g per dag.",
+"Eiweißziel: {0} g pro Tag.",
+"Objectif protéines : {0} g par jour.",
+"Objetivo de proteína: {0} g al día.",
+"Цель по белку: {0} г в день."
+],
+"Train at home": [
+"Thuis trainen",
+"Zu Hause trainieren",
+"S’entraîner à la maison",
+"Entrenar en casa",
+"Тренировки дома"
+],
+"Pick At home or Bodyweight only in the setup or in Your gyms. Push-ups, pull-ups, split squats and band exercises, and a harder version once one gets easy.": [
+"Kies Thuis of Alleen lichaamsgewicht in de setup of bij Jouw gyms. Push-ups, optrekken, split squats en oefeningen met banden, en een zwaardere versie zodra er een makkelijk wordt.",
+"Wähle Zu Hause oder Nur Körpergewicht im Setup oder unter Deine Studios. Liegestütze, Klimmzüge, Split Squats und Bandübungen, und eine schwerere Variante, sobald eine leicht wird.",
+"Choisis À la maison ou Poids du corps seulement dans la configuration ou dans Tes salles. Pompes, tractions, squats fendus et exercices à l’élastique, et une version plus dure dès qu’un exercice devient facile.",
+"Elige En casa o Solo peso corporal en la configuración o en Tus gimnasios. Flexiones, dominadas, sentadillas divididas y ejercicios con bandas, y una versión más difícil cuando uno se vuelva fácil.",
+"Выбери «Дома» или «Только свой вес» в настройке или в разделе «Твои залы». Отжимания, подтягивания, сплит-приседы и упражнения с резинкой, а когда станет легко — более сложный вариант."
+],
+"In the ⋯ menu during a workout: pick where, and today’s exercises that load it are swapped. Your plan stays the same.": [
+"In het ⋯-menu tijdens een training: kies waar, en de oefeningen van vandaag die het belasten worden gewisseld. Je plan blijft hetzelfde.",
+"Im ⋯-Menü während des Trainings: Wähle wo, und die heutigen Übungen, die es belasten, werden getauscht. Dein Plan bleibt gleich.",
+"Dans le menu ⋯ pendant une séance : choisis où, et les exercices du jour qui le sollicitent sont remplacés. Ton plan ne change pas.",
+"En el menú ⋯ durante el entrenamiento: elige dónde y se cambian los ejercicios de hoy que lo cargan. Tu plan sigue igual.",
+"В меню ⋯ во время тренировки: выбери где, и сегодняшние упражнения, которые это нагружают, заменятся. План не меняется."
+],
+"A real strength plan": [
+"Een echt krachtschema",
+"Ein echter Kraftplan",
+"Un vrai programme de force",
+"Un plan de fuerza de verdad",
+"Настоящий силовой план"
+],
+"Experienced and want to get stronger? A squat, bench, deadlift and press day, each starting heavy at {0}–{1} reps.": [
+"Ervaren en wil je sterker worden? Een squat-, bankdruk-, deadlift- en drukdag, elk zwaar beginnend met {0}–{1} herhalingen.",
+"Erfahren und willst stärker werden? Ein Kniebeuge-, Bankdrück-, Kreuzhebe- und Drücktag, jeder beginnt schwer mit {0}–{1} Wiederholungen.",
+"Expérimenté et tu veux devenir plus fort ? Un jour squat, développé couché, soulevé de terre et développé militaire, chacun commence lourd à {0}–{1} répétitions.",
+"¿Con experiencia y quieres ser más fuerte? Un día de sentadilla, banca, peso muerto y press, cada uno empezando pesado a {0}–{1} repeticiones.",
+"Опытный и хочешь стать сильнее? День приседа, жима лёжа, становой и жима стоя, каждый начинается тяжело на {0}–{1} повторов."
+],
+"Your first heavy lift of the day starts with lighter warm-up sets. The exercises after it go straight to work.": [
+"Je eerste zware oefening van de dag begint met lichtere warming-upsets. De oefeningen daarna gaan meteen aan de slag.",
+"Deine erste schwere Übung des Tages beginnt mit leichteren Aufwärmsätzen. Die Übungen danach starten direkt.",
+"Ton premier exercice lourd du jour commence par des séries d’échauffement plus légères. Les exercices suivants démarrent directement.",
+"Tu primer ejercicio pesado del día empieza con series de calentamiento más ligeras. Los siguientes van directos al trabajo.",
+"Первое тяжёлое упражнение дня начинается с лёгких разминочных подходов. Следующие — сразу рабочие."
+],
+"Large and Extra large text in Settings › Look and feel.": [
+"Grote en extra grote tekst in Instellingen › Uiterlijk.",
+"Großer und sehr großer Text unter Einstellungen › Aussehen.",
+"Texte grand et très grand dans Réglages › Apparence.",
+"Texto grande y muy grande en Ajustes › Apariencia.",
+"Крупный и очень крупный текст в Настройки › Внешний вид."
+]
+}

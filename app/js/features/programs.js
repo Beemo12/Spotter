@@ -50,18 +50,18 @@ function famProgram(key){
   applyPlanOps(ws);
   return {name:f.n, workouts:ws, next:0, built:Date.now(), v:3, fixed:key};
 }
-{ const base = makeProgram; makeProgram = function(){ const k = famKey(); return k ? famProgram(k) : base(); }; }
+
 { const base = wTitle; wTitle = w => w && w.fam ? w.name : base(w); }
 { const base = currentSplit; currentSplit = p => { const k = famKey(p || P()); if (!k) return base(p);
   const f = FAMOUS[k]; return {id:'fam:' + k, n:f.n, d:f.w.map(x => ({upper:'upper', lower:'lower', push:'push', pull:'pull'}[x[1]] || 'full')), fam:true}; }; }
 { const base = volumeAdvice; volumeAdvice = (...a) => famKey() ? 'This program is done as written. Add an extra day for these muscles, or switch to a Spotter split.' : base(...a); }
 
 /* ---------- picking one, in Your split ---------- */
-{ const base = SHEETS.split; SHEETS.split = s => {
+on('split.sections', () => {
   const cur = famKey(), rows = Object.entries(FAMOUS).map(([k, f]) => { const on = cur === k;
     return `<button class="navrow sp-row" data-a="splitpick" data-v="fam:${k}" aria-pressed="${on}"><span>${esc(f.n)}<small>${esc(f.about)}</small><small class="sp-meta">${f.days} days · ${esc(f.lvl)}</small></span>${on ? CHECK_I : ''}</button>`; }).join('');
-  return base(s).replace('<h3 class="sp-h">Your own</h3>', `<h3 class="sp-h">Famous programs</h3><p class="small muted" style="margin:0 0 8px">Done exactly as written, with Spotter’s weight progression. Your own sets per muscle rules don’t apply.</p>${rows}<h3 class="sp-h">Your own</h3>`);
-}; }
+  return `<h3 class="sp-h">Famous programs</h3><p class="small muted" style="margin:0 0 8px">Done exactly as written, with Spotter’s weight progression. Your own sets per muscle rules don’t apply.</p>${rows}`;
+});
 { const base = ACT.splitpick; ACT.splitpick = t => {
   const v = t.dataset.v; if (!String(v).startsWith('fam:')) return base(t);
   const p = P(), f = FAMOUS[v.slice(4)]; p.split = v; const msg = setDays(f.days);

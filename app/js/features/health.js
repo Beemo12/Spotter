@@ -13,7 +13,7 @@ function hcRecord(s){
   return {id:s.id, start, end, title:`Spotter: ${s.name}`, notes:lines.join('\n').slice(0, 900)};
 }
 function hcSend(list){ if (list.length) nat('hcWrite', JSON.stringify(list.map(hcRecord))); }
-{ const base = finishWorkout; finishWorkout = function(){ const had = S.sessions[0]; base(); const s = S.sessions[0]; if (s && s !== had && hcOn()) hcSend([s]); }; }
+on('finish', s => { if (hcOn()) hcSend([s]); });
 
 window.onHealth = (st, n, msg) => {
   if (st === 'ok' && UI.hcBulk){ UI.hcBulk = false; toast(`${n} workout${n === 1 ? '' : 's'} saved to Health Connect.`); }
@@ -52,6 +52,5 @@ Object.assign(ACT, {
   hcopen: () => nat('hcOpen')
 });
 // One row in Settings › Your data, Android app only
-{ const base = vSettings; vSettings = function(){ const h = base(); if (!NATIVE) return h;
-  const on = hcOn(), row = `<button class="navrow ic" data-a="health">${MORE_I.notes}<span>Health Connect<small>${on ? 'On: workouts go to Samsung Health, Google Fit and more' : 'Send your workouts to Samsung Health, Google Fit and more'}</small></span></button>`;
-  return h.replace('<h2>Your data</h2><div class="pl3-menu">', '<h2>Your data</h2><div class="pl3-menu">' + row); }; }
+on('settings.data', () => { if (!NATIVE) return ''; const on = hcOn();
+  return `<button class="navrow ic" data-a="health">${MORE_I.notes}<span>Health Connect<small>${on ? 'On: workouts go to Samsung Health, Google Fit and more' : 'Send your workouts to Samsung Health, Google Fit and more'}</small></span></button>`; });

@@ -3,7 +3,7 @@ const html=fs.readFileSync(process.env.SPOTTER_HTML || __dirname + '/../dist/ind
 (async()=>{ try { const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.test/',pretendToBeVisual:true}); const w=dom.window,d=w.document; w.scrollTo=()=>{}; w.HTMLElement.prototype.scrollIntoView=function(){};
  const errs=[]; w.addEventListener('error',e=>errs.push(e.message));
  const click=sel=>{const el=d.querySelector(sel);if(!el)throw new Error('missing '+sel);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));};
- await sleep(400); for(let i=0;i<9;i++) click('[data-a="wznext"]'); w.eval('S.settings.seenNew="3.0.0"; save()');
+ await sleep(400); w.eval("UI.wiz&&Object.assign(UI.wiz.d,{age:25,height:178,weight:75,sex:\'m\'})"); for(let i=0;i<10;i++) click('[data-a="wznext"]'); w.eval('S.settings.seenNew="3.0.0"; save()');
  w.eval('UI.tab="today"; render()'); click('[data-a="menu"]'); ok('☰ opens Settings with Your gyms', !!d.querySelector('#view [data-a="gyms"]')); click('#view [data-a="gyms"]');
  ok('gyms page: My gym', /My gym/.test(d.querySelector('#view').textContent));
  click('[data-a="gymren"]'); d.getElementById('gymname').value='Basic-Fit'; click('[data-a="gymrensave"]'); ok('renamed', w.eval('curGym().name')==='Basic-Fit');

@@ -18,7 +18,7 @@ const hevy=`"title","start_time","end_time","description","exercise_title","supe
 (async()=>{ try { const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.test/',pretendToBeVisual:true}); const w=dom.window,d=w.document; w.scrollTo=()=>{};
  const errs=[]; w.addEventListener('error',e=>errs.push(e.message));
  const click=sel=>{const el=d.querySelector(sel);if(!el)throw new Error('missing '+sel);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));};
- await sleep(400); for(let i=0;i<9;i++) click('[data-a="wznext"]'); w.eval('S.settings.seenNew="3.0.0"; save()');
+ await sleep(400); w.eval("UI.wiz&&Object.assign(UI.wiz.d,{age:25,height:178,weight:75,sex:\'m\'})"); for(let i=0;i<10;i++) click('[data-a="wznext"]'); w.eval('S.settings.seenNew="3.0.0"; save()');
  w.STRONG=strong; w.HEVY=hevy;
  const r=JSON.parse(w.eval('JSON.stringify(readHistoryCSV(STRONG,"kg"))'));
  console.log('  strong match:', r.sessions.map(s=>s.ex.map(x=>x.ex).join('/')).join(' | '), 'unknown:', Object.keys(r.unknown));
@@ -35,6 +35,6 @@ const hevy=`"title","start_time","end_time","description","exercise_title","supe
  w.eval('UI.csvRes=readHistoryCSV(STRONG,"kg"); openSheet({type:"csvimport"})'); ok('second time: nothing new', /0 workouts/.test(d.querySelector('#sheetroot').textContent));
  w.eval('closeSheet()'); const out=w.eval('historyCSV()'); ok('export CSV has rows: '+out.split('\n').length, out.split('\n').length>=7 && /Weight \(kg\)/.test(out));
  const back=JSON.parse(w.eval('JSON.stringify(readHistoryCSV(historyCSV(),"kg"))')); ok('own CSV reads back: '+back.sessions.length, back.fmt==='Spotter' && back.sessions.length===2);
- w.eval('UI.tab="settings"; render()'); ok('settings has CSV rows', !!d.querySelector('[data-a="csvexport"]') && !!d.querySelector('[data-a="csvimport"]'));
+ w.eval('UI.tab="mydata"; render()'); ok('Settings › Your data has CSV rows', !!d.querySelector('[data-a="csvexport"]') && !!d.querySelector('[data-a="csvimport"]'));
  ok('no errors '+JSON.stringify(errs), !errs.length); console.log(fails? fails+' FAILED':'ALL PASS');
 } catch(e){ console.log('CRASH', e.stack); } process.exit(0); })();

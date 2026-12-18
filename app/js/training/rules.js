@@ -57,11 +57,12 @@ function target0(exId, idx, rep){
   if (r >= hi){
     if (e.eq === 'assist') { const nw = Math.max(0, Math.round((w - s) * 100) / 100); return {w:nw, r:lo, rr:true, st:'up', msg:`${wfmt(w-nw)} less help, earned`}; }
     if (e.eq === 'db' && w + s > P().dbMax) return {w, r:r+1, st:'reps', msg:'Heaviest dumbbell: add reps'};
-    // A big jump (more than 12% heavier, like 5 kg on a 20 kg cable raise): earn it with a few extra reps first,
+    // A big jump (more than 12% heavier, like 5 kg on a 20 kg cable raise): earn it with 2 extra reps first,
     // so the heavier weight doesn't drop you far below the range.
-    if (w > 0 && s / w > 0.12 && r < hi + 3) return {w, r:r + 1, st:'reps', msg:`The next step is a big jump: get ${hi + 3} reps first`};
+    if (w > 0 && s / w > 0.12 && r < hi + 2) return {w, r:r + 1, st:'reps', msg:`The next step is a big jump: get ${hi + 2} reps first`};
     return {w:Math.round((w + s) * 100) / 100, r:lo, rr:true, st:'up', msg:`+${wfmt(s)} earned`};
   }
+  if (r < lo - 2 && !prevAlsoLow(exId, idx, lo)) return {w, r:lo, st:'hold', msg:`Same weight, reach ${lo}. One off day doesn’t count`};
   if (r < lo - 2){
     const nw = Math.max(0, Math.round((w + (e.eq === 'assist' ? s : -s)) * 100) / 100);
     return {w:nw, r:lo, rr:true, st:'down', msg:'Lighter: own the range first'};
@@ -70,11 +71,17 @@ function target0(exId, idx, rep){
   return {w, r:r+1, st:'reps', msg:`Beat ${r} reps`};
 }
 
+// The workout before your last one: was this set also below the range? Only then does the weight go down.
+function prevAlsoLow(exId, idx, lo){
+  const prev = S.sessions.filter(s => s.ex.some(x => x.ex === exId))[1]; if (!prev) return false;
+  const sets = prev.ex.find(x => x.ex === exId).sets.filter(st => isWorkSet(st));
+  const st = sets[idx] || sets[sets.length - 1]; return !!st && num(st.r) < lo;
+}
 const slotTime = s => s.sets * (45 + s.rest);
 function estMin(w){ return Math.round((600 + w.slots.reduce((a, s) => a + slotTime(s), 0)) / 60); }
 function buildWorkout(key, name, i){
   const prof = P(); const t = TPL[key]; const k = t.k;
-  let slots = t.s.map(([p, pr, role]) => ({p, pr, role}));
+  let slots = t.s.map(([p, pr, role, x]) => ({p, pr, role, top:x === 'top'}));
   const has = p => slots.some(s => s.p === p);
   if (prof.issues.includes('rounded') && ['upper','push','full','arms'].includes(k) && !has('reardelt')) slots.push({p:'reardelt', pr:2, role:'acc'});
   if ((prof.issues.includes('apt') || prof.focus.includes('glutes')) && ['lower','full'].includes(k) && !has('glute')) slots.push({p:'glute', pr:prof.focus.includes('glutes') ? 1 : 2, role:'acc'});
@@ -84,7 +91,8 @@ function buildWorkout(key, name, i){
   const used = new Set(); const out = [];
   for (const s of slots){
     const id = pick(s.p, used); if (!id) continue; used.add(id); const e = EXM[id];
-    out.push({p:s.p, ex:id, pr:s.pr, role:s.role, f:s.f, sets:setsFor(s.role, s.pr, s.f), rep:repsFor(e, s.role), rest:restFor(e, s.role)});
+    const top = s.top && !isBW(e) && P().goal === 'strength'; // a heavy top lift in the strength plan
+    out.push({p:s.p, ex:id, pr:s.pr, role:s.role, f:s.f, top:top || undefined, sets:setsFor(s.role, s.pr, s.f), rep:top ? topReps() : repsFor(e, s.role), rest:top ? Math.max(210, restFor(e, s.role)) : restFor(e, s.role)});
   }
   const budget = (prof.minutes - 10) * 60;
   const est = () => out.reduce((a, s) => a + slotTime(s), 0);
@@ -103,14 +111,13 @@ function buildWorkout(key, name, i){
   while (out.length > maxEx) drop(dropIndex(out, true));
   return {id:key + i, key, name, k, slots:out, cut};
 }
-const GRP = m => ({traps:'shoulders', adductors:'quads'}[m] || m);
 const WEEK_GROUPS = ['chestU','chestM','delt_s','delt_r','lats','upperback','biceps','triceps','quads','hams','glutes','calves','abs'];
 // When a workout is too long: keep priority muscles, drop a muscle's second exercise before a muscle's only one,
 // and drop extras before big lifts.
 function dropIndex(out, force){
   const cnt = {}; out.forEach(s => { const g = MG(s.ex); cnt[g] = (cnt[g] || 0) + 1; });
   const c = out.map((s, j) => ({j, f:s.f ? 1 : 0, dup:cnt[MG(s.ex)] > 1 ? 1 : 0, req:WEEK_GROUPS.includes(MG(s.ex)) ? 1 : 0, pr:s.pr}))
-    .filter(x => force || (!x.f && (x.pr >= 2 || x.dup || !x.req)))
+    .filter(x => (force || (!x.f && (x.pr >= 2 || x.dup || !x.req))) && !out[x.j].top) // a strength plan's heavy lift of the day always stays
     .sort((a, b) => (a.f - b.f) || (b.dup - a.dup) || (a.req - b.req) || (b.pr - a.pr) || (b.j - a.j));
   return c.length ? c[0].j : -1;
 }
@@ -118,12 +125,29 @@ function weekCover(ws){ const c = {}; ws.forEach(w => w.slots.forEach(s => { con
 // Make sure every muscle group is trained at least once a week: if trimming cut a muscle from every day,
 // swap it back in on a fitting day in place of a muscle that is already trained elsewhere that week.
 
+/* How a week's plan is made, start to finish. A famous program is done as written; anything else:
+   1. build the split's workouts and fill every muscle's sets (balanceWeek, muscle-parts.js)
+   2. your old "too easy / too hard" tweaks, then your own edits (swaps, removals: my-plan.js)
+   3. push/pull balance: a row for every pulldown (workout-rules.js)
+   4. your muscle ratings: more or fewer sets per muscle (feel.js)
+   5. order the workouts so back-to-back days train different muscles (schedule.js)
+   6. a missed day this week: combined workouts (week-fix.js) */
 function makeProgram(){
+  const fk = famKey();
+  if (fk) return famProgram(fk);
   const sp = SPLITS[splitKey(P())];
   const ws = sp.w.map(([k, n], i) => buildWorkout(k, n, i));
   balanceWeek(ws);
   applyTweaks(ws);
-  return {name:sp.n, workouts:ws, next:0, built:Date.now(), v:3};
+  applyPlanOps(ws);
+  balancePushPull(ws);
+  const pg = {name:sp.n, workouts:ws, next:0, built:Date.now(), v:3};
+  pg.feel = feelTweak(ws);
+  if (!num(P().setsMode)) trimOverMax(pg.workouts); // whatever came before, no muscle part ends up over its weekly maximum
+  fitTime(pg.workouts); // and no workout runs longer than the time you picked
+  orderForDays(pg);
+  applyWeekFix(pg);
+  return pg;
 }
 function buildProgram(){
   const prevNext = S.program ? S.program.next : 0;

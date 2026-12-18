@@ -39,7 +39,7 @@ const plateColors = {25:'#E5484D', 20:'#3E63DD', 15:'#F5D90A', 10:'#30A46C', 5:'
 function plateLine(e, kg){
   const r = platesFor(e, kg); if (!r) return '';
   if (r.tooLight) return `<button class="pl8" data-a="plates" data-id="${e.id}" data-w="${kg}">Lighter than the bar alone</button>`;
-  return `<button class="pl8" data-a="plates" data-id="${e.id}" data-w="${kg}">${r.list.length ? `Per side: ${r.list.join(' + ')} ${U()}` : 'Just the bar'}${r.left ? ` (+${r.left} ${U()} you can’t make)` : ''}</button>`;
+  return `<button class="pl8" data-a="plates" data-id="${e.id}" data-w="${kg}">${r.list.length ? `${T('Per side:')} ${r.list.join(' + ')} ${U()}` : 'Just the bar'}${r.left ? ` (+${r.left} ${U()} you can’t make)` : ''}</button>`;
 }
 SHEETS.plates = s => {
   const e = EXM[s.id], r = platesFor(e, s.w); if (!r) return '';
@@ -66,9 +66,6 @@ Object.assign(ACT, {
   brsave: t => { const v = toKg($('#brin').value); if (!(v >= 0 && v <= 300)){ toast('Enter a weight between 0 and 300.'); return; } S.settings.baseRes = S.settings.baseRes || {}; S.settings.baseRes[t.dataset.id] = v; save(); closeSheet(); render(); toast('Saved'); },
   brclear: t => { delete (S.settings.baseRes || {})[t.dataset.id]; save(); closeSheet(); render(); }
 });
-{ const base = SHEETS.exmenu; SHEETS.exmenu = s => { const x = S.active && S.active.ex[s.ei], e = x && EXM[x.ex];
-    const row = e && (PLATE_EQ.includes(e.eq) || e.eq === 'machine') ? `<button class="navrow" data-a="baseres" data-id="${e.id}"><span>Machine’s own weight<small>${baseRes(e.id) ? `${wfmt(baseRes(e.id))}, added for strength ranks and records` : 'For Smith bars and plate-loaded machines'}</small></span></button>` : '';
-    return base(s).replace('<button class="btn block mt" data-a="sclose">', row + '<button class="btn block mt" data-a="sclose">'); }; }
 
 /* ---------- just let me log ----------
    For people who know what they're doing: no XP or badges, no tips, no check-ins or recaps,
@@ -78,10 +75,7 @@ const noSuggest = () => !!S.settings.noSuggest;
 const SIMPLE_HIDE = ['whatsnew', 'recap', 'deload', 'fuel'];
 { const base = exHint; exHint = (...a) => simple() ? '' : base(...a); }
 { const base = fbHTML; fbHTML = () => simple() ? '' : base(); }
-{ const base = vProfile; vProfile = () => { let h = base(); if (!simple()) return h;
-    h = h.replace(/<p class="pf3-xp">[\s\S]*?<\/p>/, '').replace(/<h2>Badges<\/h2><div class="pf3-badges">[\s\S]*?<\/button><\/div>(?=<div class="pl3-menu">)/, '');
-    h = h.replace(/<div><small>Badges<\/small>[\s\S]*?<\/b><\/div>/, '');
-    return h.replace(/<span class="pf3-lv">\d+<\/span>/, '').replace(/<p>Level \d+ · [^<]*<\/p>/, ''); }; }
+
 { const base = setTarget; setTarget = (x, si) => { const t = base(x, si); return noSuggest() && kindOf(x.sets[si]) === 'work' ? {...t, w:null, r:null, st:'free', msg:''} : t; }; }
 { const orig = ACT.set; ACT.set = t => { if (noSuggest()){ const st = S.active.ex[+t.dataset.e].sets[+t.dataset.s], e = EXM[S.active.ex[+t.dataset.e].ex];
     if (!st.done && (String(st.r).trim() === '' || (!isBW(e) && String(st.w).trim() === ''))){ toast('Type your weight and reps first.'); return; } } orig(t); }; }
@@ -90,7 +84,6 @@ Object.assign(ACT, {
   simpletog: () => { S.settings.simple = !simple(); save(); keepScroll(() => {}); },
   suggesttog: () => { S.settings.noSuggest = !noSuggest(); save(); keepScroll(() => {}); }
 });
-{ const base = vSettings; vSettings = () => base().replace('<h2>Features</h2><div class="card">', `<h2>Units</h2><div class="card">${unitChips()}</div><h2>Features</h2><div class="card">${simpleToggles()}`); }
 
 /* ---------- going back to a logged set ---------- */
 Object.assign(ACT, {
@@ -105,3 +98,7 @@ document.addEventListener('input', ev => {
   const si = +t.dataset.s, w = String(x.sets[si].w).trim() !== '' ? x.sets[si].w : setTarget(x, si).w;
   box.innerHTML = plateLine(EXM[x.ex], w);
 });
+
+// ⋯ menu during a workout: the machine's own weight
+on('exmenu.rows', ei => { const x = S.active && S.active.ex[ei], e = x && EXM[x.ex];
+  return e && (PLATE_EQ.includes(e.eq) || e.eq === 'machine') ? `<button class="navrow" data-a="baseres" data-id="${e.id}"><span>Machine’s own weight<small>${baseRes(e.id) ? `${wfmt(baseRes(e.id))}, added for strength ranks and records` : 'For Smith bars and plate-loaded machines'}</small></span></button>` : ''; });

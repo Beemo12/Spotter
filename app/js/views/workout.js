@@ -31,7 +31,7 @@ function vWorkoutList(){
   const total = a.ex.reduce((n, x) => n + workCount(x), 0), done = a.ex.reduce((n, x) => n + workDone(x), 0);
   const photo = wPhoto(a.wi || 0);
   let h = `<section class="wk3 ${L.photos ? 'wk3ph' : ''}" ${L.photos ? `style="--img:url('${IMG(photo)}')"` : ''}><div class="wk3-in">
-    <div class="wk3-top"><button class="ic3" data-a="guide" aria-label="How a workout works">?</button><span class="wk3-tr">${wLayout() === 'focus' ? '<button class="btn sm glassy" data-a="wfocusmode">Focus mode</button>' : ''}<button class="btn primary sm" data-a="finish">Finish</button></span></div>
+    <div class="wk3-top"><button class="ic3" data-a="guide" aria-label="How a workout works">?</button><span class="wk3-tr">${wLayout() === 'focus' ? '<button class="btn sm glassy" data-a="wfocusmode">Focus mode</button>' : ''}<button class="ic3 glassy" data-a="wkmenu" aria-label="Workout options">${DOTS_TOP}</button><button class="btn primary sm" data-a="finish">Finish</button></span></div>
     <h1 class="wk3-title">${esc(a.name)}</h1>
     <div class="wk3-meta"><span id="elapsed">0:00</span><span>·</span><span>${done} of ${total} sets</span></div>
     <span class="wk3-bar"><i style="width:${total ? done / total * 100 : 0}%"></i></span>
@@ -58,7 +58,7 @@ function vWorkoutList(){
     h += `<div class="sets3">${x.sets.map((s, si) => setRow3(x, ei, s, si, e)).join('')}</div>`;
     if (x.sets.some(z => !isWorkSet(z))) h += `<p class="small muted" style="margin:6px 0 0">W = warm-up, T = test set, D = drop set. They don’t change your progression.</p>`;
     const last = x.sets[x.sets.length - 1];
-    h += `<div class="ex3-foot"><button class="pill3b" data-a="addwarm" data-e="${ei}">+ Warm-up</button><button class="pill3b" data-a="addset" data-e="${ei}">+ Set</button><button class="pill3b" data-a="adddrop" data-e="${ei}">+ Drop set</button>${x.sets.length > 1 && !last.done ? `<button class="pill3b" data-a="rmset" data-e="${ei}">− Set</button>` : ''}</div></section>`;
+    h += `<div class="ex3-foot"><button class="pill3b" data-a="addwarm" data-e="${ei}">+ Warm-up</button><button class="pill3b" data-a="addset" data-e="${ei}">+ Set</button>${x.sets.length > 1 && !last.done ? `<button class="pill3b" data-a="rmset" data-e="${ei}">− Set</button>` : ''}</div></section>`;
   });
   h += `<button class="btn primary block mt" data-a="finish">Finish workout</button><button class="link" style="display:block;margin:10px auto 0;color:var(--red)" data-a="cancelw">Cancel workout</button>`;
   return h;
@@ -105,7 +105,8 @@ function fmFrame(){
 }
 function fmTop(a){
   const total = a.ex.reduce((n, x) => n + workCount(x), 0), done = a.ex.reduce((n, x) => n + workDone(x), 0);
-  return `<div class="fm-top"><button class="ic3" data-a="woverview" aria-label="Show all exercises">${LIST_I}</button><span class="fm-t"><b>${esc(a.name)}</b><small><span id="elapsed">0:00</span> · ${done} of ${total} sets</small></span><button class="btn primary sm" data-a="finish">Finish</button></div>`
+  return `<div class="fm-top"><button class="ic3" data-a="woverview" aria-label="Show all exercises">${LIST_I}</button><span class="fm-t"><b>${esc(a.name)}</b><small><span id="elapsed">0:00</span> · ${done} of ${total} sets</small></span><button class="ic3" data-a="wkmenu" aria-label="Workout options">${DOTS_TOP}</button><button class="btn primary sm" data-a="finish">Finish</button></div>`
+    + (a.deload ? '<p class="fm-dl">Deload today: lighter weights, half the sets. Stop well before failure.</p>' : '')
     + `<div class="fm-seg" aria-hidden="true">${a.ex.map(x => `<i style="--k:${workCount(x) ? workDone(x) / workCount(x) : 0}"></i>`).join('')}</div>`
     + `<p class="fm-effort">${EFFORT[P().effort || 'rir2'] || ''}</p>`;
 }
@@ -127,6 +128,13 @@ function vWorkoutFocus(){
   let h = `<div class="fm" id="fm">` + fmTop(a);
   if (f.mode === 'rest') return h + fmRest(a) + `</div>`;
   if (!pending()) return h + `<div class="fm-done"><div class="fm-donei">${CHECK_I}</div><p class="big">All sets done</p><p class="muted">Great work. Save your workout to see how it went.</p><button class="fm-go" data-a="finish">Finish workout</button><button class="link" data-a="woverview" style="margin-top:12px">Check or change your sets</button></div></div>`;
+  // Warm-up first: your drills (for a pelvic tilt or sore knees, for example) as one checklist before the first exercise
+  if (a.wu.length && !a.wuPast && !a.ex.some(y => y.sets.some(z => z.done))){
+    const wdone = a.wu.filter(y => y.done).length;
+    return h + `<section class="card wu3 fm-wu"><div class="wu3-h">${ring(wdone, a.wu.length, 34)}<span><b>Warm-up</b><small>${wdone} of ${a.wu.length} done · about ${Math.max(4, a.wu.length)} min</small></span></div>`
+      + a.wu.map((y, i) => { const wl = WUL[y.id]; return `<div class="wurow"><button class="wu ${y.done ? 'done' : ''}" data-a="wu" data-i="${i}" aria-pressed="${y.done}"><span class="box" aria-hidden="true">${y.done ? '✓' : ''}</span><span><b>${esc(wl.n)}</b>, ${esc(wl.dose)}<br><span class="small muted">${esc(wl.c)}</span></span></button></div>`; }).join('')
+      + `</section><button class="fm-go" data-a="wupast">${wdone ? 'On to the first exercise' : 'Skip warm-up, start lifting'}</button></div>`;
+  }
   const ei = wFocus(), x = a.ex[ei], e = EXM[x.ex];
   let si = x.sets.findIndex(s => !s.done);
   const ed = UI.fmEdit, editing = !!(ed && ed.ei === ei && x.sets[ed.si] && x.sets[ed.si].done);
@@ -148,9 +156,14 @@ function vWorkoutFocus(){
   h += `<div class="fm-steps">${stepper('w', bw ? 'Extra weight' : e.eq === 'assist' ? 'Help' : 'Weight', wph, U(), 'decimal')}${stepper('r', e.k === 't' ? 'Seconds' : 'Reps', rph, '', 'numeric')}</div>`;
   h += `<div id="fm-plates">${plateLine(e, String(s.w).trim() !== '' ? s.w : t.w)}</div>`;
   const hint = exHint(x, ei, wFocusFirstMain(a));
-  h += `<p class="fm-note">${hint}${t.msg && !/Last time/.test(t.msg) ? ` <b>${esc(t.msg)}.</b>` : ''}</p>`;
+  // each hint on its own line; "Starting guess" adds nothing when the hint already says it's a first time
+  const tip = t.msg && !/Last time/.test(t.msg) && t.st !== 'new' ? `<span class="hl"><b>${esc(t.msg)}.</b></span>` : '';
+  h += `<div class="fm-note">${hint}${tip}</div>`;
   if (editing) return h + `<button class="fm-go" data-a="fmsave">${CHECK_I}Save changes</button><div class="fm-more"><button class="pill3b" data-a="fmundo" data-e="${ei}" data-s="${si}">Undo this set</button><button class="pill3b" data-a="fmsave">Back</button></div>` + nav + `</div>`;
-  h += `<button class="fm-go" data-a="set" data-e="${ei}" data-s="${si}">${CHECK_I}Log ${k === 'warm' ? 'warm-up set' : k === 'test' ? 'test set' : k === 'drop' ? 'drop set' : k === 'rp' ? 'rest-pause set' : 'set'}</button><div class="fm-more"><button class="pill3b" data-a="adddrop" data-e="${ei}">+ Drop set</button></div>` + nav + `</div>`;
+  const undone = x.sets.filter(st => !st.done).length;
+  h += slot('focus.beforeLog', ei, si);
+  h += `<button class="fm-go" data-a="set" data-e="${ei}" data-s="${si}">${CHECK_I}Log ${k === 'warm' ? 'warm-up set' : k === 'test' ? 'test set' : k === 'drop' ? 'drop set' : k === 'rp' ? 'rest-pause set' : 'set'}</button>`
+    + `<div class="fm-more">${x.sets.length > 1 && undone ? `<button class="pill3b" data-a="fmrmset" data-e="${ei}">− Set</button>` : ''}<button class="pill3b" data-a="addset" data-e="${ei}">+ Set</button><button class="pill3b" data-a="exskip" data-e="${ei}">Remove exercise</button></div>` + nav + `</div>`;
   return h;
 }
 const wFocusFirstMain = a => a.ex.findIndex(x => x.role === 'main' && !isBW(EXM[x.ex]) && EXM[x.ex].eq !== 'assist');
@@ -174,7 +187,8 @@ Object.assign(ACT, {
   lkworkout: t => keepScroll(() => { look().workout = t.dataset.v; UI.wOverview = false; save(); })
 });
 { const orig = ACT.wfocus; ACT.wfocus = t => { if (wLayout() === 'focus' && UI.wOverview){ UI.wOverview = false; UI.wFocus = +t.dataset.e; render(); window.scrollTo(0, 0); return; } if (inFocus()){ UI.wFocus = +t.dataset.e; render(); return; } orig(t); }; }
-['set', 'rest', 'restskip'].forEach(k => { const orig = ACT[k]; ACT[k] = t => { orig(t); if (inFocus()) render(); }; });
+// after logging a set or ending rest, Focus mode starts again at the top, so the rest timer or the next set is fully in view
+['set', 'rest', 'restskip'].forEach(k => { const orig = ACT[k]; ACT[k] = t => { orig(t); if (inFocus()){ render(); window.scrollTo(0, 0); } }; });
 
 /* after every render: zoom the muscle map, and tell the page when Focus mode is on */
 const renderBase = render;

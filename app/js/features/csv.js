@@ -124,4 +124,3 @@ document.addEventListener('change', ev => {
   fr.readAsText(t.files[0]);
 });
 // Settings › Your data
-{ const base = vSettings; vSettings = () => base().replace('<h2>Your data</h2>', `<h2>Spreadsheet</h2><div class="pl3-menu"><button class="navrow" data-a="csvexport"><span>Save history as CSV<small>Every set, for Excel or Google Sheets</small></span></button><button class="navrow" data-a="csvimport"><span>Bring your history<small>From Strong, Hevy or FitNotes</small></span></button></div><h2>Your data</h2>`); }

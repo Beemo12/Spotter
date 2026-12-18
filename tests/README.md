@@ -19,6 +19,8 @@ for t in tests/*.test.js; do node "$t"; done
 | `gyms.test.js` | Several gyms with their own equipment |
 | `geo.test.js` | Arriving at and leaving the gym, with a fake Android bridge |
 | `csv.test.js` | CSV export and import from Strong and Hevy |
+| `weekfix.test.js` | Missed days: re-planning the rest of the week on a fake Thursday, limits, undo, next week |
+| `i18n.test.js` | Every translation has all five languages with matching placeholders, dates and exercise names inside sentences, and no untranslated text on the main screens in Dutch, German, French, Spanish and Russian |
 | `new34.test.js` | Muscle feel ratings and their safety limits, famous programs, the extra day, Health Connect and steps with a fake Android bridge, back-to-back gym days, recap sharing and the tour |
 | `recov.test.js` | Overreaching warnings |
 | `m3.test.js`, `edit.test.js` | kg and lbs, plate calculator, fixing a logged set |

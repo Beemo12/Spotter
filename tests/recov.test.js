@@ -2,7 +2,7 @@ const {JSDOM}=require('jsdom'); const fs=require('fs');
 const html=fs.readFileSync(process.env.SPOTTER_HTML || __dirname + '/../dist/index.html','utf8'); const sleep=ms=>new Promise(r=>setTimeout(r,ms)); let fails=0; const ok=(n,v)=>{ if(!v) fails++; console.log((v?'PASS ':'FAIL ')+n); };
 (async()=>{ try { const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.test/',pretendToBeVisual:true}); const w=dom.window,d=w.document; w.scrollTo=()=>{};
  const errs=[]; w.addEventListener('error',e=>errs.push(e.message));
- await sleep(400); for(let i=0;i<9;i++) d.querySelector('[data-a="wznext"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+ await sleep(400); w.eval("UI.wiz&&Object.assign(UI.wiz.d,{age:25,height:178,weight:75,sex:\'m\'})"); for(let i=0;i<10;i++) d.querySelector('[data-a="wznext"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
  w.eval('S.settings.seenNew="3.0.0"; save()');
  ok('no warning on a fresh start', !w.eval('overreaching()'));
  // bench and squat going down

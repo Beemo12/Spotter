@@ -5,6 +5,17 @@ const isWorkSet = s => kindOf(s) === 'work';
 function workIdx(x, si){ let n = 0; for (let i = 0; i < si; i++) if (isWorkSet(x.sets[i])) n++; return n; }
 function workCount(x){ return x.sets.filter(isWorkSet).length; }
 const WARM_STEPS = [[.5, 10], [.75, 5], [.9, 2]];
+/* Warm-up sets go on the first heavy lift of the workout only: 2 lighter sets (3 when the working sets are 6 reps
+   or fewer). After that your body is warm, so the exercises that follow start straight with their working sets. */
+function firstHeavy(a){ return a.ex.findIndex(x => x.role === 'main' && EXM[x.ex] && !isBW(EXM[x.ex]) && EXM[x.ex].eq !== 'assist'); }
+function autoRamp(a){
+  if (!a || P().ramp === false || S.settings.noSuggest) return; // suggestions off: you pick every weight yourself
+  const ei = firstHeavy(a); if (ei < 0) return;
+  const x = a.ex[ei], e = EXM[x.ex], t0 = target(x.ex, 0, x.rep);
+  if (!(t0.w > inc(e) * 2) || x.sets.some(s => kindOf(s) === 'warm')) return; // too light to need it, or already there
+  const n = x.rep && x.rep[1] <= 6 ? 3 : 2;
+  x.sets.unshift(...Array.from({length:n}, () => ({w:'', r:'', done:false, kind:'warm'})));
+}
 function setTarget(x, si){
   const s = x.sets[si], k = kindOf(s);
   if (k === 'work') return target(x.ex, workIdx(x, si), x.rep);
@@ -36,7 +47,7 @@ setInfo = function(ei, si){
 SHEETS.setkind = s => {
   const x = S.active.ex[s.ei], k = kindOf(x.sets[s.si]);
   const opt = (v, title, sub) => `<button class="opt" aria-pressed="${k === v}" data-a="setkindset" data-v="${v}"><b>${title}</b><span>${sub}</span></button>`;
-  return `<h2>What kind of set?</h2>${opt('work', 'Working set', 'A real, hard set. Counts for your progress, records and XP.')}${opt('warm', 'Warm-up set', 'A lighter set to get ready. Doesn’t count.')}${opt('test', 'Test set', 'You pick a weight to check before your working sets. Doesn’t count.')}${x.sets.length > 1 ? `<button class="btn danger block mt" data-a="setdel">Delete this set</button>` : ''}<button class="btn block mt" data-a="sclose">Cancel</button>`;
+  return `<h2>What kind of set?</h2>${opt('work', 'Working set', 'A real, hard set. Counts for your progress, records and XP.')}${opt('warm', 'Warm-up set', 'A lighter set to get ready. Doesn’t count.')}${opt('drop', 'Drop set', 'About 20% lighter straight after a set, as many reps as you can. Doesn’t change your progress.')}${opt('rp', 'Rest-pause set', '15 seconds rest, then as many reps as you can with the same weight. Doesn’t change your progress.')}${opt('test', 'Test set', 'You pick a weight to check before your working sets. Doesn’t count.')}${x.sets.length > 1 ? `<button class="btn danger block mt" data-a="setdel">Delete this set</button>` : ''}<button class="btn block mt" data-a="sclose">Cancel</button>`;
 };
 Object.assign(ACT, {
   set: t => {

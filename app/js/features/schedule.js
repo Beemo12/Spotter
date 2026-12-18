@@ -27,7 +27,7 @@ function bestOrder(ws, wd = P().weekdays){
   if (bestC > 0) perm([0], id.slice(1)); // keep the first workout first
   return best;
 }
-{ const base = makeProgram; makeProgram = function(){ const pg = base(); if (!pg.fixed){ const o = bestOrder(pg.workouts); if (o.some((x, i) => x !== i)) pg.workouts = o.map(i => pg.workouts[i]); } return pg; }; }
+function orderForDays(pg){ const o = bestOrder(pg.workouts); if (o.some((x, i) => x !== i)) pg.workouts = o.map(i => pg.workouts[i]); }
 // Spotter's pick: back-to-back days that hit the same muscles cost points
 { const base = scoreDays; scoreDays = days => { const r = base(days); const o = bestOrder(r.ws); r.score -= 0.8 * b2bCost(r.ws, o); return r; }; }
 
@@ -40,7 +40,6 @@ function b2bNote(){
   const [i, j] = bad[0];
   return `<p class="note">${DOWL[wd[i]]} and ${DOWL[wd[j]]} are back to back and train mostly the same muscles, which need 2–3 days to recover. Spread your days out, or pick a split where back-to-back days differ, like Push, Pull, Legs.</p>`;
 }
-{ const base = SHEETS.plandays; SHEETS.plandays = s => base(s).replace('<button class="btn block mt" data-a="sclose">Done</button>', b2bNote() + '<button class="btn block mt" data-a="sclose">Done</button>'); }
 // Changing your days rebuilds the plan, so the order follows your new days
 { const base = ACT.wday; ACT.wday = t => { base(t); buildProgram(); save(); renderSheet(); render(); }; }
 

@@ -1,0 +1,1227 @@
+{
+"_order": [
+"nl",
+"de",
+"fr",
+"es",
+"ru"
+],
+"January": [
+"januari",
+"Januar",
+"janvier",
+"enero",
+"январь"
+],
+"February": [
+"februari",
+"Februar",
+"février",
+"febrero",
+"февраль"
+],
+"March": [
+"maart",
+"März",
+"mars",
+"marzo",
+"март"
+],
+"April": [
+"april",
+"April",
+"avril",
+"abril",
+"апрель"
+],
+"May": [
+"mei",
+"Mai",
+"mai",
+"mayo",
+"май"
+],
+"June": [
+"juni",
+"Juni",
+"juin",
+"junio",
+"июнь"
+],
+"July": [
+"juli",
+"Juli",
+"juillet",
+"julio",
+"июль"
+],
+"August": [
+"augustus",
+"August",
+"août",
+"agosto",
+"август"
+],
+"September": [
+"september",
+"September",
+"septembre",
+"septiembre",
+"сентябрь"
+],
+"October": [
+"oktober",
+"Oktober",
+"octobre",
+"octubre",
+"октябрь"
+],
+"November": [
+"november",
+"November",
+"novembre",
+"noviembre",
+"ноябрь"
+],
+"December": [
+"december",
+"Dezember",
+"décembre",
+"diciembre",
+"декабрь"
+],
+"Jan": [
+"jan",
+"Jan",
+"janv.",
+"ene",
+"янв"
+],
+"Feb": [
+"feb",
+"Feb",
+"févr.",
+"feb",
+"фев"
+],
+"Mar": [
+"mrt",
+"Mär",
+"mars",
+"mar",
+"мар"
+],
+"Apr": [
+"apr",
+"Apr",
+"avr.",
+"abr",
+"апр"
+],
+"Jun": [
+"jun",
+"Jun",
+"juin",
+"jun",
+"июн"
+],
+"Jul": [
+"jul",
+"Jul",
+"juil.",
+"jul",
+"июл"
+],
+"Aug": [
+"aug",
+"Aug",
+"août",
+"ago",
+"авг"
+],
+"Sep": [
+"sep",
+"Sep",
+"sept.",
+"sep",
+"сен"
+],
+"Oct": [
+"okt",
+"Okt",
+"oct.",
+"oct",
+"окт"
+],
+"Nov": [
+"nov",
+"Nov",
+"nov.",
+"nov",
+"ноя"
+],
+"Dec": [
+"dec",
+"Dez",
+"déc.",
+"dic",
+"дек"
+],
+"JAN": [
+"JAN",
+"JAN",
+"JANV",
+"ENE",
+"ЯНВ"
+],
+"FEB": [
+"FEB",
+"FEB",
+"FÉVR",
+"FEB",
+"ФЕВ"
+],
+"MAR": [
+"MRT",
+"MÄR",
+"MARS",
+"MAR",
+"МАР"
+],
+"APR": [
+"APR",
+"APR",
+"AVR",
+"ABR",
+"АПР"
+],
+"MAY": [
+"MEI",
+"MAI",
+"MAI",
+"MAY",
+"МАЙ"
+],
+"JUN": [
+"JUN",
+"JUN",
+"JUIN",
+"JUN",
+"ИЮН"
+],
+"JUL": [
+"JUL",
+"JUL",
+"JUIL",
+"JUL",
+"ИЮЛ"
+],
+"AUG": [
+"AUG",
+"AUG",
+"AOÛT",
+"AGO",
+"АВГ"
+],
+"SEP": [
+"SEP",
+"SEP",
+"SEPT",
+"SEP",
+"СЕН"
+],
+"OCT": [
+"OKT",
+"OKT",
+"OCT",
+"OCT",
+"ОКТ"
+],
+"NOV": [
+"NOV",
+"NOV",
+"NOV",
+"NOV",
+"НОЯ"
+],
+"DEC": [
+"DEC",
+"DEZ",
+"DÉC",
+"DIC",
+"ДЕК"
+],
+"Monday": [
+"maandag",
+"Montag",
+"lundi",
+"lunes",
+"понедельник"
+],
+"Tuesday": [
+"dinsdag",
+"Dienstag",
+"mardi",
+"martes",
+"вторник"
+],
+"Wednesday": [
+"woensdag",
+"Mittwoch",
+"mercredi",
+"miércoles",
+"среда"
+],
+"Thursday": [
+"donderdag",
+"Donnerstag",
+"jeudi",
+"jueves",
+"четверг"
+],
+"Friday": [
+"vrijdag",
+"Freitag",
+"vendredi",
+"viernes",
+"пятница"
+],
+"Saturday": [
+"zaterdag",
+"Samstag",
+"samedi",
+"sábado",
+"суббота"
+],
+"Sunday": [
+"zondag",
+"Sonntag",
+"dimanche",
+"domingo",
+"воскресенье"
+],
+"Mon": [
+"ma",
+"Mo",
+"lun",
+"lun",
+"пн"
+],
+"Tue": [
+"di",
+"Di",
+"mar",
+"mar",
+"вт"
+],
+"Wed": [
+"wo",
+"Mi",
+"mer",
+"mié",
+"ср"
+],
+"Thu": [
+"do",
+"Do",
+"jeu",
+"jue",
+"чт"
+],
+"Fri": [
+"vr",
+"Fr",
+"ven",
+"vie",
+"пт"
+],
+"Sat": [
+"za",
+"Sa",
+"sam",
+"sáb",
+"сб"
+],
+"Sun": [
+"zo",
+"So",
+"dim",
+"dom",
+"вс"
+],
+"Mo": [
+"Ma",
+"Mo",
+"Lu",
+"Lu",
+"Пн"
+],
+"Tu": [
+"Di",
+"Di",
+"Ma",
+"Ma",
+"Вт"
+],
+"We": [
+"Wo",
+"Mi",
+"Me",
+"Mi",
+"Ср"
+],
+"Th": [
+"Do",
+"Do",
+"Je",
+"Ju",
+"Чт"
+],
+"Fr": [
+"Vr",
+"Fr",
+"Ve",
+"Vi",
+"Пт"
+],
+"Sa": [
+"Za",
+"Sa",
+"Sa",
+"Sá",
+"Сб"
+],
+"Su": [
+"Zo",
+"So",
+"Di",
+"Do",
+"Вс"
+],
+"{0}, {1} {2}": [
+"{0} {2} {1}",
+"{0}, {2}. {1}",
+"{0} {2} {1}",
+"{0}, {2} de {1}",
+"{0}, {2} {1}"
+],
+"{0} {1}": [
+"{1} {0}",
+"{1}. {0}",
+"{1} {0}",
+"{1} {0}",
+"{1} {0}"
+],
+"Abs": [
+"Buikspieren",
+"Bauch",
+"Abdos",
+"Abdominales",
+"Пресс"
+],
+"Age": [
+"Leeftijd",
+"Alter",
+"Âge",
+"Edad",
+"Возраст"
+],
+"All": [
+"Alles",
+"Alle",
+"Tout",
+"Todo",
+"Все"
+],
+"Fat": [
+"Vet",
+"Fett",
+"Lipides",
+"Grasa",
+"Жиры"
+],
+"Ice": [
+"IJs",
+"Eis",
+"Glace",
+"Hielo",
+"Лёд"
+],
+"Off": [
+"Uit",
+"Aus",
+"Désactivé",
+"Desactivado",
+"Выкл."
+],
+"Yes": [
+"Ja",
+"Ja",
+"Oui",
+"Sí",
+"Да"
+],
+"You": [
+"Jij",
+"Du",
+"Toi",
+"Tú",
+"Ты"
+],
+"Arms": [
+"Armen",
+"Arme",
+"Bras",
+"Brazos",
+"Руки"
+],
+"Auto": [
+"Auto",
+"Auto",
+"Auto",
+"Auto",
+"Авто"
+],
+"Back": [
+"Rug",
+"Rücken",
+"Dos",
+"Espalda",
+"Спина"
+],
+"Bike": [
+"Fiets",
+"Fahrrad",
+"Vélo",
+"Bici",
+"Велосипед"
+],
+"Body": [
+"Lichaam",
+"Körper",
+"Corps",
+"Cuerpo",
+"Тело"
+],
+"Bold": [
+"Vet",
+"Fett",
+"Gras",
+"Negrita",
+"Жирные"
+],
+"Copy": [
+"Kopiëren",
+"Kopieren",
+"Copier",
+"Copiar",
+"Копировать"
+],
+"Core": [
+"Core",
+"Rumpf",
+"Gainage",
+"Core",
+"Кор"
+],
+"Dark": [
+"Donker",
+"Dunkel",
+"Sombre",
+"Oscuro",
+"Тёмная"
+],
+"Days": [
+"Dagen",
+"Tage",
+"Jours",
+"Días",
+"Дни"
+],
+"Done": [
+"Klaar",
+"Fertig",
+"Terminé",
+"Hecho",
+"Готово"
+],
+"Easy": [
+"Makkelijk",
+"Leicht",
+"Facile",
+"Fácil",
+"Легко"
+],
+"Edit": [
+"Bewerken",
+"Bearbeiten",
+"Modifier",
+"Editar",
+"Изменить"
+],
+"Food": [
+"Eten",
+"Essen",
+"Nutrition",
+"Comida",
+"Питание"
+],
+"Gold": [
+"Goud",
+"Gold",
+"Or",
+"Oro",
+"Золото"
+],
+"Good": [
+"Goed",
+"Gut",
+"Bien",
+"Bien",
+"Хорошо"
+],
+"Hard": [
+"Zwaar",
+"Schwer",
+"Difficile",
+"Difícil",
+"Тяжело"
+],
+"Iron": [
+"IJzer",
+"Eisen",
+"Fer",
+"Hierro",
+"Железо"
+],
+"Lats": [
+"Lats",
+"Latissimus",
+"Grands dorsaux",
+"Dorsales",
+"Широчайшие"
+],
+"Legs": [
+"Benen",
+"Beine",
+"Jambes",
+"Piernas",
+"Ноги"
+],
+"List": [
+"Lijst",
+"Liste",
+"Liste",
+"Lista",
+"Список"
+],
+"Male": [
+"Man",
+"Mann",
+"Homme",
+"Hombre",
+"Мужчина"
+],
+"Mint": [
+"Mint",
+"Mint",
+"Menthe",
+"Menta",
+"Мята"
+],
+"Mode": [
+"Modus",
+"Modus",
+"Mode",
+"Modo",
+"Режим"
+],
+"Name": [
+"Naam",
+"Name",
+"Nom",
+"Nombre",
+"Имя"
+],
+"Navy": [
+"Marine",
+"Marine",
+"Marine",
+"Marino",
+"Тёмно-синий"
+],
+"Next": [
+"Volgende",
+"Weiter",
+"Suivant",
+"Siguiente",
+"Далее"
+],
+"Plan": [
+"Plan",
+"Plan",
+"Plan",
+"Plan",
+"План"
+],
+"Pull": [
+"Pull",
+"Pull",
+"Tirage",
+"Tirón",
+"Тяга"
+],
+"Push": [
+"Push",
+"Push",
+"Poussée",
+"Empuje",
+"Жим"
+],
+"Reps": [
+"Herhalingen",
+"Wdh.",
+"Reps",
+"Reps",
+"Повт."
+],
+"Rest": [
+"Rust",
+"Pause",
+"Repos",
+"Descanso",
+"Отдых"
+],
+"Rose": [
+"Roze",
+"Rosé",
+"Rose",
+"Rosa",
+"Розовый"
+],
+"Save": [
+"Opslaan",
+"Speichern",
+"Enregistrer",
+"Guardar",
+"Сохранить"
+],
+"Sets": [
+"Sets",
+"Sätze",
+"Séries",
+"Series",
+"Подходы"
+],
+"Side": [
+"Zijkant",
+"Seite",
+"Côté",
+"Lado",
+"Сбоку"
+],
+"Skip": [
+"Overslaan",
+"Überspringen",
+"Passer",
+"Saltar",
+"Пропустить"
+],
+"Soft": [
+"Zacht",
+"Weich",
+"Doux",
+"Suave",
+"Мягкие"
+],
+"Time": [
+"Tijd",
+"Zeit",
+"Temps",
+"Tiempo",
+"Время"
+],
+"Volt": [
+"Volt",
+"Volt",
+"Volt",
+"Volt",
+"Вольт"
+],
+"Warm": [
+"Warm",
+"Warm",
+"Chaud",
+"Cálido",
+"Тёплый"
+],
+"grip": [
+"greep",
+"Griff",
+"prise",
+"agarre",
+"хват"
+],
+"legs": [
+"benen",
+"Beine",
+"jambes",
+"piernas",
+"ноги"
+],
+"pull": [
+"pull",
+"Zug",
+"tirage",
+"tirón",
+"тяга"
+],
+"reps": [
+"herh.",
+"Wdh.",
+"reps",
+"reps",
+"повт."
+],
+"size": [
+"grootte",
+"Größe",
+"taille",
+"tamaño",
+"размер"
+],
+"lower": [
+"onderlichaam",
+"Unterkörper",
+"bas du corps",
+"tren inferior",
+"низ"
+],
+"Upper": [
+"Bovenlichaam",
+"Oberkörper",
+"Haut du corps",
+"Tren superior",
+"Верх"
+],
+"+ Set": [
+"+ Set",
+"+ Satz",
+"+ Série",
+"+ Serie",
+"+ Подход"
+],
+"A mix": [
+"Een mix",
+"Eine Mischung",
+"Un mélange",
+"Una mezcla",
+"Смешанно"
+],
+"About": [
+"Over",
+"Über",
+"À propos",
+"Acerca de",
+"О приложении"
+],
+"After": [
+"Na",
+"Nach",
+"Après",
+"Después",
+"После"
+],
+"Beast": [
+"Beest",
+"Biest",
+"Bête",
+"Bestia",
+"Зверь"
+],
+"Carbs": [
+"Koolhydraten",
+"Kohlenhydrate",
+"Glucides",
+"Carbohidratos",
+"Углеводы"
+],
+"Chalk": [
+"Krijt",
+"Kreide",
+"Craie",
+"Tiza",
+"Мел"
+],
+"Chest": [
+"Borst",
+"Brust",
+"Pectoraux",
+"Pecho",
+"Грудь"
+],
+"Close": [
+"Sluiten",
+"Schließen",
+"Fermer",
+"Cerrar",
+"Закрыть"
+],
+"Ember": [
+"Gloed",
+"Glut",
+"Braise",
+"Brasa",
+"Угли"
+],
+"Front": [
+"Voorkant",
+"Vorne",
+"Devant",
+"Frente",
+"Спереди"
+],
+"Glass": [
+"Glas",
+"Glas",
+"Verre",
+"Cristal",
+"Стекло"
+],
+"Icons": [
+"Iconen",
+"Symbole",
+"Icônes",
+"Iconos",
+"Иконки"
+],
+"Learn": [
+"Leren",
+"Lernen",
+"Apprendre",
+"Aprender",
+"Обучение"
+],
+"Lifts": [
+"Oefeningen",
+"Übungen",
+"Exercices",
+"Ejercicios",
+"Упражнения"
+],
+"Light": [
+"Licht",
+"Hell",
+"Clair",
+"Claro",
+"Светлая"
+],
+"Lunch": [
+"Lunch",
+"Mittagessen",
+"Déjeuner",
+"Almuerzo",
+"Обед"
+],
+"Meals": [
+"Maaltijden",
+"Mahlzeiten",
+"Repas",
+"Comidas",
+"Приёмы пищи"
+],
+"Notes": [
+"Notities",
+"Notizen",
+"Notes",
+"Notas",
+"Заметки"
+],
+"Other": [
+"Overig",
+"Sonstiges",
+"Autre",
+"Otro",
+"Другое"
+],
+"Pulse": [
+"Puls",
+"Puls",
+"Pouls",
+"Pulso",
+"Пульс"
+],
+"Quads": [
+"Quadriceps",
+"Quadrizeps",
+"Quadriceps",
+"Cuádriceps",
+"Квадрицепсы"
+],
+"Ready": [
+"Klaar",
+"Bereit",
+"Prêt",
+"Listo",
+"Готов"
+],
+"Round": [
+"Rond",
+"Rund",
+"Arrondi",
+"Redondo",
+"Круглые"
+],
+"Sharp": [
+"Scherp",
+"Eckig",
+"Net",
+"Recto",
+"Острые"
+],
+"Slate": [
+"Leisteen",
+"Schiefer",
+"Ardoise",
+"Pizarra",
+"Сланец"
+],
+"Sleep": [
+"Slaap",
+"Schlaf",
+"Sommeil",
+"Sueño",
+"Сон"
+],
+"Snack": [
+"Snack",
+"Snack",
+"En-cas",
+"Snack",
+"Перекус"
+],
+"Split": [
+"Schema",
+"Split",
+"Split",
+"Rutina",
+"Сплит"
+],
+"Steps": [
+"Stappen",
+"Schritte",
+"Pas",
+"Pasos",
+"Шаги"
+],
+"Style": [
+"Stijl",
+"Stil",
+"Style",
+"Estilo",
+"Стиль"
+],
+"Today": [
+"Vandaag",
+"Heute",
+"Aujourd’hui",
+"Hoy",
+"Сегодня"
+],
+"Traps": [
+"Trapezius",
+"Trapez",
+"Trapèzes",
+"Trapecios",
+"Трапеции"
+],
+"Units": [
+"Eenheden",
+"Einheiten",
+"Unités",
+"Unidades",
+"Единицы"
+],
+"Water": [
+"Water",
+"Wasser",
+"Eau",
+"Agua",
+"Вода"
+],
+"{0} ›": [
+"{0} ›",
+"{0} ›",
+"{0} ›",
+"{0} ›",
+"{0} ›"
+],
+"− Set": [
+"− Set",
+"− Satz",
+"− Série",
+"− Serie",
+"− Подход"
+],
+"Badges": [
+"Badges",
+"Abzeichen",
+"Badges",
+"Insignias",
+"Значки"
+],
+"Biceps": [
+"Biceps",
+"Bizeps",
+"Biceps",
+"Bíceps",
+"Бицепс"
+],
+"Bronze": [
+"Brons",
+"Bronze",
+"Bronze",
+"Bronce",
+"Бронза"
+],
+"Calves": [
+"Kuiten",
+"Waden",
+"Mollets",
+"Gemelos",
+"Икры"
+],
+"Cancel": [
+"Annuleren",
+"Abbrechen",
+"Annuler",
+"Cancelar",
+"Отмена"
+],
+"Cardio": [
+"Cardio",
+"Cardio",
+"Cardio",
+"Cardio",
+"Кардио"
+],
+"Change": [
+"Wijzigen",
+"Ändern",
+"Modifier",
+"Cambiar",
+"Изменить"
+],
+"Delete": [
+"Verwijderen",
+"Löschen",
+"Supprimer",
+"Eliminar",
+"Удалить"
+],
+"Device": [
+"Apparaat",
+"Gerät",
+"Appareil",
+"Dispositivo",
+"Как на устройстве"
+],
+"Dinner": [
+"Avondeten",
+"Abendessen",
+"Dîner",
+"Cena",
+"Ужин"
+],
+"Extras": [
+"Extra’s",
+"Extras",
+"Extras",
+"Extras",
+"Дополнительно"
+],
+"Female": [
+"Vrouw",
+"Frau",
+"Femme",
+"Mujer",
+"Женщина"
+],
+"Filled": [
+"Gevuld",
+"Gefüllt",
+"Plein",
+"Relleno",
+"Заливка"
+],
+"Finish": [
+"Afronden",
+"Beenden",
+"Terminer",
+"Terminar",
+"Завершить"
+],
+"Glutes": [
+"Billen",
+"Gesäß",
+"Fessiers",
+"Glúteos",
+"Ягодицы"
+],
+"Golden": [
+"Goud",
+"Golden",
+"Doré",
+"Dorado",
+"Золотой"
+],
+"Got it": [
+"Begrepen",
+"Verstanden",
+"Compris",
+"Entendido",
+"Понятно"
+],
+"Lifted": [
+"Getild",
+"Gehoben",
+"Soulevé",
+"Levantado",
+"Поднято"
+],
+"Locked": [
+"Vergrendeld",
+"Gesperrt",
+"Verrouillé",
+"Bloqueado",
+"Заблокировано"
+],
+"Log it": [
+"Vastleggen",
+"Eintragen",
+"Enregistrer",
+"Registrar",
+"Записать"
+],
+"Longer": [
+"Langer",
+"Länger",
+"Plus long",
+"Más largo",
+"Дольше"
+],
+"My gym": [
+"Mijn gym",
+"Mein Gym",
+"Ma salle",
+"Mi gimnasio",
+"Мой зал"
+],
+"Next ›": [
+"Volgende ›",
+"Weiter ›",
+"Suivant ›",
+"Siguiente ›",
+"Далее ›"
+]
+}

@@ -166,6 +166,17 @@ Extra sets go to isolation exercises with the fewest sets first, and only while 
 ## Famous programs
 StrongLifts 5×5, GZCLP, PHUL and Reddit PPL are stored as fixed workouts: exercise, sets, rep range and rest. If your gym lacks the equipment, Spotter swaps in the closest exercise for the same muscle part. Progression is Spotter's own (hit the top of the rep range and that set gets heavier), which for 5 × 5 works like the original: 5 reps on every set, then more weight. AMRAP sets and the original failure stages of GZCLP are not copied.
 
+## Exercise rules
+- **One chest press per upper or full-body workout.** Two presses on one day tire your triceps and front delts before the rest of the workout. Upper day A gets the incline dumbbell press, upper day B the flat press. If chest needs more sets, the planner adds a fly, never a second press. Push and chest days may have two.
+- **Pulls balance presses.** An upper day with a pulldown always gets a row, and an upper or full-body day with a press always has a pull. If there is no room, the row replaces the accessory with the most sets to spare that week.
+- **Triceps:** overhead cable extensions come first (they train the long head in a stretch), lighter pushdowns second.
+- **Only one chest day a week?** Then a second press is allowed, so chest still gets enough work.
+- **Swap for good:** swapping with "Never give me … again" puts the old exercise on your never list and the new one on your favourites, so it replaces it in every workout and after every rebuild.
+- **Shorter workouts:** Your split › Workout size › Exercises per workout can cap every workout at 4 or 5 exercises. The rules above still hold.
+
+## Split vs. how often you really train
+A 5-day rotation done 3–4 times a week slides across the calendar: each workout comes round every 9–10 days, so most muscles are trained less than twice a week. Once you have 4 weeks of history, Spotter compares your workouts per week with your plan. If you train at least one day a week less than planned, Plan shows how many days you really train and the best split for that number. One tap switches it and keeps the gym days you already use, as spread out as possible. "Keep" hides it for 4 weeks.
+
 ## Back-to-back days
 A muscle needs about 48–72 hours to recover from a hard workout. When two of your gym days follow each other (Sunday to Monday counts too), Spotter counts how many muscle parts get at least 1.5 sets on both days. It tries every order of your workouts (the first one stays first) and keeps the one with the least overlap. "Let Spotter choose" takes 0.8 points off a split for every overlapping muscle part, so with Monday, Tuesday and Wednesday it picks a split like Push/Pull/Legs or Arnold over 3 full-body days. If you choose a split that still overlaps, the Gym days sheet says so.
 
@@ -179,6 +190,15 @@ Pick muscles and Spotter takes 2 exercises per muscle when you pick 1 or 2, othe
 Android 14 and newer have Health Connect built in. Spotter writes each finished workout as an `ExerciseSessionRecord` of type strength training, with its title and the sets as a note. Each record has a client id (`spotter-<workout id>`), so sending it again updates it instead of duplicating it. The Java code uses reflection, so the app still builds against an older `android.jar` and runs on older phones, where the option says it needs Android 14. Spotter asks for `WRITE_EXERCISE`, and for `READ_STEPS` only when you switch on Steps.
 
 **Steps** are read with Health Connect's `aggregate` call (`StepsRecord.STEPS_COUNT_TOTAL`) for each of the last 7 days, local midnight to midnight. Health Connect merges steps from Samsung Health, Google Fit and watches without counting them twice. Spotter reads them when the app opens or comes back to the front, at most once a minute, and keeps 60 days. The default goal is 8,000 a day: in Paluch et al. (2022, Lancet Public Health, 15 studies) the drop in mortality levelled off around 6,000–8,000 steps a day for people over 60 and 8,000–10,000 for younger adults.
+
+## Missed a day
+When a planned gym day this week went by without a workout, Spotter looks at the days left this week (R) and the next workouts in your rotation (one per day, plus one per missed day). It tries every plan that keeps them in order: each day gets one workout or two combined, and the last ones may wait until next week. A combined workout takes the main lifts of both, then the exercises for the muscles that still need the most sets this week, within the normal limits (6 exercises, 20–22 sets, your time plus 10 minutes, one chest press). Each plan is scored by how close every muscle part gets to its weekly target (counting what you already did this week), minus a penalty for the same muscles on back-to-back days. Spotter only changes your week when the best plan beats simply carrying on. After the combined workout, the rotation moves past both workouts. The change ends with the week.
+
+## Gym visits
+Arriving within about 150 m of a gym (Android proximity alert) starts a visit: a "Welcome" notification with a running timer (an ongoing notification with a chronometer). Leaving ends it with a goodbye and the time spent, if it lasted 10 minutes or more. Coming back within 10 minutes continues the same visit, so GPS jumps don't split it. Because background location checks are infrequent on modern Android, the app also takes one location fix when it opens (at most every 4 minutes): within 200 m of a gym starts a visit, more than 400 m away (with an accurate fix) ends it. The last 60 visits are kept on the phone.
+
+## Deload today
+From the ⋯ menu in a workout. The undone working sets of every exercise are cut to half (rounded up, done sets stay), targets drop about 15% like in a deload week, and the workout is saved as a deload: no personal bests, no weight increases, and your normal targets come back next time.
 
 ## Recovery
 

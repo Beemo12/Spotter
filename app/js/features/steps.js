@@ -45,7 +45,7 @@ function stepsTile(){
   if (n == null) return `<button class="steps3" data-a="steps"><span><small>Steps today</small><b>…</b></span><em>Waiting for Health Connect</em></button>`;
   return `<button class="steps3" data-a="steps" aria-label="${fmtSteps(n)} steps today, goal ${fmtSteps(g)}"><span><small>Steps today</small><b>${fmtSteps(n)}</b></span><span class="steps3-bar"><i style="width:${Math.min(100, n / g * 100)}%"></i></span><em>${n >= g ? 'Goal reached' : `${fmtSteps(g - n)} to go`}</em></button>`;
 }
-{ const base = weekStrip3; weekStrip3 = () => base() + (stepsOn() ? stepsTile() : ''); }
+on('today.afterWeek', () => stepsOn() ? stepsTile() : '');
 
 SHEETS.steps = () => {
   const g = stepGoal(), days = Array.from({length:7}, (_, i) => addDays(new Date(), i - 6)), vals = days.map(d => stepsDay(dkey(d)));

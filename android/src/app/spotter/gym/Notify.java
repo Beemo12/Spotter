@@ -62,8 +62,8 @@ class Notify {
   /** "Rest is over" alert: vibrates, no sound. */
   static void done(Context c, String text) {
     try {
-      Notification.Builder b = builder(c, CH_DONE).setSmallIcon(icon(c)).setContentTitle("Rest is over")
-        .setContentText(text == null || text.isEmpty() ? "Start your next set" : text).setContentIntent(open(c)).setAutoCancel(true)
+      Notification.Builder b = builder(c, CH_DONE).setSmallIcon(icon(c)).setContentTitle(Txt.t(c, "Rest is over"))
+        .setContentText(text == null || text.isEmpty() ? Txt.t(c, "Start your next set") : text).setContentIntent(open(c)).setAutoCancel(true)
         .setCategory(Notification.CATEGORY_ALARM).setPriority(Notification.PRIORITY_HIGH).setVibrate(new long[]{0, 300, 150, 300}).setDefaults(0);
       nm(c).notify(ID_DONE, b.build());
     } catch (Exception e) {}
@@ -72,8 +72,8 @@ class Notify {
   /** Silent "Resting" notification with a live countdown while the app is in the background. */
   static void ongoing(Context c, long end, String text) {
     try {
-      Notification.Builder b = builder(c, CH_TIMER).setSmallIcon(icon(c)).setContentTitle("Resting")
-        .setContentText(text == null ? "" : text.replace("Start next set: ", "Next: ")).setUsesChronometer(true).setWhen(end)
+      Notification.Builder b = builder(c, CH_TIMER).setSmallIcon(icon(c)).setContentTitle(Txt.t(c, "Resting"))
+        .setContentText(text == null ? "" : text.replace(Txt.t(c, "Start next set:"), Txt.t(c, "Next:"))).setUsesChronometer(true).setWhen(end)
         .setOngoing(true).setOnlyAlertOnce(true).setContentIntent(open(c)).setPriority(Notification.PRIORITY_LOW);
       try { Notification.Builder.class.getMethod("setChronometerCountDown", boolean.class).invoke(b, true); } catch (Exception e) {}
       nm(c).notify(ID_ONGOING, b.build());

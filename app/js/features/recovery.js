@@ -67,11 +67,10 @@ const recLabel = {busy:'Recovering', soon:'Almost ready', ready:'Ready', fresh:'
     return {fill:(g, c) => { const st = recState(recoveryOf(g)); return st === 'busy' ? REC_C.busy : st === 'soon' ? REC_C.soon : st === 'ready' ? c.acc : c.idle; },
       legend:c => `<span><i style="background:${REC_C.busy}"></i>Recovering</span><span><i style="background:${REC_C.soon}"></i>Almost ready</span><span><i style="background:${c.acc}"></i>Ready</span><span><i style="background:${c.idle}"></i>Rested</span>`};
   }; }
-{ const base = bodyCard; bodyCard = () => base().replace(/(data-v="strength">Strength<\/button>)/, `$1<button class="chip" aria-pressed="${UI.bodyMode === 'recovery'}" data-a="bodymode" data-v="recovery">Recovery</button>`); }
-{ const base = partPanel; partPanel = g => {
-    if (UI.bodyMode !== 'recovery') return base(g);
-    const r = recoveryOf(g), st = recState(r), hrs = r ? Math.ceil(r.left) : 0;
-    const txt = st === 'fresh' ? 'Not trained in the last 4 days. Fully rested.' : st === 'ready' ? 'Recovered and ready to train again.' : `About ${hrs < 24 ? hrs + ' hours' : Math.round(hrs / 24 * 2) / 2 + ' days'} until it’s fully recovered. Training it lightly is fine; hard sets will go better after.`;
-    return `<p class="small"><b>${recLabel[st]}.</b> ${txt}</p>` + base(g);
-  }; }
-{ const base = mmInfo; mmInfo = () => { const h = base(); return UI.bodyMode === 'recovery' && !(UI.mm.stage === 'muscle' && UI.mm.part) ? h.replace(/<p class="note"[^>]*>[\s\S]*?<\/p>/, '<p class="note" style="text-align:center;margin-bottom:0">An estimate: big muscles need about 72 hours after hard training, small ones about 48, more with more sets. Tap a muscle for details.</p>') : h; }; }
+
+// Recovery mode: how recovered the muscle you tapped is (shown above its usual panel)
+function recoveryLine(g){
+  const r = recoveryOf(g), st = recState(r), hrs = r ? Math.ceil(r.left) : 0;
+  const txt = st === 'fresh' ? 'Not trained in the last 4 days. Fully rested.' : st === 'ready' ? 'Recovered and ready to train again.' : `Estimated: about ${hrs < 24 ? hrs + ' hours' : Math.round(hrs / 24 * 2) / 2 + ' days'} until it’s fully recovered. Training it lightly is fine; hard sets will go better after.`;
+  return `<p class="small"><b>${recLabel[st]}.</b> ${txt}</p>`;
+}

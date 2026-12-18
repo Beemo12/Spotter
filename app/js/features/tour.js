@@ -5,7 +5,7 @@
    and any time from Settings › About › Show me around.
    ===================================================================== */
 const TOUR = [
-  {sel:'.h3', t:'Today’s workout', b:'Tap Start when you’re at the gym. On a rest day you can still train, or make an Extra day for the muscles you want. ⇄ picks a different workout.'},
+  {sel:'.h3', t:'Today’s workout', b:'On a gym day, tap Start workout when you’re at the gym. On a rest day, Train anyway or make an Extra day for the muscles you want. See exercises shows what’s in it, and Change workout picks another one.'},
   {sel:'.wk3', t:'Your week', b:'Dots are your gym days, outlined days are done. Tap Plan to change your days.'},
   {sel:'#tabs [data-t="plan"]', t:'Plan', b:'Your split, every workout and exercise, and how many sets each muscle gets. Swap exercises and change your split or days here.'},
   {sel:'#tabs [data-t="progress"]', t:'Progress', b:'Your muscle map, strength, history and recaps. Share a recap to your story from there.'},
@@ -27,7 +27,7 @@ function tourShow(){
   el.className = 'on';
   el.innerHTML = `${hole}<div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourT" style="left:${left}px;top:${top}px;width:${w}px${r && r.width && !below ? ';transform:translateY(0)' : ''}">
     <small>${z.i + 1} of ${TOUR.length}</small><h3 id="tourT">${st.t}</h3><p>${st.b}</p>
-    <div class="tour-btns">${last ? '' : '<button class="btn" data-tour="skip">Skip</button>'}${z.i ? '<button class="btn" data-tour="back">Back</button>' : ''}<button class="btn primary" data-tour="next">${last ? 'Done' : 'Next'}</button></div></div>`;
+    <div class="tour-btns">${last ? '' : '<button class="btn" data-tour="skip">Skip</button>'}${z.i ? '<button class="btn" data-tour="back">Previous</button>' : ''}<button class="btn primary" data-tour="next">${last ? 'Done' : 'Next'}</button></div></div>`;
   // keep the card under its spot when it sits above the target
   if (r && r.width && !below){ const c = el.querySelector('.tour-card'); c.style.top = Math.max(16, r.top - pad - 14 - c.offsetHeight) + 'px'; }
   const nb = el.querySelector('[data-tour="next"]'); if (nb) nb.focus({preventScroll:true});
@@ -46,11 +46,10 @@ window.addEventListener('resize', () => { if (UI.tour) tourShow(); });
 ACT.tour = () => tourStart();
 
 // New users get the tour instead of "What's new"; everyone gets it once
-{ const base = vToday; vToday = () => {
-  if (S.onboarded && !S.sessions.length && !S.settings.seenNew) S.settings.seenNew = WHATSNEW.v;
-  const h = base();
-  if (S.onboarded && !S.settings.tourDone && !UI.tour && !UI.sheet && !UI.sq && !UI.wiz && !S.active && UI.tab === 'today' && S.settings.seenNew === WHATSNEW.v && !UI.tourSoon){
+on('today.before', () => { if (S.onboarded && !S.sessions.length && !S.settings.seenNew) S.settings.seenNew = WHATSNEW.v; });
+on('today.after', () => {
+  if (S.onboarded && !S.settings.tourDone && !UI.tour && !UI.sheet && !UI.sq && !UI.wiz && UI.tab === 'today' && S.settings.seenNew === WHATSNEW.v && !UI.tourSoon){
     UI.tourSoon = true; setTimeout(() => { UI.tourSoon = false; if (!UI.sheet && !UI.sq && !S.active && UI.tab === 'today' && !S.settings.tourDone && !UI.tour) tourStart(); }, 700); }
-  return h; }; }
+});
 // Settings › About
-{ const base = vSettings; vSettings = function(){ return base().replace('<h2>About</h2><div class="pl3-menu">', `<h2>About</h2><div class="pl3-menu"><button class="navrow ic" data-a="tour">${MORE_I.learn}<span>Show me around<small>A quick tour of where everything is</small></span></button>`); }; }
+on('settings.about', () => `<button class="navrow ic" data-a="tour">${MORE_I.learn}<span>Show me around<small>A quick tour of where everything is</small></span></button>`);

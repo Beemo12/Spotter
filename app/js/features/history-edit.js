@@ -98,7 +98,3 @@ Object.assign(ACT, {
 });
 // Deleting from the list also fixes your next suggestions
 ACT.delsess = t => { const i = +t.dataset.i; confirmSheet('Delete this workout from your history?', 'Delete workout', () => { const old = S.sessions.splice(i, 1)[0]; rebuildLastSets(old.ex.map(x => x.ex)); save(); render(); }); };
-// History: an Edit button on every workout, and Log a past workout at the top
-{ const base = progressHistory; progressHistory = () => {
-    const h = base().replace(/<button class="btn sm danger" data-a="delsess" data-i="(\d+)">Delete workout<\/button>/g, '<div class="row mt"><button class="btn sm" data-a="sedit" data-i="$1">Edit</button><button class="btn sm danger" data-a="delsess" data-i="$1">Delete</button></div>');
-    return `<button class="btn block mb" data-a="selog">+ Log a past workout</button>` + h; }; }

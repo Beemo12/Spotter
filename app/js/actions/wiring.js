@@ -66,7 +66,7 @@ Object.assign(ACT, {
   cdsave: () => {
     const c = UI.cd, min = num(c.min); if (!(min > 0)){ toast('Enter how many minutes.'); return; }
     S.cardio = [{id:'c' + Date.now(), date:dkey(), type:c.type, int:c.int, min:Math.round(min), km:num(c.km) || null, kcal:num(c.kcal) || cardioKcal(c.type, c.int, min)}, ...(S.cardio || [])];
-    save(); closeSheet(); render(); toast(`Cardio saved: +${20 + Math.min(60, Math.round(min))} XP`);
+    save(); closeSheet(); render(); toast(xpOn() ? `Cardio saved: +${20 + Math.min(60, Math.round(min))} XP` : 'Cardio saved');
   },
   cddel: t => confirmSheet('Delete this cardio session?', 'Delete', () => { S.cardio = (S.cardio || []).filter(c => c.id !== t.dataset.id); save(); render(); }),
   calnav: t => { const b = UI.calMonth ? parseKey(UI.calMonth) : new Date(); const n = new Date(b.getFullYear(), b.getMonth() + num(t.dataset.d), 1); UI.calMonth = dkey(n); render(); },
@@ -157,6 +157,7 @@ Object.assign(SHEETS, {
     const cur = EXM[s.ex], g = MG(cur.id), mode = UI.swapMode || 'same';
     let h = `<h2>Swap ${esc(cur.n)}</h2><div class="chips"><button class="chip" aria-pressed="${mode === 'same'}" data-a="swapmode" data-v="same">Same muscle: ${GN(g).toLowerCase()}</button><button class="chip" aria-pressed="${mode === 'other'}" data-a="swapmode" data-v="other">Different muscle</button></div>`;
     if (s.ctx === 'active') h += `<div class="tog"><span>Also change it in my plan</span>${sw(UI.swapKeep, 'swapkeep')}</div>`;
+    if (s.ctx === 'plan' || s.ctx === 'active') h += `<div class="tog"><span>Never give me ${esc(cur.n)} again<small>Swaps it in every workout, and Spotter won’t pick it any more</small></span>${sw(!!UI.swapNever, 'swapnever')}</div>`;
     if (mode === 'same'){
       const alts = altsFor(s.ex, s.p);
       h += alts.length ? alts.map(swapRow).join('') : '<p class="note">No other exercises for this muscle with your equipment.</p>';

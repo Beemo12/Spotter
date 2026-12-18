@@ -5,7 +5,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms)); let fails=0; const ok=(n,v)=>{
  const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.test/',pretendToBeVisual:true}); const w=dom.window,d=w.document; w.scrollTo=()=>{}; w.HTMLElement.prototype.scrollIntoView=function(){};
  const errs=[]; w.addEventListener('error',e=>errs.push(e.message));
  const click=sel=>{const el=d.querySelector(sel);if(!el)throw new Error('missing '+sel);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));};
- await sleep(400); for(let i=0;i<9;i++) click('[data-a="wznext"]');
+ await sleep(400); w.eval("UI.wiz&&Object.assign(UI.wiz.d,{age:25,height:178,weight:75,sex:\'m\'})"); for(let i=0;i<10;i++) click('[data-a="wznext"]');
  w.eval('S.settings.seenNew="3.0.0"; save()');
  // every preset × profile: caps hold
  const profs=[{exp:'beginner',goal:'muscle',minutes:60},{exp:'intermediate',goal:'muscle',minutes:75},{exp:'advanced',goal:'muscle',minutes:90},{exp:'intermediate',goal:'fatloss',minutes:45}];

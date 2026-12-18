@@ -157,9 +157,7 @@ document.addEventListener('keydown', ev => { if (!UI.sq) return; if (ev.key === 
     return x; }; }
 ['sleepQ', 'comebackUntil'].forEach(k => { if (!PLAN_KEYS.includes(k)) PLAN_KEYS.push(k); });
 // when the two easy weeks are over, the plan goes up to your normal sets by itself
-{ const base = vToday; vToday = () => { const p = P();
-    if (p.comebackUntil && dkey() > p.comebackUntil && !S.active){ delete p.comebackUntil; buildProgram(); save(); setTimeout(() => toast('Your 2 easy weeks are done. Full sets from now on.'), 300); }
-    return base(); }; }
+on('today.before', () => { const p = P();
+  if (p.comebackUntil && dkey() > p.comebackUntil){ delete p.comebackUntil; buildProgram(); save(); setTimeout(() => toast('Your 2 easy weeks are done. Full sets from now on.'), 300); } });
 
 /* ---------- where to start it ---------- */
-{ const base = SHEETS.split; SHEETS.split = s => base(s).replace('<button class="navrow sp-row sp-auto"', `<button class="btn primary block sq-start" data-a="splitquiz">Find my best split<small>2 minutes · questions about you and your week</small></button><button class="navrow sp-row sp-auto"`); }

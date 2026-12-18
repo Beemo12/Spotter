@@ -1,0 +1,51 @@
+{
+"next {0}": [
+"volgende: {0}",
+"nächstes: {0}",
+"prochaine : {0}",
+"siguiente: {0}",
+"следующая: {0}"
+],
+"tomorrow": [
+"morgen",
+"morgen",
+"demain",
+"mañana",
+"завтра"
+],
+"Skipped today": [
+"Vandaag overgeslagen",
+"Heute ausgelassen",
+"Sauté aujourd’hui",
+"Saltado hoy",
+"Пропущено сегодня"
+],
+"Your {0} get trained {1}× a week instead of {2}.": [
+"Je {0} worden {1}× per week getraind in plaats van {2}.",
+"Deine {0} werden {1}× pro Woche trainiert statt {2}.",
+"Tes {0} sont travaillés {1}× par semaine au lieu de {2}.",
+"Tus {0} se entrenan {1}× a la semana en vez de {2}.",
+"{0} тренируются {1}× в неделю вместо {2}."
+],
+"about {0} min": [
+"ongeveer {0} min",
+"etwa {0} Min.",
+"environ {0} min",
+"unos {0} min",
+"около {0} мин"
+],
+"Your language": [
+"Jouw taal",
+"Deine Sprache",
+"Ta langue",
+"Tu idioma",
+"Твой язык"
+],
+"Spotter now speaks Dutch, German, French, Spanish and Russian. Pick yours in Settings › Language.": [
+"Spotter spreekt nu Nederlands, Duits, Frans, Spaans en Russisch. Kies je taal in Instellingen › Taal.",
+"Spotter spricht jetzt Niederländisch, Deutsch, Französisch, Spanisch und Russisch. Wähle deine Sprache unter Einstellungen › Sprache.",
+"Spotter parle maintenant néerlandais, allemand, français, espagnol et russe. Choisis ta langue dans Réglages › Langue.",
+"Spotter ya habla neerlandés, alemán, francés, español y ruso. Elige tu idioma en Ajustes › Idioma.",
+"Spotter теперь говорит по-нидерландски, по-немецки, по-французски, по-испански и по-русски. Выбери язык в Настройки › Язык."
+]
+}

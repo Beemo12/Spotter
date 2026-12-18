@@ -35,12 +35,12 @@ function startExtra(ids, name){
   const slots = xdSlots(ids); if (!slots.length){ toast('Add at least one exercise.'); return; }
   const legs = slots.filter(s => XD_LEGS.includes(MG(s.ex))).length, k = legs > slots.length / 2 ? 'lower' : 'upper';
   nat('askNotify');
-  S.active = {wi:-1, xday:true, name:name || 'Extra workout', k, start:Date.now(), wu:warmupFor(k).map(id => ({id, done:false})), ex:slots.map(s => makeEx(s.ex, s))};
+  S.active = {wi:-1, xday:true, name:name || 'Extra workout', k, start:Date.now(), wu:warmupFor(k).map(id => ({id, done:false})), ex:slots.map(s => makeEx(s.ex, s))}; autoRamp(S.active);
   UI.sheet = null; UI.xd = null; S.flow = {mode:'idle'}; renderSheet();
   save(); if (wantAwake()) requestWake(); UI.tab = 'today'; render(); window.scrollTo(0, 0);
 }
 // Finishing an extra day doesn't move your plan along.
-{ const base = finishWorkout; finishWorkout = function(){ const a = S.active, keep = S.program && S.program.next; base(); if (a && a.xday && S.program && !S.active) { S.program.next = keep; save(); render(); } }; }
+
 
 const xdMin = ids => estMin({slots:xdSlots(ids)});
 SHEETS.xday = () => {
@@ -85,6 +85,6 @@ Object.assign(ACT, {
 document.addEventListener('input', e => { const t = e.target; if (t && t.dataset && t.dataset.in === 'xdq'){ UI.xdq = t.value; const r = $('#xdres'); if (r) r.innerHTML = xdResults(); } });
 
 /* ---------- where you find it: the rest-day card, and "Pick a workout" ---------- */
-{ const base = heroCard; heroCard = () => base().replace(/(<button class="btn glass" data-a="start" data-w="\d+">Train anyway<\/button>)/, '$1<button class="btn glass" data-a="xday">Extra day</button>'); }
+
 SHEETS.pickw = () => `<h2>Pick a workout</h2>${S.program.workouts.map((w, i) => `<button class="libitem" data-a="start" data-w="${i}"><span><b>${esc(wTitle(w))}</b><small>${wMuscles(w)}. About ${estMin(w)} min.</small></span>${i === S.program.next ? '<span class="flag">Next up</span>' : ''}</button>`).join('')}
   <button class="libitem" data-a="xday"><span><b>Extra day</b><small>Pick muscles or your own exercises${(S.xdays || []).length ? `, or a saved day` : ''}</small></span></button><button class="btn block mt" data-a="sclose">Cancel</button>`;

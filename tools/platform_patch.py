@@ -32,12 +32,10 @@ window.spotterBack = function(){
   if (UI.sheet){ closeSheet(); render(); return true; }
   if (UI.wiz && UI.wiz.i > (UI.wiz.edit ? 1 : 0)){ ACT.wzback(); return true; }
   if (UI.wiz && UI.wiz.edit){ UI.wiz = null; render(); return true; }
-  if (UI.tab === 'photos'){ lockVault(); UI.tab = 'progress'; render(); window.scrollTo(0, 0); return true; }
-  if (UI.tab === 'review'){ UI.tab = 'profile'; render(); window.scrollTo(0, 0); return true; }
-  if (UI.tab === 'checkin'){ UI.tab = UI.ckFrom === 'review' ? 'review' : 'today'; render(); window.scrollTo(0, 0); return true; }
-  if (UI.tab === 'profileedit'){ UI.tab = UI.peFrom === 'profile' ? 'profile' : 'settings'; render(); window.scrollTo(0, 0); return true; }
-  if (['lib','settings','notes','learn','supps','look'].includes(UI.tab)){ UI.tab = 'more'; render(); window.scrollTo(0, 0); return true; }
-  if (UI.tab === 'more'){ UI.tab = 'profile'; render(); window.scrollTo(0, 0); return true; }
+  if (UI.tab === 'photos' && typeof lockVault === 'function') lockVault();
+  // every inner screen has its own ‹ back button: the system back does the same
+  const back = document.querySelector('#view .back');
+  if (back){ back.click(); window.scrollTo(0, 0); return true; }
   if (!UI.wiz && UI.tab !== 'today'){ UI.tab = 'today'; render(); window.scrollTo(0, 0); return true; }
   return false;
 };
@@ -52,7 +50,8 @@ if (S.active && wantAwake()) requestWake();""")
             "function releaseWake(){ if (window.Android){ Android.keepAwake(false); return; } try {")
         rep("    const box = $('#exbox');\n",
             "    const box = $('#exbox');\n    if (window.Android){ Android.copy(box.value); toast('Backup copied'); return; }\n")
-        rep("Everything is saved only on this phone, so make a backup now and then.",
+        # also renames the text in the translations, so it keeps its translation
+        html = html.replace("Everything is saved only on this phone, so make a backup now and then.",
             "Everything is saved only on this phone. Uninstalling Spotter deletes it, so make a backup now and then.")
 
     if mode == 'android':

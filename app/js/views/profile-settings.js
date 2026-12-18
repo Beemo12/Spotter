@@ -34,7 +34,8 @@ function repsFor(e, role){
 }
 function restFor(e, role){
   let r = (e.k === 't' || e.m === 'core') ? 60 : e.k === 'i' ? 75 : role === 'main' ? (P().goal === 'strength' ? 180 : 150) : 120;
-  if (P().goal === 'fatloss') r = Math.max(45, Math.round(r * .75 / 15) * 15);
+  // Fat loss: shorter rest on isolation only. Compounds keep 90 s or more, so you keep lifting heavy (that's what keeps your muscle in a diet).
+  if (P().goal === 'fatloss') r = Math.max(e.k === 'i' || e.k === 't' || e.m === 'core' ? 45 : 90, Math.round(r * .75 / 15) * 15);
   const m = {short:.75, long:1.3}[P().restStyle];
   if (m) r = Math.max(45, Math.round(r * m / 15) * 15);
   return r;
@@ -53,6 +54,7 @@ function pick(p, used){
     if (prof.exp === 'beginner' && (e.eq === 'bb' || id === 'pullup' || id === 'dip')) s += 5;
     if (eqPref === 'free') s += FREE_EQ.includes(e.eq) ? 0 : 3;
     if (eqPref === 'machines') s += FREE_EQ.includes(e.eq) ? 3 : 0;
+    s += bwLevelScore(id); // bodyweight: a version that fits your level
     if (favs.includes(id)) s -= 100;
     if ((S.disliked || []).includes(id)) s += 50;
     return s;
@@ -87,7 +89,7 @@ function vProfileEdit(){
   const p = P(), t = foodTarget(), sp = SPLITS[splitKey(p)];
   const focusAll = [...FOCUSES.map(([v, l]) => [v, l]), ...WEEK_GROUPS.map(g => [g, GN(g)])];
   let h = `<h1 class="pagetitle">Profile settings</h1><p class="muted">Changes save right away and update your plan. Your history and weights always stay.</p>`;
-  h += `<div class="card"><p style="margin:0"><b>${esc(sp.n)}</b>, ${p.days} days a week, ${p.maxEx ? p.maxEx + ' exercises' : 'up to ' + p.minutes + ' minutes'} per workout.</p><p class="small muted" style="margin:4px 0 0">${GOALS.find(x => x[0] === p.goal)[1]}, ${EXPS.find(x => x[0] === p.exp)[1].toLowerCase()}. Protein target: ${t.p} g a day.</p></div>`;
+  h += `<div class="card"><p style="margin:0"><b>${esc(sp.n)}</b>, ${p.days} days a week, ${p.maxEx ? p.maxEx + ' exercises' : 'up to ' + p.minutes + ' minutes'} per workout.</p><p class="small muted" style="margin:4px 0 0"><span>${GOALS.find(x => x[0] === p.goal)[1]}</span> · <span>${EXPS.find(x => x[0] === p.exp)[1]}</span> · <span>Protein target: ${t.p} g a day.</span></p></div>`;
   h += psSec('you', 'About you', 'Name, body and experience',
     psField('First name', 'name', p.name, 'text') + psChips('sex', [['m','Male'],['f','Female']], p.sex)
     + `<div class="g3 mt">${psField('Age', 'age', p.age, 'numeric')}${psField('Height (cm)', 'height', p.height, 'numeric')}${psField(`Weight (${U()})`, 'weight', wNum(p.weight))}</div>`
@@ -106,8 +108,7 @@ function vProfileEdit(){
     + `<p class="small muted mt">Time per workout</p>${psChips('minutes', [45,60,75,90].map(n => [n, n + ' min']), p.minutes)}`
     + `<p class="small muted mt">Exercises per workout</p>${psChips('maxEx', [0,3,4,5,6,7].map(n => [n, n || 'Auto']), p.maxEx || 0)}`
     + `<p class="small muted mt">Sets per exercise</p>${psChips('setsMode', SETS_OPTS, p.setsMode || 'auto')}<p class="note">${SETS_NOTE}</p>`
-    + `<p class="small muted mt">Split</p>${psChips('split', [['auto','Best for my days'],['full','Full body'],['ul','Upper and lower'],['ppl','Push, pull, legs'],['ularms','Upper/lower + arm day']], p.split || 'auto')}`
-    + `<p class="note">If your split has more workouts than gym days, they keep rotating, so a full round takes a bit longer than a week.</p>`);
+    + `<p class="small muted mt">Split</p>${splitRow()}`);
   h += psSec('style', 'Training style', 'Reps, effort, rest and progression',
     `<p class="small muted">Rep ranges</p>${psChips('repStyle', [['auto','Based on my goal'],['heavy','Heavier, fewer reps'],['pump','Lighter, more reps']], p.repStyle || 'auto')}`
     + `<p class="small muted mt">How hard to push each set</p>${psChips('effort', [['rir1','Very hard'],['rir2','Hard'],['rir3','Moderate']], p.effort || 'rir2')}<p class="note">${EFFORT[p.effort || 'rir2']}. Spotter shows this during your workouts.</p>`
@@ -120,14 +121,17 @@ function vProfileEdit(){
     `<h3>Favourites</h3><p class="small muted">Spotter picks these first for their muscle.</p>${exListHTML('fav')}<h3 class="mt">Never give me</h3><p class="small muted">Spotter never puts these in your plan.</p>${exListHTML('avoid')}`);
   h += psSec('body', 'Body check', p.issues.length ? p.issues.map(i => ISSUES.find(x => x[0] === i)[1]).join(', ') : 'Nothing flagged',
     ISSUES.map(([v, tl, sub]) => `<button class="opt" aria-pressed="${p.issues.includes(v)}" data-a="psissue" data-v="${v}"><b>${tl}</b><span>${sub}</span></button>`).join('') + `<p class="note">Not medical advice. If something hurts, see a physio.</p>`);
-  h += psSec('gym', 'Your gym', 'Equipment and weight jumps',
-    `<div class="card" style="padding:4px 14px">${EQL.map(([k, l]) => `<div class="tog"><span>${l}</span>${sw(p.equip[k], 'pseq', `data-k="${k}"`)}</div>`).join('')}</div>`
+  gymsInit();
+  h += psSec('gym', `<span>Your gym:</span> <span translate="no">${esc(curGym().name)}</span>`, 'Equipment and weight jumps',
+    `<button class="navrow" data-a="gyms"><span>Switch or add a gym<small translate="no">${esc(S.gyms.map(g => g.name).join(', '))}</small></span></button>`
+    + `<p class="small muted">Where you train</p>${placeChips(placeOf(), 'pplace')}`
+    + `<div class="card" style="padding:4px 14px">${equipToggles(p.equip, placeOf(), 'pseq')}</div>`
     + `<p class="small muted">Units</p>${unitChips()}<p class="small muted mt">Plates at your gym (${U()})</p><div class="chips">${PLATES_DEF[U()].concat(isLb() ? [] : [0.5]).map(v => `<button class="chip" aria-pressed="${platesHave().includes(v)}" data-a="platetog" data-v="${v}">${v}</button>`).join('')}</div>`
     + `<div class="g2">${psField(`Barbell weight (${U()})`, 'barW', barWeight(), 'decimal')}</div>`
     + `<div class="g2">${psField(`Heaviest dumbbell (${U()})`, 'dbMax', wNum(p.dbMax))}${psField(`Dumbbell jumps (${U()})`, 'dbStep', wNum(p.dbStep))}${psField(`Machine jumps (${U()})`, 'machineStep', wNum(p.machineStep))}${psField(`Cable jumps (${U()})`, 'cableStep', wNum(p.cableStep))}${psField(`Barbell and Smith jumps (${U()})`, 'barStep', wNum(p.barStep))}</div>`);
   h += psSec('work', 'During workouts', 'Warm-up, rest timer and screen',
     psTog('Warm-up drills', 'A short warm-up list at the start of every workout', p.autoWarm !== false, 'pstog', 'autoWarm')
-    + psTog('Ramp-up hints', 'Lighter sets to do before your first heavy exercise', p.ramp !== false, 'pstog', 'ramp')
+    + psTog('Warm-up sets', 'Lighter sets before your first heavy exercise of the day', p.ramp !== false, 'pstog', 'ramp')
     + psTog('Start the rest timer by itself', 'After you log a set', S.settings.autoRest !== false, 'pstog2', 'autoRest')
     + psTog('Vibrate when rest is over', '', S.settings.vibrate, 'pstog2', 'vibrate')
     + psTog('Keep the screen on', 'While a workout is running', S.settings.awake !== false, 'pstog2', 'awake')

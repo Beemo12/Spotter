@@ -1,0 +1,58 @@
+{
+"On to the first exercise": [
+"Door naar de eerste oefening",
+"Weiter zur ersten Übung",
+"Passer au premier exercice",
+"Pasar al primer ejercicio",
+"К первому упражнению"
+],
+"Skip warm-up, start lifting": [
+"Warming-up overslaan, begin met tillen",
+"Aufwärmen überspringen, loslegen",
+"Passer l’échauffement, commencer",
+"Saltar el calentamiento, empezar",
+"Пропустить разминку, начать"
+],
+"{0} of {1} done · about {2} min": [
+"{0} van {1} klaar · ongeveer {2} min",
+"{0} von {1} erledigt · etwa {2} Min.",
+"{0} sur {1} faits · environ {2} min",
+"{0} de {1} hechos · unos {2} min",
+"Сделано {0} из {1} · около {2} мин"
+],
+"Search, meals or quick add": [
+"Zoeken, maaltijden of snel toevoegen",
+"Suchen, Mahlzeiten oder schnell hinzufügen",
+"Recherche, repas ou ajout rapide",
+"Buscar, comidas o añadir rápido",
+"Поиск, приёмы пищи или быстро добавить"
+],
+"{0} workouts this month. Week streak: {1}.": [
+"{0} trainingen deze maand. Weken op rij: {1}.",
+"{0} Trainings diesen Monat. Wochen in Folge: {1}.",
+"{0} séances ce mois-ci. Semaines d’affilée : {1}.",
+"{0} entrenamientos este mes. Semanas seguidas: {1}.",
+"Тренировок в этом месяце: {0}. Недель подряд: {1}."
+],
+"{0} workout this month. Week streak: {1}.": [
+"{0} training deze maand. Weken op rij: {1}.",
+"{0} Training diesen Monat. Wochen in Folge: {1}.",
+"{0} séance ce mois-ci. Semaines d’affilée : {1}.",
+"{0} entrenamiento este mes. Semanas seguidas: {1}.",
+"Тренировок в этом месяце: {0}. Недель подряд: {1}."
+],
+"Ramp up first: {0} × {1} kg, then {2} × {3} kg.": [
+"Bouw eerst op: {0} × {1} kg, dan {2} × {3} kg.",
+"Erst steigern: {0} × {1} kg, dann {2} × {3} kg.",
+"Monte d’abord : {0} × {1} kg, puis {2} × {3} kg.",
+"Aproxímate primero: {0} × {1} kg, luego {2} × {3} kg.",
+"Сначала разминка: {0} × {1} kg, затем {2} × {3} kg."
+],
+"Ramp up first: {0} × {1} lb, then {2} × {3} lb.": [
+"Bouw eerst op: {0} × {1} lb, dan {2} × {3} lb.",
+"Erst steigern: {0} × {1} lb, dann {2} × {3} lb.",
+"Monte d’abord : {0} × {1} lb, puis {2} × {3} lb.",
+"Aproxímate primero: {0} × {1} lb, luego {2} × {3} lb.",
+"Сначала разминка: {0} × {1} lb, затем {2} × {3} lb."
+]
+}

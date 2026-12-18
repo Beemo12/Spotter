@@ -3,10 +3,10 @@ const html=fs.readFileSync(process.env.SPOTTER_HTML || __dirname + '/../dist/ind
 (async()=>{ try { const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.test/',pretendToBeVisual:true}); const w=dom.window,d=w.document; w.scrollTo=()=>{};
  const errs=[]; w.addEventListener('error',e=>errs.push(e.message));
  const click=sel=>{const el=d.querySelector(sel);if(!el)throw new Error('missing '+sel);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));};
- await sleep(400); for(let i=0;i<9;i++) click('[data-a="wznext"]'); w.eval('S.settings.seenNew="3.0.0"; save()');
+ await sleep(400); w.eval("UI.wiz&&Object.assign(UI.wiz.d,{age:25,height:178,weight:75,sex:\'m\'})"); for(let i=0;i<10;i++) click('[data-a="wznext"]'); w.eval('S.settings.seenNew="3.0.0"; save()');
  // history so targets exist
- w.eval('startWorkout(0); S.active.ex.forEach(x=>x.sets.forEach(s=>{s.done=true;s.w="40";s.r="10"})); finishWorkout(); closeSheet()');
- w.eval('S.settings.rir=true; startWorkout(0); UI.wFocus=0; render()');
+ w.eval('startWorkout(0); S.active.wuPast=true; render(); S.active.ex.forEach(x=>x.sets.forEach(s=>{s.done=true;s.w="40";s.r="10"})); finishWorkout(); closeSheet()');
+ w.eval('S.settings.rir=true; P().ramp=false; startWorkout(0); S.active.wuPast=true; render(); UI.wFocus=0; render()');
  ok('no extra buttons on the main workout screen', !d.querySelector('[data-a="addrp"]') && !d.querySelector('[data-a="adddrop"]'));
  w.eval('openSheet({type:"exmenu",ei:0})'); ok('rest-pause is in the ⋯ menu', !!d.querySelector('[data-a="exadd"][data-k="rp"]')); click('[data-a="exadd"][data-k="rp"]'); const ri=w.eval('S.active.ex[0].sets.findIndex(s=>s.kind==="rp")');
  ok('rest-pause set added at '+ri, ri>0);
@@ -20,7 +20,7 @@ const html=fs.readFileSync(process.env.SPOTTER_HTML || __dirname + '/../dist/ind
  w.eval('S.active.ex.forEach(x=>x.sets.forEach((s,i)=>{s.done=true;const t=setTarget(x,i);s.w=String(t.w||20);s.r=String(t.r||8)})); finishWorkout(); closeSheet()');
  ok('RIR saved in history', w.eval('S.sessions[0].ex[0].sets[0].rir')===2);
  ok('rest-pause saved as extra, not as a working set', w.eval('S.sessions[0].ex[0].sets.length')===w.eval('S.sessions[1].ex[0].sets.length'));
- w.eval('startWorkout(0)'); const ws2=JSON.parse(w.eval(`JSON.stringify(S.active.ex[1].sets.map((s,i)=>setTarget(S.active.ex[1],i)).map(t=>[t.w,t.r]))`));
+ w.eval('startWorkout(0); S.active.wuPast=true; render()'); const ws2=JSON.parse(w.eval(`JSON.stringify(S.active.ex[1].sets.map((s,i)=>setTarget(S.active.ex[1],i)).map(t=>[t.w,t.r]))`));
  ok('next time per-set progression keeps the pyramid '+JSON.stringify(ws2), ws2[ws2.length-1][0]>=ws2[0][0]);
  w.eval('openSheet({type:"exmenu",ei:1})'); ok('pyramid switch in the ⋯ menu', !!d.querySelector('[data-a="pyrtog"]')); w.eval('closeSheet(); openSheet({type:"setkind",ei:0,si:1})');
  ok('set type sheet offers rest-pause', !!d.querySelector('[data-a="setkindset"][data-v="rp"]'));

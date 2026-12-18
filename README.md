@@ -79,6 +79,7 @@ I built it because every gym app I tried was either an empty logbook or wanted m
 ### Simple to find your way
 - Four tabs (Today, Plan, Progress, Profile) and one Settings screen behind ☰. Every feature has exactly one place.
 - A short tour shows you around the first time, and any time from Settings.
+- **Six languages:** English, Dutch, German, French, Spanish and Russian. Spotter follows your phone, or pick one in Settings.
 
 ### Make it yours
 - Accent colour, light or dark, corners, tab order, which cards show on Today, and three styles: Default, Light and Effects.

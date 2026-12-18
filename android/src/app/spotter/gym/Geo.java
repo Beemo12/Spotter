@@ -52,7 +52,12 @@ class Geo {
   }
 
   /** Saves what the app sent (gyms, next workout, whether a workout is open) and sets the alerts again. */
-  static void set(Context c, String json) { prefs(c).edit().putString("state", json).apply(); registerAll(c); }
+  static void set(Context c, String json) {
+    prefs(c).edit().putString("state", json).apply(); registerAll(c);
+    String v = visit(c);
+    if (!state(c).optBoolean("on")) { if (!v.isEmpty()) { prefs(c).edit().remove("visit").apply(); Notify.nm(c).cancel(N_TIMER); } return; }
+    if (!v.isEmpty()) try { String[] a = v.split("\\|"); postTimer(c, a[0], Long.parseLong(a[1]), false); } catch (Exception e) {}
+  }
 
   static JSONObject state(Context c) {
     try { return new JSONObject(prefs(c).getString("state", "{}")); } catch (Exception e) { return new JSONObject(); }
@@ -94,17 +99,67 @@ class Geo {
     if (!s.optBoolean("on")) return;
     SharedPreferences p = prefs(c);
     long now = System.currentTimeMillis();
-    String name = gymName(s, id);
-    if (entering) {
-      p.edit().putString("last", id + "|" + now).apply();
-      if (now - p.getLong("note_" + id, 0) < QUIET || s.optBoolean("active")) return;
-      p.edit().putLong("note_" + id, now).apply();
-      String next = s.optString("next", "");
-      notify(c, 300, "At " + name + "?", next.isEmpty() ? "Tap to start your workout." : "Tap to start " + next + ".", "enter:" + id);
-    } else {
-      p.edit().putString("left", id + "|" + now).apply();
-      if (s.optBoolean("active")) notify(c, 301, "Done at " + name + "?", "Your workout is still open. Tap to finish and save it.", "leave:" + id);
-    }
+    if (entering) { p.edit().putString("last", id + "|" + now).apply(); startVisit(c, id); }
+    else { p.edit().putString("left", id + "|" + now).apply(); endVisit(c, true); }
+  }
+
+  /* ---------- your gym visit: a welcome and a timer when you arrive, a goodbye when you leave ---------- */
+  static final int N_TIMER = 302, N_BYE = 303;
+  static final long RESUME = 10 * 60 * 1000L, MIN_VISIT = 10 * 60 * 1000L;
+  static String visit(Context c) { return prefs(c).getString("visit", ""); }
+
+  /** Starts a visit at gym `id` (or keeps the one running). Back within 10 minutes of leaving: the same visit goes on. */
+  static void startVisit(Context c, String id) {
+    SharedPreferences p = prefs(c);
+    long now = System.currentTimeMillis(), start = now;
+    String v = visit(c);
+    if (v.startsWith(id + "|")) { postTimer(c, id, Long.parseLong(v.split("\\|")[1]), false); return; }
+    boolean welcome = true;
+    String[] last = p.getString("lastVisit", "").split("\\|");
+    if (last.length == 3 && last[0].equals(id) && now - Long.parseLong(last[2]) < RESUME) { start = Long.parseLong(last[1]); welcome = false; Notify.nm(c).cancel(N_BYE); }
+    p.edit().putString("visit", id + "|" + start).apply();
+    postTimer(c, id, start, welcome);
+  }
+
+  static void postTimer(Context c, String id, long start, boolean welcome) {
+    channel(c);
+    JSONObject s = state(c);
+    String name = gymName(s, id), next = s.optString("next", "");
+    boolean active = s.optBoolean("active");
+    try {
+      Intent i = new Intent(c, MainActivity.class);
+      i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+      i.putExtra("geo", "enter:" + id);
+      PendingIntent open = PendingIntent.getActivity(c, 40 + N_TIMER, i, PendingIntent.FLAG_UPDATE_CURRENT | Notify.IMMUTABLE);
+      Notification.Builder b = Notify.builder(c, CH).setSmallIcon(Notify.icon(c))
+        .setContentTitle(welcome ? Txt.t(c, "Welcome to {0}!", name) : Txt.t(c, "At {0}", name))
+        .setContentText(active ? Txt.t(c, "Gym timer running. Your workout is open.") : next.isEmpty() ? Txt.t(c, "Gym timer running. Tap to start your workout.") : Txt.t(c, "Gym timer running. Today: {0}.", next))
+        .setContentIntent(open).setOngoing(true).setWhen(start).setShowWhen(true).setUsesChronometer(true).setOnlyAlertOnce(true);
+      Notify.nm(c).notify(N_TIMER, b.build());
+    } catch (Exception e) {}
+  }
+
+  /** Ends the visit: the timer goes away and you get a goodbye with how long you were there. */
+  static long endVisit(Context c, boolean auto) {
+    SharedPreferences p = prefs(c);
+    String v = visit(c); if (v.isEmpty()) return 0;
+    String[] a = v.split("\\|");
+    long now = System.currentTimeMillis(), start = Long.parseLong(a[1]), dur = now - start;
+    Notify.nm(c).cancel(N_TIMER);
+    JSONArray log; try { log = new JSONArray(p.getString("visits", "[]")); } catch (Exception e) { log = new JSONArray(); }
+    try { log.put(new JSONObject().put("gym", a[0]).put("start", start).put("end", now)); } catch (Exception e) {}
+    while (log.length() > 60) log.remove(0);
+    p.edit().remove("visit").putString("lastVisit", a[0] + "|" + start + "|" + now).putString("visits", log.toString()).apply();
+    JSONObject s = state(c);
+    String name = gymName(s, a[0]);
+    if (s.optBoolean("active")) notify(c, 301, Txt.t(c, "Done at {0}?", name), Txt.t(c, "You were there for {0}. Your workout is still open: tap to finish and save it.", fmt(dur)), "leave:" + a[0]);
+    else if (auto && dur >= MIN_VISIT) notify(c, N_BYE, Txt.t(c, "Nice work!"), Txt.t(c, "{0} at {1}. Have a good rest, eat well and sleep well.", fmt(dur), name), "bye:" + a[0]);
+    return dur;
+  }
+
+  static String fmt(long ms) {
+    long m = Math.max(1, Math.round(ms / 60000.0)), h = m / 60;
+    return h > 0 ? h + " h " + (m % 60) + " min" : m + " min";
   }
 
   static void notify(Context c, int nid, String title, String text, String action) {

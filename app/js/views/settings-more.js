@@ -1,5 +1,5 @@
 'use strict';
-/* ---------- Settings: only what isn't somewhere else ---------- */
+/* ---------- icons for Settings rows ---------- */
 const GEAR_I = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 const MI = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const MORE_I = {
@@ -11,31 +11,46 @@ const MORE_I = {
   notes:MI('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
   settings:GEAR_I
 };
-function vMore(){
-  const row = (a, extra, icon, t, sub) => `<button class="navrow ic" data-a="${a}" ${extra}>${icon}<span>${t}<small>${sub}</small></span></button>`;
-  return `<h1 class="pagetitle">More</h1><div class="pl3-menu" style="margin-top:8px">`
-    + row('tab', 'data-t="look"', MORE_I.look, 'Look and feel', 'Colours, style, corners, icons, tabs and Today cards')
-    + row('wnopen', '', MORE_I.news, 'What’s new', `Spotter ${APP_VERSION}`)
-    + row('tab', 'data-t="lib"', MORE_I.lib, 'Exercises', `${EXL.length} exercises with how-to and science`)
-    + row('tab', 'data-t="supps"', MORE_I.supps, 'Supplements', 'Creatine and more, with reminders')
-    + row('tab', 'data-t="learn"', MORE_I.learn, 'Learn', 'How a workout works, and your body check explained')
-    + row('tab', 'data-t="notes"', MORE_I.notes, 'Notes', 'Quick notes for yourself')
-    + row('tab', 'data-t="settings"', MORE_I.settings, 'Settings', 'Calorie tracker, AI export, backups') + `</div>`;
-}
+/* ---------- Settings: the one place for everything else (☰ on every main screen) ---------- */
+// Back up, restore and delete, plus automatic backups on Android
+const backupHTML = () => `<div class="card"><p class="small muted" style="margin-top:0">No account, no ads, no tracking. Everything is saved only on this phone, so make a backup now and then.</p><div class="row mt"><button class="btn" data-a="export">Back up</button><button class="btn" data-a="import">Restore</button></div><button class="btn danger block mt" data-a="reset">Delete all data</button></div>` + dataSectionExtra();
 function vSettings(){
-  let h = `<h1 class="pagetitle">Settings</h1><div class="pl3-menu" style="margin-top:8px">
-    <button class="navrow ic" data-a="profileedit">${SIZE_I}<span>Profile settings<small>Goal, schedule, training style, your gym and its weights</small></span></button>
-    <button class="navrow ic" data-a="tab" data-t="look">${MORE_I.look}<span>Look and feel<small>Light or dark, colours, workout screen and more</small></span></button></div>`;
-  h += `<h2>Features</h2><div class="card">
-    <div class="tog"><span>Calorie tracker<small>Calories and macros on the Food page and Today</small></span>${sw(S.food.enabled, 'foodtoggle')}</div>
-    <div class="tog"><span>Vibrate when rest is over<small>No sound, just a short buzz</small></span>${sw(S.settings.vibrate, 'stoggle', 'data-k="vibrate"')}</div></div>`;
-  if ((S.wuHidden || []).length) h += `<h2>Hidden warm-up drills</h2><div class="card"><p class="small muted" style="margin-top:0">${andList(S.wuHidden.map(id => WUL[id] ? WUL[id].n : id))}</p><button class="btn block mt" data-a="showwu">Show them again</button></div>`;
-  h += dataSectionExtra();
-  h += `<h2>Share with an AI</h2><button class="navrow" data-a="aiexport"><span>Copy my profile for AI<small>Your profile, plan and progress as text, for feedback from Claude or another AI</small></span></button>`;
-  h += `<h2>Your data</h2><div class="card"><p class="small muted" style="margin-top:0">No account, no ads, no tracking. Everything is saved only on this phone, so make a backup now and then.</p><div class="row mt"><button class="btn" data-a="export">Back up</button><button class="btn" data-a="import">Restore</button></div><button class="btn danger block mt" data-a="reset">Delete all data</button></div>`;
-  h += `<p class="note">Spotter gives general training guidance, not medical advice. If something hurts, stop and see a physio or doctor.</p><p class="note" style="text-align:center">Spotter ${APP_VERSION}</p>`;
-  return h;
+  extrasInit();
+  const row = (a, x, icon, t, sub) => `<button class="navrow ic" data-a="${a}" ${x}>${icon}<span>${t}<small>${sub}</small></span></button>`;
+  const sp = currentSplit(), gym = curGym();
+  let h = `<h1 class="pagetitle">Settings</h1>`;
+  h += `<h2>Language</h2><div class="card">${langChips()}</div>`;
+  h += `<h2>Your training</h2><div class="pl3-menu">`
+    + row('profileedit', '', SIZE_I, 'Profile', 'Goal, experience, priority muscles, body check and more')
+    + row('split', '', CAL_I, 'Your split', `${esc(T(sp.n))}${sp.auto ? ' ' + T('(Spotter’s pick)') : ''} · ${T('days and workout size')}`)
+    + row('gyms', '', MORE_I.lib, 'Your gyms', `Training at ${esc(gym.name)}`)
+    + row('tab', 'data-t="lib"', MORE_I.lib, 'Exercises', `${EXL.length} exercises, plus your own`) + `</div>`;
+  h += `<h2>Workouts</h2><div class="card">${unitChips()}${simpleToggles()}<div class="tog"><span>Vibrate when rest is over<small>No sound, just a short buzz</small></span>${sw(S.settings.vibrate, 'stoggle', 'data-k="vibrate"')}</div></div>`;
+  // Extras and Your data have their own pages, so Settings stays one screen of choices
+  const open = [extraOn('supps') && row('tab', 'data-t="supps"', MORE_I.supps, 'Supplements', 'Your list and reminders'), extraOn('food') && row('tab', 'data-t="food"', MORE_I.supps, 'Food', 'Today’s food and targets'), (S.notes || []).length && row('tab', 'data-t="notes"', MORE_I.notes, 'Your notes', 'Notes you wrote before')].filter(Boolean);
+  if (open.length) h += `<div class="pl3-menu mt">${open.join('')}</div>`;
+  h += `<h2>More</h2><div class="pl3-menu">`
+    + row('tab', 'data-t="xtras"', MORE_I.supps, 'Extras', `${EXTRAS.filter(([k]) => (k !== 'geo' || NATIVE) && extraOn(k)).length} on · food, steps, supplements and more`)
+    + row('tab', 'data-t="look"', MORE_I.look, 'Look and feel', 'Colours, light or dark, style, tabs and Today cards')
+    + row('tab', 'data-t="mydata"', MORE_I.notes, 'Your data', 'Backups, history files, Health Connect and more') + `</div>`;
+  h += `<h2>About</h2><div class="pl3-menu">${slot('settings.about')}${row('wnopen', '', MORE_I.news, 'What’s new', `Spotter ${APP_VERSION}`)}${row('tab', 'data-t="learn"', MORE_I.learn, 'Learn the basics', 'How a workout works, and your body check explained')}${row('planhow', '', BOOK_I, 'How Spotter picks your weights', 'Progression in plain words')}</div>`;
+  return h + `<p class="note">No account, no ads, no tracking. Spotter gives general training guidance, not medical advice. If something hurts, stop and see a physio or doctor.</p>`;
 }
+/* ---------- Settings › Extras, Settings › Your data ---------- */
+VIEWS.xtras = () => {
+  extrasInit();
+  let h = `<h1 class="pagetitle">Extras</h1>`;
+  h += `<p class="muted">Off unless you want them. Turn one on and it shows up where it belongs.</p><div class="card">${EXTRAS.filter(([k]) => k !== 'geo' || NATIVE).map(([k, t, d]) => `<div class="tog"><span>${t}<small>${d}</small></span>${sw(extraOn(k), 'extra', `data-k="${k}"`)}</div>`).join('')}</div>`;
+  if ((S.wuHidden || []).length) h += `<h2>Hidden warm-up drills</h2><div class="card"><p class="small muted" style="margin-top:0">${andList(S.wuHidden.map(id => WUL[id] ? WUL[id].n : id))}</p><button class="btn block mt" data-a="showwu">Show them again</button></div>`;
+  return h;
+};
+VIEWS.mydata = () => {
+  const row = (a, x, icon, t, sub) => `<button class="navrow ic" data-a="${a}" ${x}>${icon}<span>${t}<small>${sub}</small></span></button>`;
+  let h = `<h1 class="pagetitle">Your data</h1>`;
+  h += `<div class="pl3-menu">${slot('settings.data')}${row('csvexport', '', MORE_I.notes, 'Save history as CSV', 'Every set, for Excel or Google Sheets')}${row('csvimport', '', MORE_I.notes, 'Bring your history', 'From Strong, Hevy or FitNotes')}${row('aiexport', '', MORE_I.news, 'Copy my profile for AI', 'Your plan and progress as text, to ask an AI for feedback')}</div>${backupHTML()}`;
+  return h;
+};
+function vMore(){ UI.tab = 'settings'; return vSettings(); }
 
 /* ---------- exercise info: which muscles it trains, on your muscle map ---------- */
 function zoomPic(exId, id, mini){
@@ -59,7 +74,7 @@ function welcome3(){
   const L = look();
   return `<div class="wel3 ${L.photos ? 'ph' : ''}" ${L.photos ? `style="--img:url('${IMG('gym-interior')}')"` : ''}><div class="wel3-in">${LOGO_I}<h1>Spotter</h1><p class="wel3-lead">Your gym plan, built around you.</p>
     <ul class="wel3-pts"><li>${CHECK_I}What to train, every day</li><li>${CHECK_I}How heavy, set by set</li><li>${CHECK_I}How long to rest</li></ul>
-    <p class="wel3-small">No account. No ads. Everything stays on this phone.</p></div></div>`;
+    <p class="wel3-small">No account. No ads. Everything stays on this phone.</p>${langChips()}</div></div>`;
 }
 
 function partAdvice(g, v){
@@ -71,3 +86,4 @@ function partAdvice(g, v){
   if (v <= hi) return `<b>In the ideal range.</b> Keep it up, and try to beat your reps next time.`;
   return `<b>High but fine.</b> You’re above the ideal range (${lo}–${hi}). More sets here give smaller and smaller returns.`;
 }
+ACT.lang = t => { if (t.dataset.v !== curLang()) setLang(t.dataset.v); };

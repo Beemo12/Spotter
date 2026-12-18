@@ -1,31 +1,32 @@
 'use strict';
 /* ---- Today ---- */
-const PHOTO = {upper:['lat-pulldown','dumbbell-press'], lower:['deadlift'], push:['dumbbell-press'], pull:['pull-up','lat-pulldown'], arms:['arms-curl'], full:['gym-interior','gym-floor']};
-const photoFor = (w, i) => { const l = PHOTO[w && w.k] || ['gym-interior']; return l[(i || 0) % l.length]; };
 function heroCard(){
   const pg = S.program, prof = P(), now = new Date(), tk = dkey(), L = look();
   const planned = prof.weekdays.includes(now.getDay()), doneToday = S.sessions.some(s => s.date === tk), nw = pg.workouts[pg.next];
-  const nd = nextDayLabel(), when = !nd ? 'your next gym day' : nd;
+  const nd = nextDayLabel(), when = T(!nd ? 'your next gym day' : nd), nextW = T('next {0}').replace('{0}', when);
   let tag, title, meta, act = '', photo = 'gym-interior';
   if (!nw || !nw.slots.length){ tag = 'Heads up'; title = 'No exercises fit'; meta = 'Switch some equipment back on in Profile settings.'; act = `<button class="btn primary" data-a="profileedit">Open settings</button>`; }
   else {
     const sets = nw.slots.reduce((a, s) => a + s.sets, 0), m = missedDay(); photo = wPhoto(pg.next);
     meta = `${nw.slots.length} exercises · ${estMin(nw)} min · ${sets} sets`;
-    if (doneToday){ tag = 'Done for today'; title = 'Nice work'; meta = `Next up: ${esc(wTitle(nw))}, ${when}.`; act = `<button class="btn glass" data-a="pickw">Train again</button>`; photo = 'dumbbell-rack'; }
-    else if (planned){ tag = 'Today'; title = esc(wTitle(nw)); act = `<button class="btn primary" data-a="start" data-w="${pg.next}">Start workout</button>`; }
+    if (doneToday){ tag = 'Done for today'; title = 'Nice work'; meta = T('Next up: {0}, {1}.').replace('{0}', esc(T(wTitle(nw)))).replace('{1}', when); act = `<button class="btn glass" data-a="pickw">Train again</button>`; photo = 'dumbbell-rack'; }
+    else if (planned && S.skipDay === tk){ tag = `${T('Skipped today')} · ${nextW}`; title = esc(wTitle(nw)); act = `<button class="btn glass" data-a="unskip">Undo skip</button>`; }
+    else if (planned){ tag = 'Today'; title = esc(wTitle(nw)); act = `<button class="btn primary" data-a="start" data-w="${pg.next}">Start workout</button><button class="btn glass" data-a="skipday">Skip today</button>`; }
     else if (m !== null){ tag = `You missed ${DOWL[m]}`; title = esc(wTitle(nw)); act = `<button class="btn primary" data-a="start" data-w="${pg.next}">Catch up now</button>`; }
-    else { tag = `Rest day · next ${when}`; title = esc(wTitle(nw)); act = `<button class="btn glass" data-a="start" data-w="${pg.next}">Train anyway</button>`; }
+    else { tag = `${T('Rest day')} · ${nextW}`; title = esc(wTitle(nw)); act = `<button class="btn glass" data-a="start" data-w="${pg.next}">Train anyway</button><button class="btn glass" data-a="xday">Extra day</button>`; }
   }
-  const icons = nw && nw.slots.length ? `<span class="h3-ic"><button class="ic3" data-a="herolist" aria-label="${UI.heroOpen ? 'Hide' : 'Show'} the exercises" aria-expanded="${!!UI.heroOpen}">${LIST_I}</button><button class="ic3" data-a="pickw" aria-label="Pick a different workout">${SWAP_I}</button></span>` : '';
-  return `<section class="h3 ${L.photos ? 'h3ph' : ''}" ${L.photos ? `style="--img:url('${IMG(photo)}')"` : ''}><div class="h3-in"><span class="h3-tag">${tag}</span><h2>${title}</h2><p class="h3-meta">${meta}</p><div class="h3-act">${act}${icons}</div></div></section>${UI.heroOpen && nw && nw.slots.length ? `<div class="card h3-list">${todayList(nw)}</div>` : ''}`;
+  // labelled, so nobody has to guess what the two small buttons do
+  const icons = nw && nw.slots.length ? `<div class="h3-sub"><button class="h3-lnk" data-a="herolist" aria-expanded="${!!UI.heroOpen}">${LIST_I}<span>${UI.heroOpen ? 'Hide exercises' : 'See exercises'}</span></button>${doneToday ? '' : `<button class="h3-lnk" data-a="pickw">${SWAP_I}<span>Change workout</span></button>`}</div>` : '';
+  return `<section class="h3 ${L.photos ? 'h3ph' : ''}" ${L.photos ? `style="--img:url('${IMG(photo)}')"` : ''}><div class="h3-in"><span class="h3-tag">${tag}</span><h2>${title}</h2><p class="h3-meta">${meta}</p><div class="h3-act">${act}</div>${icons}</div></section>${UI.heroOpen && nw && nw.slots.length ? `<div class="card h3-list">${todayList(nw)}</div>` : ''}`;
 }
 function weekStrip3(){
   const now = new Date(), mon = addDays(now, -((now.getDay() + 6) % 7)), tk = dkey(now);
-  let h = '<div class="wk3" aria-label="This week. Outlined days are done, dots are gym days.">';
+  let h = '<div class="wk3" aria-label="This week. Outlined days are done, dots are gym days, crossed-out days were skipped.">';
   for (let i = 0; i < 7; i++){
     const d = addDays(mon, i), k = dkey(d), dow = d.getDay();
-    const cls = [P().weekdays.includes(dow) ? 'plan' : '', S.sessions.some(s => s.date === k) ? 'done' : '', k === tk ? 'now' : ''].join(' ');
-    h += `<div class="d3 ${cls}"><span>${DOW[dow].slice(0, 1)}</span><i>${d.getDate()}</i></div>`;
+    const done = S.sessions.some(s => s.date === k), skip = !done && (S.skipped || []).includes(k);
+    const cls = [P().weekdays.includes(dow) ? 'plan' : '', done ? 'done' : '', skip ? 'skip' : '', k === tk ? 'now' : ''].join(' ');
+    h += `<div class="d3 ${cls}"><span translate="no">${T(DOW[dow]).charAt(0).toUpperCase()}</span><i>${d.getDate()}</i></div>`;
   }
   return h + '</div>';
 }
@@ -55,11 +56,13 @@ function foodCard3(){
 }
 function vToday(){
   if (S.active) return vWorkout();
+  run('today.before'); // checks that can change the plan first (easy weeks over, a missed day)
   const prof = P(), now = new Date(), hr = now.getHours(), L = look();
   const greet = hr < 5 ? 'Good night' : hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
-  let h = `<header class="t3-top"><div><small>${now.toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'short'})}</small><h1>${greet}${prof.name ? ', ' + esc(prof.name) : ''}</h1></div><button class="t3-av" data-a="tab" data-t="profile" aria-label="Your profile">${esc((prof.name || 'You').slice(0, 1).toUpperCase())}</button></header>`;
-  const parts = {whatsnew:whatsNewCard, recap:() => { const w = checkinDue(); return w ? checkinCard(w) : ''; }, deload:deloadCard, hero:heroCard, week:weekStrip3, stats:statTiles, fuel:fuelPart, supps:suppCard, quick:quickTiles, food:foodCard3};
-  L.cards.forEach(c => { if (c.on && parts[c.id] && !(simple() && SIMPLE_HIDE.includes(c.id)) && (typeof cardAllowed !== 'function' || cardAllowed(c.id))) h += parts[c.id](); });
+  let h = `<header class="t3-top"><div><small>${now.toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'short'})}</small><h1>${greet}${prof.name ? ', ' + esc(prof.name) : ''}</h1></div>${menuBtn()}</header>${slot('today.header')}`;
+  const parts = {whatsnew:whatsNewCard, recap:() => { const w = checkinDue(); return w ? checkinCard(w) : ''; }, deload:deloadCard, hero:() => slot('today.top') + heroCard(), week:() => weekStrip3() + slot('today.afterWeek'), stats:statTiles, fuel:fuelPart, supps:suppCard, quick:quickTiles, food:foodCard3};
+  L.cards.forEach(c => { if (c.on && parts[c.id] && !(simple() && SIMPLE_HIDE.includes(c.id)) && cardAllowed(c.id)) h += parts[c.id](); });
+  run('today.after'); // popups: What's new, the tour
   return h;
 }
 
@@ -75,10 +78,11 @@ function vLook(){
   h += row('Corners', '', `<div class="chips">${Object.entries(RADII).map(([k, r]) => `<button class="chip lk-rad" style="--rr:${r.c}px" aria-pressed="${L.radius === k}" data-a="lkrad" data-v="${k}"><span class="lk-corner"></span>${r.n}</button>`).join('')}</div>`);
   h += row('Icons', '', `<div class="chips">${[['outline','Outline'],['filled','Filled'],['bold','Bold']].map(([v, l]) => `<button class="chip" aria-pressed="${L.icons === v}" data-a="lkicon" data-v="${v}">${l}</button>`).join('')}</div>`);
   h += row('Details', '', `<div class="tog"><span>Photos<small>Gym photos on Today and your workouts</small></span>${sw(L.photos, 'lktog', 'data-k="photos"')}</div><div class="tog"><span>Effects<small>Glass, glow and smooth motion</small></span>${sw(L.fx, 'lktog', 'data-k="fx"')}</div>`);
+  h += row('Text size', 'Everything in the app gets bigger, buttons too.', `<div class="chips">${[['m','Normal'],['l','Large'],['xl','Extra large']].map(([v, l]) => `<button class="chip" aria-pressed="${(L.text || 'm') === v}" data-a="lktext" data-v="${v}">${l}</button>`).join('')}</div>`);
   h += row('Workout screen', 'Focus mode shows one exercise at a time with big buttons. List shows all exercises at once.', `<div class="chips">${[['focus','Focus mode'],['list','List']].map(([v, l]) => `<button class="chip" aria-pressed="${(L.workout || 'focus') === v}" data-a="lkworkout" data-v="${v}">${l}</button>`).join('')}</div>`);
   h += row('Animations', deviceReducesMotion() ? 'Your device asks apps to reduce motion, so with “Follow my device” animations are off. Pick “Always on” to see them.' : 'Zooming, sliding and fading.', `<div class="chips">${[['auto','Follow my device'],['on','Always on'],['off','Off']].map(([v, l]) => `<button class="chip" aria-pressed="${(L.motion || 'auto') === v}" data-a="lkmotion" data-v="${v}">${l}</button>`).join('')}</div>`);
   h += row('Tab order', 'The first tab is where Spotter opens.', L.tabs.map((k, i) => `<div class="lk-ord"><span>${navIcon(k)}${TABN[k]}</span><span><button class="ic3 sm" data-a="lktab" data-i="${i}" data-d="-1" ${i ? '' : 'disabled'} aria-label="Move ${TABN[k]} up">↑</button><button class="ic3 sm" data-a="lktab" data-i="${i}" data-d="1" ${i < 3 ? '' : 'disabled'} aria-label="Move ${TABN[k]} down">↓</button></span></div>`).join(''));
-  h += row('Cards on Today', 'Turn cards on or off and change their order. Some only show up when they’re useful, like the weekly recap.', L.cards.map((c, i) => `<div class="lk-ord"><span>${sw(c.on, 'lkcard', `data-i="${i}"`)}${(TODAY_CARDS.find(([id]) => id === c.id) || [0, c.id])[1]}</span><span><button class="ic3 sm" data-a="lkcardmv" data-i="${i}" data-d="-1" ${i ? '' : 'disabled'} aria-label="Move up">↑</button><button class="ic3 sm" data-a="lkcardmv" data-i="${i}" data-d="1" ${i < L.cards.length - 1 ? '' : 'disabled'} aria-label="Move down">↓</button></span></div>`).join(''));
+  h += row('Cards on Today', 'Turn cards on or off and change their order. Some only show up when they’re useful, like the weekly recap.', L.cards.map((c, i) => !cardAllowed(c.id) ? '' : `<div class="lk-ord"><span>${sw(c.on, 'lkcard', `data-i="${i}"`)}${(TODAY_CARDS.find(([id]) => id === c.id) || [0, c.id])[1]}</span><span><button class="ic3 sm" data-a="lkcardmv" data-i="${i}" data-d="-1" ${i ? '' : 'disabled'} aria-label="Move up">↑</button><button class="ic3 sm" data-a="lkcardmv" data-i="${i}" data-d="1" ${i < L.cards.length - 1 ? '' : 'disabled'} aria-label="Move down">↓</button></span></div>`).join(''));
   h += `<button class="btn block mt" data-a="lkreset">Reset to the default look</button>`;
   return h;
 }
@@ -96,6 +100,7 @@ Object.assign(ACT, {
   wnclose: () => { S.settings.seenNew = WHATSNEW.v; save(); closeSheet(); render(); },
   wnlook: () => { S.settings.seenNew = WHATSNEW.v; save(); closeSheet(); UI.tab = 'look'; render(); window.scrollTo(0, 0); },
   lkpreset: t => keepScroll(() => { const L = look(), p = PRESETS[t.dataset.v]; Object.assign(L, {preset:t.dataset.v, radius:p.radius, photos:p.photos, fx:p.fx}); save(); }),
+  lktext: t => keepScroll(() => { look().text = t.dataset.v; save(); }),
   lkmode: t => keepScroll(() => { S.settings.theme = t.dataset.v; save(); }),
   lkacc: t => keepScroll(() => { look().accent = t.dataset.v; save(); }),
   lkbg: t => keepScroll(() => { look().bg = t.dataset.v; save(); }),

@@ -30,7 +30,6 @@ function applyTweakOnce(w, sign){
   list.slice(0, 2).forEach(sl => { sl.sets += sign; });
 }
 function applyTweaks(ws){ ws.forEach(w => { const n = (S.tweaks || {})[w.key] || 0; for (let i = 0; i < Math.abs(n); i++) applyTweakOnce(w, Math.sign(n)); }); }
-const RATE_V = {easy:1, ok:0, hard:-1};
 function fbSwapOut(id){
   const done = [];
   S.program.workouts.forEach((w, wi) => w.slots.forEach((sl, si) => {
@@ -44,15 +43,14 @@ function fbSwapOut(id){
   }));
   return done;
 }
+// After a workout: how each muscle felt (feel.js), then which exercises you liked or not
 function fbHTML(){
-  const s = S.sessions[0]; if (!s) return '';
+  const s = S.sessions[0]; if (!s || simple()) return '';
   const fb = s.fb || {}, notes = [];
-  if (fb.rate === 'hard') notes.push(`Next ${esc(s.name)}: 2 exercises get one set less.`);
-  if (fb.rate === 'easy') notes.push(`Next ${esc(s.name)}: 2 exercises get one more set.`);
   Object.entries(fb.swaps || {}).forEach(([id, list]) => { if (list.length) notes.push(`${esc(EXM[id].n)} is swapped for ${esc(EXM[list[0].to].n)}.`); else notes.push(`${esc(EXM[id].n)}: there’s no other exercise for this muscle in your gym, so it stays.`); });
   Object.entries(fb.ex || {}).forEach(([id, v]) => { if (v > 0) notes.push(`${esc(EXM[id].n)} is now a favourite.`); });
-  return `<div class="fbbox"><h3>How did it feel?</h3><div class="chips">${[['easy','Too easy'],['ok','Just right'],['hard','Too hard']].map(([v, l]) => `<button class="chip" aria-pressed="${fb.rate === v}" data-a="fbrate" data-v="${v}">${l}</button>`).join('')}</div>
-    <p class="small muted mt">Tap an exercise once if you didn’t like it, twice if it went great.</p><div class="chips">${s.ex.filter(x => EXM[x.ex]).map(x => { const v = (fb.ex || {})[x.ex] || 0; return `<button class="chip fbx ${v < 0 ? 'neg' : v > 0 ? 'pos' : ''}" data-a="fbex" data-id="${x.ex}">${v < 0 ? '✕ ' : v > 0 ? '✓ ' : ''}${esc(EXM[x.ex].n)}</button>`; }).join('')}</div>
+  return feelHTML(s) + `<div class="fbbox"><h3>Exercises</h3>
+    <p class="small muted" style="margin-top:0">Optional. Not for me swaps it out of your plan, Loved it makes it a favourite.</p>${s.ex.filter(x => EXM[x.ex]).map(x => { const v = (fb.ex || {})[x.ex] || 0; return `<div class="fbx-row"><span>${esc(EXM[x.ex].n)}</span><button class="chip fbx neg" aria-pressed="${v < 0}" data-a="fbex" data-id="${x.ex}" data-v="-1">Not for me</button><button class="chip fbx pos" aria-pressed="${v > 0}" data-a="fbex" data-id="${x.ex}" data-v="1">Loved it</button></div>`; }).join('')}
     ${notes.length ? `<p class="small mt" style="color:var(--blue)">${notes.join(' ')}</p>` : ''}</div>`;
 }
 
@@ -87,7 +85,7 @@ function syncSupp(x){
   x.times.forEach(t => {
     const [h, m] = String(t).split(':').map(Number); if (isNaN(h)) return;
     const rid = ++S.suppSeq; x.rids.push(rid);
-    nat('scheduleDaily', rid, x.id, h, m || 0, mask, `Time for your ${x.name.toLowerCase()}`, `${x.dose ? x.dose + '. ' : ''}Tap to tick it off in Spotter.`);
+    nat('scheduleDaily', rid, x.id, h, m || 0, mask, T('Time for your {0}').replace('{0}', T(x.name).toLowerCase()), `${x.dose ? x.dose + '. ' : ''}${T('Tap to tick it off in Spotter.')}`);
   });
 }
 function syncAllSupps(){ ensureSupp(); if (!window.Android) return; S.supps.forEach(syncSupp); S.supps.forEach(x => nat('suppTaken', x.id, suppTaken(x.id) ? dkey() : '')); save(); }
@@ -121,7 +119,7 @@ SHEETS.suppedit = s => {
 };
 
 /* ---------- deload weeks ---------- */
-const isDeload = () => !!(S.deload && dkey() >= S.deload.start && dkey() <= S.deload.end);
+const isDeload = () => !!((S.active && S.active.deload) || (S.deload && dkey() >= S.deload.start && dkey() <= S.deload.end)); // a deload week, or just today's workout made lighter
 function deloadTick(){ if (S.deload && dkey() > S.deload.end){ (S.deloadLog = S.deloadLog || []).push(S.deload); S.deload = null; save(); } }
 function stalledNow(){
   const cut = dkey(addDays(new Date(), -21));
@@ -144,27 +142,14 @@ function deloadCard(){
     return `<section class="card dlcard"><h3>Deload week</h3><p class="small">${left} day${left === 1 ? '' : 's'} left. Lighter weights and half the sets, so your body can recover. After this week your weights pick up where they left off.</p><button class="link" data-a="dlend">End it early</button></section>`;
   }
   const st = deloadDue(); if (!st) return '';
-  return `<section class="card dlcard"><h3>Time for a deload week?</h3><p class="small">${st.length} of your lifts have stopped going up: ${andList(st.slice(0, 4).map(x => EXM[x.id].n.toLowerCase()))}${st.length > 4 ? ' and more' : ''}. One easier week lets your body recover, and most people come back stronger.</p><div class="row mt"><button class="btn primary" data-a="dlstart">Start a deload week</button><button class="btn" data-a="dlsnooze">Not now</button></div></section>`;
+  return `<section class="card dlcard"><h3>Time for a deload week?</h3><p class="small"><span>${st.length} of your lifts have stopped going up:</span> <span>${st.slice(0, 4).map(x => EXM[x.id].n).join(', ')}</span>${st.length > 4 ? ' …' : ''}. <span>One easier week lets your body recover, and most people come back stronger.</span></p><div class="row mt"><button class="btn primary" data-a="dlstart">Start a deload week</button><button class="btn" data-a="dlsnooze">Not now</button></div></section>`;
 }
 
 Object.assign(ACT, {
-  fbrate: t => {
-    const s = S.sessions[0]; s.fb = s.fb || {};
-    const old = s.fb.rate || null, nw = old === t.dataset.v ? null : t.dataset.v;
-    const delta = (RATE_V[nw] || 0) - (RATE_V[old] || 0);
-    s.fb.rate = nw;
-    const w = S.program.workouts[s.wi];
-    if (delta && w){
-      S.tweaks = S.tweaks || {};
-      const before = S.tweaks[w.key] || 0, after = Math.max(-2, Math.min(2, before + delta));
-      S.tweaks[w.key] = after;
-      for (let i = 0; i < Math.abs(after - before); i++) applyTweakOnce(w, Math.sign(after - before));
-    }
-    save(); renderSheet();
-  },
+
   fbex: t => {
     const s = S.sessions[0], id = t.dataset.id; s.fb = s.fb || {}; s.fb.ex = s.fb.ex || {}; s.fb.swaps = s.fb.swaps || {};
-    const p = P(), cur = s.fb.ex[id] || 0, next = cur === 0 ? -1 : cur === -1 ? 1 : 0;
+    const p = P(), cur = s.fb.ex[id] || 0, want = +t.dataset.v, next = want ? (want === cur ? 0 : want) : (cur === 0 ? -1 : cur === -1 ? 1 : 0); // tapping the same choice again takes it back
     if (cur === -1){ // undo the swap
       (s.fb.swaps[id] || []).forEach(sw => { const sl = S.program.workouts[sw.wi] && S.program.workouts[sw.wi].slots[sw.si]; if (sl && sl.ex === sw.to){ sl.ex = id; sl.rep = repsFor(EXM[id], sl.role); sl.rest = restFor(EXM[id], sl.role); } });
       delete s.fb.swaps[id]; S.disliked = (S.disliked || []).filter(x => x !== id);

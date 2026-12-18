@@ -39,7 +39,6 @@ function progressOverview(){
     : `<p class="note">Beat your best set on any exercise and it shows up here.</p>`;
   h += `<h2>Calendar</h2>` + calendarHTML();
   const lastWk = dkey(addDays(parseKey(mon), -7));
-  h += `<div class="pl3-menu"><button class="navrow ic" data-a="wrapped" data-wk="${lastWk}">${CAL_I}<span>Your weekly recap<small>Last week in a story you tap through</small></span></button><button class="navrow ic" data-a="tab" data-t="profile">${SIZE_I}<span>Your body<small>Which muscles you trained this week</small></span></button></div>`;
   return h;
 }
 function progressLifts(){
@@ -51,7 +50,7 @@ function progressLifts(){
   const scores = hist.map(x => bestScore(UI.pex, x.sets)), first = scores[0], cur = Math.max(...scores), change = first ? (cur / first - 1) * 100 : 0;
   const sm = strengthMap(), cm = PART_COARSE[MG(UI.pex)], sv = cm && sm[cm];
   let h = `<div class="pg3-chips" role="tablist">${done.map(id => `<button class="chip" aria-pressed="${id === UI.pex}" data-a="pexpick" data-id="${id}">${esc(EXM[id].n)}</button>`).join('')}</div>`;
-  h += `<div class="card pg3-lift"><p class="small muted" style="margin:0">${bw ? 'Best set' : 'Estimated one-rep max'}</p><div class="pg3-big"><b>${bw ? Math.round(cur) : wNum(cur)}<span>${bw ? (e.k === 't' ? ' sec' : ' reps') : ' ' + U()}</span></b>${hist.length > 1 ? `<em class="${change >= 0 ? 'up' : 'down'}">${change >= 0 ? '+' : ''}${Math.round(change)}% since you started</em>` : ''}</div>`;
+  h += `<div class="card pg3-lift"><p class="small muted" style="margin:0">${bw ? 'Best set' : 'Estimated one-rep max'}</p><div class="pg3-big"><b>${bw ? Math.round(cur) : wNum(Math.round(cur * 2) / 2)}<span>${bw ? (e.k === 't' ? ' sec' : ' reps') : ' ' + U()}</span></b>${hist.length > 1 ? `<em class="${change >= 0 ? 'up' : 'down'}">${change >= 0 ? '+' : ''}${Math.round(change)}% since you started</em>` : ''}</div>`;
   h += chart3(hist.map((x, i) => ({y:scores[i], d:x.date})), bw ? 'reps' : 'kg', `${e.n} over time`);
   if (sv) h += `<p class="small" style="margin:10px 0 0"><span class="tierpill" style="background:${tierOf(sv.ratio).c}">${tierOf(sv.ratio).n}</span> ${MNAME[cm].toLowerCase()} strength</p>`;
   h += `</div><h2>Last sessions</h2><div class="card">${hist.slice(-6).reverse().map(x => `<div class="foodline"><span>${agoLabel(x.date)}</span><span class="small muted">${setsText(e, x.sets)}</span></div>`).join('')}</div>`;
@@ -74,17 +73,21 @@ function progressBody(){
   return h;
 }
 function progressHistory(){
-  if (!S.sessions.length) return `<p class="note">No workouts yet. Your first one is waiting on the Today tab.</p>`;
-  return S.sessions.slice(0, 60).map((s, i) => { const d = parseKey(s.date), sets = s.ex.reduce((a, x) => a + x.sets.length, 0);
+  if (!S.sessions.length) return `<button class="btn block mb" data-a="selog">+ Log a past workout</button><p class="note">No workouts yet. Your first one is waiting on the Today tab.</p>`;
+  return `<button class="btn block mb" data-a="selog">+ Log a past workout</button>` + S.sessions.slice(0, 60).map((s, i) => { const d = parseKey(s.date), sets = s.ex.reduce((a, x) => a + x.sets.length, 0);
     return `<details class="pg3-h"><summary><span class="pl4-day"><b>${DOW[d.getDay()]}</b><small>${d.getDate()}</small></span><span class="grow"><b>${esc(s.name)}</b><small>${d.toLocaleDateString(undefined, {month:'short', year:'numeric'})} · ${Math.round(s.dur / 60)} min · ${sets} sets${s.deload ? ' · deload' : ''}</small></span>${s.prs ? `<span class="pg3-badge">${TROPHY_I}${s.prs}</span>` : ''}</summary>
-      <div class="pg3-hb">${s.ex.map(x => EXM[x.ex] ? `<div class="foodline"><span>${esc(EXM[x.ex].n)}</span><span class="small muted">${setsText(EXM[x.ex], x.sets)}</span></div>` : '').join('')}<button class="btn sm danger" data-a="delsess" data-i="${i}">Delete workout</button></div></details>`; }).join('');
+      <div class="pg3-hb">${s.ex.map(x => EXM[x.ex] ? `<div class="foodline"><span>${esc(EXM[x.ex].n)}</span><span class="small muted">${setsText(EXM[x.ex], x.sets)}</span></div>` : '').join('')}<div class="row mt"><button class="btn sm" data-a="sedit" data-i="${i}">Edit</button><button class="btn sm danger" data-a="delsess" data-i="${i}">Delete</button></div></div></details>`; }).join('');
+}
+function recapsBody(){
+  const t = UI.rcTab || 'week';
+  return `<div class="seg3 rc-sub" role="tablist">${[['week','Weekly'],['month','Monthly'],['year','Yearly']].map(([k, l]) => `<button role="tab" aria-selected="${t === k}" data-a="rctab" data-v="${k}">${l}</button>`).join('')}</div>`
+    + (t === 'month' ? monthlyList() : t === 'year' ? yearlyList() + `<button class="navrow" data-a="review"><span>Your review<small>Everything since your first workout</small></span></button>` : weeklyList());
 }
 function vProgress(){
   const tab = UI.ptab || 'overview';
-  const tabs = [['overview','Overview'],['lifts','Lifts'],['body','Body'],['history','History']];
-  let h = `<h1 class="pagetitle">Progress</h1><div class="seg3" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${tab === k}" data-a="ptab" data-v="${k}">${l}</button>`).join('')}</div>`;
-  h += tab === 'lifts' ? progressLifts() : tab === 'body' ? progressBody() : tab === 'history' ? progressHistory() : progressOverview();
-  return h;
+  const tabs = [['overview','Overview'],['lifts','Lifts'],['body','Body'],['history','History'],['recaps','Recaps']];
+  let h = `<div class="topbar">${menuBtn()}</div><h1 class="pagetitle">Progress</h1><div class="seg3 pg-tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${tab === k}" data-a="ptab" data-v="${k}">${l}</button>`).join('')}</div>`;
+  return h + (tab === 'lifts' ? progressLifts() : tab === 'body' ? progressBody() : tab === 'history' ? progressHistory() : tab === 'recaps' ? recapsBody() : progressOverview());
 }
 Object.assign(ACT, {
   ptab: t => { UI.ptab = t.dataset.v; render(); window.scrollTo(0, 0); },

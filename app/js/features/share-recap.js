@@ -12,7 +12,9 @@ function shRound(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x
 function shFit(c, text, max, w, px){ let s = px; c.font = shFont(w, s); while (c.measureText(text).width > max && s > 20){ s -= 4; c.font = shFont(w, s); } return s; }
 
 // d: {kicker, title, big, bigSub, stats:[[label, value] x4], gains:[[name, '+12%']], days:{type:'week'|'month'|'year', ...}}
-function drawRecap(d){
+function drawRecap(d0){
+  // The picture is drawn, not shown as text, so its words are translated here before drawing.
+  const d = {...d0, kicker:T(d0.kicker), title:T(d0.title), big:T(String(d0.big)), bigSub:T(d0.bigSub), stats:(d0.stats || []).map(([l, v]) => [T(l), T(String(v))]), gains:(d0.gains || []).map(([n, v]) => [T(n), v]), days:d0.days && d0.days.list ? {...d0.days, list:d0.days.list.map(([l, on]) => [T(l), on])} : d0.days};
   const cv = document.createElement('canvas'); cv.width = SHARE_W; cv.height = SHARE_H;
   const c = cv.getContext('2d'), acc = shareAcc(), ink = '#F4F5F7', mut = '#9097A1', card = '#17191D', X = 84, W = SHARE_W - 2 * X;
   c.fillStyle = '#0B0C0E'; c.fillRect(0, 0, SHARE_W, SHARE_H);
@@ -48,11 +50,11 @@ function drawRecap(d){
   }
   // biggest gains
   if ((d.gains || []).length && y < SHARE_H - 420){
-    c.fillStyle = mut; c.font = shFont(700, 32); c.fillText('BIGGEST GAINS', X, y); y += 64;
+    c.fillStyle = mut; c.font = shFont(700, 32); c.fillText(T('Biggest gains').toUpperCase(), X, y); y += 64;
     d.gains.slice(0, 3).forEach(([n, v]) => { c.fillStyle = ink; shFit(c, n, W - 220, 700, 44); c.fillText(n, X, y);
       c.fillStyle = acc; c.font = shFont(800, 44); const tw = c.measureText(v).width; c.fillText(v, X + W - tw, y); y += 72; });
   }
-  c.fillStyle = mut; c.font = shFont(600, 32); c.fillText('Planned by Spotter · free gym coach', X, SHARE_H - 120);
+  c.fillStyle = mut; c.font = shFont(600, 32); c.fillText(T('Planned by Spotter · free gym coach'), X, SHARE_H - 120);
   return cv;
 }
 
@@ -65,7 +67,7 @@ function recapData(kind, v){
     const r = weekStats(v), st = periodStats(v, dkey(addDays(parseKey(v), 6))), cur = v === weekMon(new Date());
     return {kicker:cur ? 'My week so far' : 'My week', title:`Week of ${parseKey(v).toLocaleDateString(undefined, {day:'numeric', month:'long'})}`,
       big:`${r.ses}/${r.planned}`, bigSub:'workouts done', stats:shStats(st), gains:shGains(st),
-      days:{type:'week', list:Array.from({length:7}, (_, i) => ['MTWTFSS'[i], trained.has(dkey(addDays(parseKey(v), i)))])}};
+      days:{type:'week', list:Array.from({length:7}, (_, i) => [T(['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]).charAt(0).toUpperCase(), trained.has(dkey(addDays(parseKey(v), i)))])}};
   }
   if (kind === 'month'){
     const st = periodStats(v + '-01', lastDay(v)), first = parseKey(v + '-01'), n = +lastDay(v).slice(8), off = (first.getDay() + 6) % 7, cells = [];
@@ -80,7 +82,7 @@ function recapData(kind, v){
 
 async function shareRecap(kind, v){
   try { if (document.fonts) await Promise.all([document.fonts.load(shFont(800, 80)), document.fonts.load(shFont(600, 32))]); } catch (e) {}
-  const cv = drawRecap(recapData(kind, v)), text = 'Planned by Spotter';
+  const cv = drawRecap(recapData(kind, v)), text = T('Planned by Spotter');
   if (NATIVE){ nat('shareImage', cv.toDataURL('image/png').split(',')[1], ''); return; }
   const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (!blob) return;
   const file = new File([blob], 'spotter-recap.png', {type:'image/png'});
@@ -92,13 +94,4 @@ const SHARE_I = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tr
 const shareBtn = (kind, v, primary) => `<button class="btn ${primary ? 'primary ' : ''}block mt share-btn" data-a="rcshare" data-k="${kind}" data-v="${v}">${SHARE_I}<span>Share to your story</span></button>`;
 ACT.rcshare = t => shareRecap(t.dataset.k, t.dataset.v);
 
-/* ---------- where the buttons go: every recap, once ---------- */
-{ const base = weekSoFar; weekSoFar = () => base().replace(/<\/div>$/, `${shareBtn('week', weekMon(new Date()))}</div>`); }
-{ const base = vCheckin; vCheckin = () => {
-  const h = base(), wk = UI.ckWk || checkinWeek() || weekMon(new Date());
-  if (wk === weekMon(new Date()) && dkey(addDays(parseKey(wk), 6)) >= dkey()) return h; // this week: the button is already on the card
-  return h + shareBtn('week', wk, true);
-}; }
-{ const base = monthlyList; monthlyList = () => { let i = 0; const now = new Date();
-  return base().replace(/<\/details>/g, () => { const d = new Date(now.getFullYear(), now.getMonth() - i++, 1); return shareBtn('month', monthKey(d)) + '</details>'; }); }; }
-{ const base = yearlyList; yearlyList = () => base().replace(/<section class="card rc-card"><b>(\d{4})([\s\S]*?)<\/section>/g, (m, y, rest) => `<section class="card rc-card"><b>${y}${rest}${shareBtn('year', y)}</section>`); }
+/* The share buttons are part of every recap (recaps.js) and of a past week's recap page. */

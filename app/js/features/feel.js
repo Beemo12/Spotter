@@ -3,10 +3,10 @@
    How did each muscle feel? After a workout you rate every muscle you
    trained: Easy, Good or Too much. Spotter turns that into more or fewer
    weekly sets for that muscle, like RP Hypertrophy's pump and soreness check:
-   - Easy (barely felt it, recovered well): +1 set a week.
+   - Easy (barely felt it, recovered well): +1 set a week, up to +3.
    - Good: keep it.
    - Too much (still sore next time, or wiped out): back off right away, 1 set below where you were.
-   It's worked out again from your history every time, so editing or deleting a
+   It's worked out again from your last 6 weeks every time, so editing or deleting a
    workout keeps it right. A deload week starts it over. Never past a muscle's
    weekly maximum or the limits for one workout.
    ===================================================================== */
@@ -17,7 +17,7 @@ const FEEL_G = [
   ['quads', ['quads'], 'Quads'], ['hams', ['hams'], 'Hamstrings'], ['glutes', ['glutes'], 'Glutes'],
   ['calves', ['calves'], 'Calves'], ['abs', ['abs'], 'Abs']
 ];
-const FEEL_MAX = 4, FEEL_MIN = -3;
+const FEEL_MAX = 3, FEEL_MIN = -3;
 const feelParts = g => (FEEL_G.find(x => x[0] === g) || [0, []])[1];
 const feelName = g => (FEEL_G.find(x => x[0] === g) || [0, 0, g])[2];
 
@@ -25,12 +25,13 @@ const feelName = g => (FEEL_G.find(x => x[0] === g) || [0, 0, g])[2];
 function feelGroups(s){
   const n = {};
   s.ex.forEach(x => { if (!EXM[x.ex]) return; const g = FEEL_G.find(f => f[1].includes(MG(x.ex))); if (g) n[g[0]] = (n[g[0]] || 0) + x.sets.length; });
-  return FEEL_G.filter(f => n[f[0]] >= 2).sort((a, b) => n[b[0]] - n[a[0]]).slice(0, 6).map(f => f[0]); // the 6 that worked most
+  const foc = new Set(focusParts()), pri = f => f[1].some(x => foc.has(x)) ? 1 : 0;
+  return FEEL_G.filter(f => n[f[0]] >= 2).sort((a, b) => pri(b) - pri(a) || n[b[0]] - n[a[0]]).slice(0, 3).map(f => f[0]); // your priority muscles first, then the ones that worked most: 3 is quick to answer
 }
 
 // Extra sets a week for a muscle, from your ratings of the last 8 weeks.
 function feelAdj(g){
-  const since = Date.now() - 56 * 864e5; let v = 0;
+  const since = Date.now() - 42 * 864e5; let v = 0;
   S.sessions.slice().reverse().forEach(s => {
     if ((s.t || 0) < since) return;
     if (s.deload){ v = 0; return; }
@@ -51,7 +52,7 @@ function feelTweak(ws){
     for (let i = 0; i < Math.abs(adj); i++){
       const f = planFrac(ws);
       if (adj > 0){
-        const c = mine().filter(({w, sl}) => sl.sets < (EXM[sl.ex].k === 'i' ? 5 : 4) && sessOk(ws, w, sl) && setW(sl.ex).every(([pg, x]) => !WEEK_GROUPS.includes(pg) || f[pg] + x <= partMax(pg) + 0.01))
+        const c = mine().filter(({w, sl}) => sl.sets < 4 && sessOk(ws, w, sl) && setW(sl.ex).every(([pg, x]) => !WEEK_GROUPS.includes(pg) || f[pg] + x <= partMax(pg) + 0.01))
           .sort((a, b) => (EXM[b.sl.ex].k === 'i') - (EXM[a.sl.ex].k === 'i') || a.sl.sets - b.sl.sets)[0];
         if (c){ c.sl.sets++; n++; continue; }
         // every exercise for it is full: add one on another day it fits, at 2 sets
@@ -62,7 +63,10 @@ function feelTweak(ws){
         if (!id) break;
         const e = EXM[id], sl = {p:patOf(id), ex:id, pr:2, role:'acc', f:false, sets:2, rep:repsFor(e, 'acc'), rest:restFor(e, 'acc')};
         if (sgSets(w, SESS_G(pt)) + 2 > sessCap(ws, SESS_G(pt)) || !setW(id).every(([pg, x]) => !WEEK_GROUPS.includes(pg) || f[pg] + 2 * x <= partMax(pg) + 0.01)) break;
-        w.slots.push(sl); orderWorkout(w); n += 2; i++;
+        w.slots.push(sl);
+        // a second day for this muscle lowers its per-workout limit, so every day must still fit
+        if (ws.some(x => sgSets(x, SESS_G(pt)) > sessCap(ws, SESS_G(pt)))){ w.slots.pop(); break; }
+        orderWorkout(w); n += 2; i++;
       } else {
         const c = mine().filter(({sl}) => sl.sets > minSets(sl)).sort((a, b) => (a.sl.role === 'main') - (b.sl.role === 'main') || b.sl.sets - a.sl.sets)[0];
         if (!c) break; c.sl.sets--; n--;
@@ -72,25 +76,18 @@ function feelTweak(ws){
   });
   return done;
 }
-{ const base = makeProgram; makeProgram = function(){ const pg = base(); if (!pg.fixed) pg.feel = feelTweak(pg.workouts); return pg; }; }
+
 
 /* ---------- the questions, in the workout summary ---------- */
 const FEEL_OPT = [['easy', 'Easy'], ['ok', 'Good'], ['hard', 'Too much']];
-const fbHTMLBase = fbHTML;
-fbHTML = function(){
-  const s = S.sessions[0]; if (!s) return '';
-  const groups = feelGroups(s), fb = s.fb || {}, mus = fb.mus || {};
-  let h = '';
-  if (groups.length && !(S.program && S.program.fixed)){
-    h += `<div class="fbbox"><h3>How did each muscle feel?</h3><p class="small muted" style="margin-top:0">Easy: barely felt it. Too much: still sore from last time, or wiped out. Spotter changes your sets for next week.</p>`
-      + groups.map(g => `<div class="feel-row"><span>${esc(feelName(g))}</span><div class="chips">${FEEL_OPT.map(([v, l]) => `<button class="chip" aria-pressed="${mus[g] === v}" data-a="feelset" data-g="${g}" data-v="${v}">${l}</button>`).join('')}</div></div>`).join('');
-    const notes = UI.feelNote || '';
-    h += notes ? `<p class="small mt" style="color:var(--blue)">${esc(notes)}</p>` : '';
-    h += `</div>`;
-  }
-  // the exercise likes and dislikes stay; the old whole-workout rating is replaced by the muscle ratings above
-  return h + fbHTMLBase().replace(/<h3>How did it feel\?<\/h3><div class="chips">[\s\S]*?<\/div>\s*/, '<h3>Exercises</h3>');
-};
+function feelHTML(s){
+  const groups = feelGroups(s), mus = (s.fb || {}).mus || {};
+  if (!groups.length || (S.program && S.program.fixed)) return '';
+  const notes = UI.feelNote || '';
+  return `<div class="fbbox"><h3>How did each muscle feel?</h3><p class="small muted" style="margin-top:0">Optional. Easy: barely felt it. Too much: still sore, or wiped out. Spotter adjusts next week.</p>`
+    + groups.map(g => `<div class="feel-row"><span>${esc(feelName(g))}</span><div class="chips">${FEEL_OPT.map(([v, l]) => `<button class="chip" aria-pressed="${mus[g] === v}" data-a="feelset" data-g="${g}" data-v="${v}">${l}</button>`).join('')}</div></div>`).join('')
+    + (notes ? `<p class="small mt" style="color:var(--blue)">${esc(notes)}</p>` : '') + `</div>`;
+}
 
 Object.assign(ACT, {
   feelset: t => {
@@ -105,6 +102,7 @@ Object.assign(ACT, {
     UI.feelNote = diff > 0 ? `${nm}: +${halfs(diff)} set${diff === 1 ? '' : 's'} a week from now on.`
       : diff < 0 ? `${nm}: ${halfs(-diff)} set${diff === -1 ? '' : 's'} a week less from now on.`
       : s.fb.mus[g] === 'easy' && feelAdj(g) >= FEEL_MAX ? `${nm} is at the most extra sets Spotter adds. Keep pushing the weights up.`
+      : s.fb.mus[g] === 'easy' ? `${nm}: your workouts are full, so no extra sets fit right now. Keep pushing the weights up.`
       : s.fb.mus[g] === 'easy' ? `${nm} is already at its safe limit for this plan.`
       : `${nm}: sets stay the same.`;
     save(); renderSheet();

@@ -1,0 +1,13 @@
+{
+"Language":["Taal","Sprache","Langue","Idioma","Язык"],
+"Showing kilos":["Toont kilo’s","Zeigt Kilo","Affichage en kilos","Mostrando kilos","Показаны килограммы"],
+"Gym days:":["Gymdagen:","Trainingstage:","Jours de salle :","Días de gimnasio:","Дни в зале:"],
+"whenever you go":["wanneer je gaat","wann immer du gehst","quand tu y vas","cuando vayas","когда получится"],
+"{0} of your lifts have stopped going up:":["{0} van je lifts gaan niet meer omhoog:","{0} deiner Übungen steigen nicht mehr:","{0} de tes mouvements ne progressent plus :","{0} de tus ejercicios han dejado de subir:","{0} упражнений перестали расти:"],
+"One easier week lets your body recover, and most people come back stronger.":["Eén rustigere week laat je lichaam herstellen, en de meeste mensen komen sterker terug.","Eine leichtere Woche lässt deinen Körper erholen, und die meisten kommen stärker zurück.","Une semaine plus facile laisse ton corps récupérer, et la plupart reviennent plus forts.","Una semana más suave deja que tu cuerpo se recupere, y la mayoría vuelve más fuerte.","Лёгкая неделя даст телу восстановиться, и обычно потом ты сильнее."],
+"rest {0}:{1}":["rust {0}:{1}","Pause {0}:{1}","repos {0}:{1}","descanso {0}:{1}","отдых {0}:{1}"],
+"Push, pull, legs × {0}":["Push, pull, benen × {0}","Push, Pull, Beine × {0}","Poussée, tirage, jambes × {0}","Empuje, tirón, piernas × {0}","Жим, тяга, ноги × {0}"],
+"(Spotter’s pick)":["(keuze van Spotter)","(Spotters Wahl)","(choix de Spotter)","(elección de Spotter)","(выбор Spotter)"],
+"days and workout size":["dagen en trainingsomvang","Tage und Trainingsumfang","jours et taille de séance","días y tamaño del entreno","дни и объём"],
+"{0} days a week":["{0} dagen per week","{0} Tage pro Woche","{0} jours par semaine","{0} días a la semana","{0} дн. в неделю"]
+}

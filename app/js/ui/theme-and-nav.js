@@ -73,6 +73,7 @@ function applyTheme(){
   r.setAttribute('data-theme', dark ? 'dark' : 'light'); r.style.colorScheme = dark ? 'dark' : 'light';
   const b = document.body; if (b){ b.classList.toggle('fx', !!L.fx); b.classList.toggle('nophotos', !L.photos); b.dataset.icons = L.icons; }
   applyMotion();
+  r.style.zoom = {l:1.1, xl:1.2}[L.text] || ''; if (L.text && L.text !== 'm') r.dataset.text = L.text; else delete r.dataset.text; // Text size: Large or Extra large scales the whole app, so nothing gets cut off
   const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', v['--bg']);
   if (window.Android) try { if (Android.setBarColor) Android.setBarColor(v['--bg'], dark); else Android.setBars(dark); } catch (e) {}
 }
@@ -94,8 +95,10 @@ const SWAP_I = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stro
 function curTab(){
   const t = UI.tab;
   if (t === 'food') return 'today';
-  if (t === 'checkin') return UI.ckFrom === 'review' ? 'profile' : 'today';
-  if (['profileedit','more','lib','settings','notes','learn','supps','look','review'].includes(t)) return 'profile';
+  if (t === 'checkin') return UI.ckFrom === 'today' ? 'today' : 'progress';
+  if (t === 'review') return 'progress';
+  // Settings and its pages belong to the tab you opened them from
+  if (['profileedit','more','lib','settings','notes','learn','supps','look','gyms','xtras','mydata'].includes(t)){ const f = UI.setFrom; return f && TABN[f] ? f : 'today'; }
   if (t === 'photos') return 'progress';
   return TABN[t] ? t : 'today';
 }
@@ -110,34 +113,36 @@ function renderNav(){
 }
 function backFor(t){
   const b = (to, label) => `<button class="back" data-a="tab" data-t="${to}">‹ ${label}</button>`;
-  if (t === 'profileedit') return UI.peFrom === 'profile' ? b('profile', 'Profile') : b('settings', 'Settings');
-  if (['lib','settings','notes','learn','supps','look'].includes(t)) return b('more', 'More');
-  if (t === 'more' || t === 'review') return b('profile', 'Profile');
-  if (t === 'food') return b('today', 'Today');
+  if (t === 'settings' || t === 'more') return b(UI.setFrom || 'today', 'Back');
+  const MAIN = {today:'Today', plan:'Plan', progress:'Progress', profile:'Profile'};
+  if (['lib', 'notes', 'learn', 'supps', 'food'].includes(t) && MAIN[UI.subFrom]) return b(UI.subFrom, MAIN[UI.subFrom]); // opened from a card: back to where you were
+  if (['lib', 'notes', 'learn', 'supps', 'look', 'food', 'xtras', 'mydata'].includes(t)) return b('settings', 'Settings');
+  if (t === 'profileedit') return UI.peFrom === 'gyms' ? '<button class="back" data-a="gyms">‹ Your gyms</button>' : b('settings', 'Settings');
+  if (t === 'review') return '<button class="back" data-a="recaps" data-v="year">‹ Recaps</button>';
+  if (t === 'checkin') return '<button class="back" data-a="recaps">‹ Recaps</button>';
   if (t === 'photos') return b('progress', 'Progress');
-  if (t === 'checkin') return UI.ckFrom === 'review' ? b('review', 'Your review') : b('today', 'Today');
   return '';
 }
-SHEETS.fab = () => {
-  const pg = S.program, items = [];
-  if (!S.active && pg && pg.workouts[pg.next]) items.push(['start', 'Start workout', esc(wTitle(pg.workouts[pg.next])), `data-w="${pg.next}"`]);
-  if (S.active) items.push(['tab', 'Back to your workout', esc(S.active.name), 'data-t="today"']);
-  if (S.food.enabled) items.push(['tab', 'Log food', 'Meals, barcode or quick add', 'data-t="food"']);
-  items.push(['weigh', 'Weight', 'Today’s weigh-in', ''], ['sleep', 'Sleep', 'Last night', ''], ['cardio', 'Cardio', 'Treadmill, bike and more', '']);
-  if (S.food.enabled) items.push(['water', 'Water', '+250 ml', 'data-d="250"']);
-  items.push(['tab', 'Supplements', 'Tick off or add reminders', 'data-t="supps"'], ['tab', 'Note', 'Write something down', 'data-t="notes"']);
-  return `<h2>Quick add</h2><div class="fabgrid">${items.map(([a, t, s, ex]) => `<button class="fabitem" data-a="fabgo" data-go="${a}" ${ex}><b>${t}</b><small>${s}</small></button>`).join('')}</div>`;
-};
 
 /* ---- What's new ---- */
 const WHATSNEW = {v:'3.4.0', title:'Spotter 3.4', tag:'Your coach listens', items:[
+  ['Train at home', 'Pick At home or Bodyweight only in the setup or in Your gyms. Push-ups, pull-ups, split squats and band exercises, and a harder version once one gets easy.'],
+  ['Something hurts today', 'In the ⋯ menu during a workout: pick where, and today’s exercises that load it are swapped. Your plan stays the same.'],
+  ['A real strength plan', 'Experienced and want to get stronger? A squat, bench, deadlift and press day, each starting heavy at 3–5 reps.'],
+  ['Warm-up sets', 'Your first heavy lift of the day starts with lighter warm-up sets. The exercises after it go straight to work.'],
+  ['Text size', 'Large and Extra large text in Settings › Look and feel.'],
+  ['Your language', 'Spotter now speaks Dutch, German, French, Spanish and Russian. Pick yours in Settings › Language.'],
   ['How did each muscle feel?', 'After a workout, rate each muscle: Easy, Good or Too much. Spotter adds or takes away sets for that muscle next week.'],
   ['Extra day', 'On a rest day, hit the muscles you want or use your own exercises. Save it to do again with one tap. Find it on Today or in Pick a workout.'],
   ['Famous programs', 'StrongLifts 5×5, GZCLP, PHUL and Reddit PPL, done as written. Find them in Your split.'],
   ['Health Connect', 'Android 14 and newer: your workouts show up in Samsung Health, Google Fit and Fitbit. Switch it on in Settings › Your data.'],
   ['Steps', 'Your daily steps from Samsung Health or Google Fit, under your week on Today. Switch it on in Settings › Extras.'],
+  ['Swap for good', 'Tap any exercise under today’s workout to swap or remove it, no need to start. “Never give me … again” removes it from every workout.'],
+  ['Missed a day?', 'No problem. Spotter re-plans the rest of your week, combining workouts when that’s better, so every muscle still gets trained.'],
+  ['Gym visits', 'Arrive at your gym: a welcome and a gym timer. Leave: how long you trained. Switch it on in Settings › Extras.'],
+  ['Focus mode tools', '− Set, + Set and Remove exercise under Log set. ⋯ at the top makes today a deload.'],
   ['Share to your story', 'Every weekly, monthly and yearly recap turns into a picture for Instagram, WhatsApp or Snapchat.'],
-  ['Smarter gym days', 'Back-to-back days now train different muscles. And Show me around in Settings gives you a quick tour.']
+  ['Smarter plans', 'One chest press per upper day, a row for every pulldown, and back-to-back days that train different muscles. Train fewer days than planned? Plan offers a split that fits.']
 ]};
 function whatsNewCard(){
   if (S.settings.seenNew === WHATSNEW.v) return '';

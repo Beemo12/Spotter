@@ -47,7 +47,7 @@ function vFood(){
   h += `<div style="flex:1;min-width:0"><p><b>${Math.abs(left)}</b> kcal ${left >= 0 ? 'left' : 'over'}</p>${macroBar('Protein', tot.p, t.p, 'var(--acc)')}${macroBar('Carbs', tot.c, t.c, '#F2A93B')}${macroBar('Fat', tot.f, t.f, '#7FA2FF')}</div></div><button class="link" data-a="ftarget">Change my targets</button></div>`;
   const wv = water(k), wt = waterTarget();
   h += `<div class="row-card"><span class="grow"><b>Water</b><small>${fmtKg(wv / 1000)} of ${fmtKg(wt / 1000)} litres</small><span class="bar" style="display:block;margin-top:6px"><i style="width:${Math.min(100, wv / wt * 100)}%;top:0;bottom:0"></i></span></span><button class="iconbtn" data-a="water" data-d="-250" aria-label="Remove a glass">−</button><button class="btn sm primary" data-a="water" data-d="250">+ Glass</button></div>`;
-  if (isToday){ const caf = cafToday(); h += `<div class="row-card"><span class="grow"><b>Before training</b><small class="${caf > cafLimit() ? 'warn' : ''}">Caffeine today: ${caf} of ${cafLimit()} mg</small></span><button class="btn sm" data-a="pwopen">Pre-workout</button><button class="btn sm" data-a="snackopen">Snack</button></div>`; }
+  if (isToday && extraOn('caffeine')){ const caf = cafToday(); h += `<div class="row-card"><span class="grow"><b>Before training</b><small class="${caf > cafLimit() ? 'warn' : ''}">Caffeine today: ${caf} of ${cafLimit()} mg</small></span><button class="btn sm" data-a="pwopen">Pre-workout</button><button class="btn sm" data-a="snackopen">Snack</button></div>`; }
   MEALS.forEach(([m, ml]) => {
     const list = (S.food.log[k] || []).map((e, i) => ({e, i})).filter(x => (x.e.meal || 'snack') === m);
     const kc = list.reduce((a, x) => a + num(x.e.kcal), 0);
@@ -118,7 +118,7 @@ const SHEETS = {
   wuskip: s => { const w = WUL[S.active.wu[s.i].id]; return `<h2>Skip ${esc(w.n)}?</h2><p class="muted">Skip it just for today, or never show it in your warm-up again. You can bring hidden drills back in Settings.</p><button class="btn block mt" data-a="wuskipdo" data-mode="today">Just today</button><button class="btn danger block mt" data-a="wuskipdo" data-mode="always">Never show it again</button><button class="link" style="display:block;margin:6px auto 0" data-a="sclose">Keep it</button>`; },
   exmenu: s => {
     const x = S.active.ex[s.ei], e = EXM[x.ex], anyDone = x.sets.some(st => st.done);
-    return `<h2>${esc(e.n)}</h2><button class="navrow" data-a="learn" data-id="${e.id}"><span>How to do it<small>Steps, science and common mistakes</small></span></button>${anyDone ? '' : `<button class="navrow" data-a="swap" data-e="${s.ei}"><span>Swap it<small>Pick a different exercise for the same muscle</small></span></button>`}<button class="navrow" data-a="exskip" data-e="${s.ei}"><span>Skip it today<small>It stays in your plan for next time</small></span></button><button class="navrow danger" data-a="exremove" data-e="${s.ei}"><span>Remove it from my plan<small>It won’t come back in future workouts</small></span></button><button class="btn block mt" data-a="sclose">Cancel</button>`;
+    return `<h2>${esc(e.n)}</h2><button class="navrow" data-a="learn" data-id="${e.id}"><span>How to do it<small>Steps, science and common mistakes</small></span></button>${anyDone ? '' : `<button class="navrow" data-a="swap" data-e="${s.ei}"><span>Swap it<small>Pick a different exercise for the same muscle</small></span></button>`}<button class="navrow" data-a="exskip" data-e="${s.ei}"><span>Skip it today<small>It stays in your plan for next time</small></span></button><button class="navrow danger" data-a="exremove" data-e="${s.ei}"><span>Remove it from my plan<small>It won’t come back in future workouts</small></span></button>${slot('exmenu.rows', s.ei)}<button class="btn block mt" data-a="sclose">Cancel</button>`;
   },
   slotmenu: s => {
     const w = S.program.workouts[s.wi], sl = w.slots[s.si], e = EXM[sl.ex];
@@ -143,8 +143,8 @@ const SHEETS = {
   },
   summary: s => {
     let h = `<h2 style="font-size:40px">Workout done</h2>`;
-    if (s.lvA > s.lvB) h += `<div class="levelup">Level up! You’re now level ${s.lvA}, ${titleOf(s.lvA)}.</div>`;
-    h += `<div class="stats"><div class="stat"><b>+${s.xp}</b><span>XP</span></div><div class="stat"><b>${s.sets}</b><span>Sets</span></div><div class="stat"><b>${Math.round(s.dur / 60)}</b><span>Minutes</span></div></div>`;
+    if (xpOn() && s.lvA > s.lvB) h += `<div class="levelup">Level up! You’re now level ${s.lvA}, ${titleOf(s.lvA)}.</div>`;
+    h += `<div class="stats">${xpOn() ? `<div class="stat"><b>+${s.xp}</b><span>XP</span></div>` : `<div class="stat"><b>${(S.sessions[0] && S.sessions[0].ex.length) || 0}</b><span>Exercises</span></div>`}<div class="stat"><b>${s.sets}</b><span>Sets</span></div><div class="stat"><b>${Math.round(s.dur / 60)}</b><span>Minutes</span></div></div>`;
     h += fbHTML();
     if (s.prs.length) h += `<h3>New personal bests</h3><ul>${s.prs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
     h += `<h3 class="mt">Earned for next time</h3>`;

@@ -26,3 +26,10 @@ p .link,p button.link{display:inline-flex!important;align-items:center;min-heigh
 /* small inline links and switches: bigger invisible hit area */
 .link.inl,.sw{position:relative}
 .link.inl::before{content:"";position:absolute;inset:-14px -6px}
+
+/* Large and Extra large text: the whole app is scaled up (zoom), so a few fixed-size things must be allowed to shrink */
+.cal{grid-template-columns:repeat(7,minmax(0,1fr))}
+html[data-text] .cal-d{min-height:0}
+.lk-presets{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lk-pre{min-width:0;overflow-wrap:anywhere}
+.row{flex-wrap:wrap}

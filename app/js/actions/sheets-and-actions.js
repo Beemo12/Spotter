@@ -52,6 +52,7 @@ function startWorkout(wi){
   nat('askNotify');
   const w = S.program.workouts[wi]; if (!w || !w.slots.length) return;
   S.active = {wi, name:wTitle(w), k:w.k, start:Date.now(), wu:warmupFor(w.k).map(id => ({id, done:false})), ex:w.slots.map(s => makeEx(s.ex, s))};
+  autoRamp(S.active);
   UI.wuOpen = false; UI.sheet = null; S.flow = {mode:'idle'}; renderSheet();
   save(); if (wantAwake()) requestWake(); UI.tab = 'today'; render(); window.scrollTo(0, 0);
 }
@@ -115,17 +116,9 @@ function tickCoach(){
     if (left === 0){ S.flow = {mode:'ready'}; save(); restDone(); renderCoach(); nat('cancelRest'); }
   }
 }
-function nextSetName(ei, si){
-  const a = S.active; const x = a.ex[ei];
-  const nextIdx = x.sets.findIndex(s => !s.done);
-  if (nextIdx >= 0) return `${EXM[x.ex].n}, set ${nextIdx + 1}`;
-  for (let j = ei + 1; j < a.ex.length; j++) if (a.ex[j].sets.some(s => !s.done)) return EXM[a.ex[j].ex].n;
-  for (let j = 0; j < ei; j++) if (a.ex[j].sets.some(s => !s.done)) return EXM[a.ex[j].ex].n;
-  return null;
-}
 function finishWorkout(){
   const a = S.active; const lvBefore = levelInfo().lv;
-  const done = a.ex.map(x => ({ex:x.ex, rep:x.rep, all:x.sets.filter(isWorkSet).map(s => s.done ? {w:num(s.w), r:num(s.r)} : null), extra:x.sets.filter(s => !isWorkSet(s) && s.done).map(s => ({w:num(s.w), r:num(s.r), k:s.kind}))})).filter(x => x.all.some(Boolean));
+  const done = a.ex.map(x => ({ex:x.ex, rep:x.rep, all:x.sets.filter(isWorkSet).map(s => s.done ? {w:num(s.w), r:num(s.r), ...(s.rir != null ? {rir:s.rir} : {})} : null), extra:x.sets.filter(s => !isWorkSet(s) && s.done).map(s => ({w:num(s.w), r:num(s.r), k:s.kind}))})).filter(x => x.all.some(Boolean));
   if (!done.length){ confirmSheet('No working sets are logged yet. Discard this workout?', 'Discard workout', () => { S.active = null; S.flow = null; nat('cancelRest'); releaseWake(); save(); render(); }); return; }
   const prs = [], ups = []; let vol = 0, sets = 0;
   done.forEach(x => {
@@ -135,22 +128,25 @@ function finishWorkout(){
     ds.forEach(s => { sets++; if (!isBW(e) && e.eq !== 'assist') vol += s.w * s.r; });
     const old = S.lastSets[x.ex] || [];
     if (!isDeload()) S.lastSets[x.ex] = x.all.map((s, i) => s || old[i] || ds[ds.length - 1]);
-    if (!isDeload()) x.all.forEach((s, i) => { if (!s) return; const t = target(x.ex, i, x.rep); if (t.st === 'up') ups.push(isBW(e) ? `${e.n}, set ${i + 1}: top of the range. Hold a dumbbell or slow the reps down.` : e.eq === 'assist' ? `${e.n}, set ${i + 1}: ${wfmt(t.w)} of help` : `${e.n}, set ${i + 1}: ${wfmt(t.w)}`); });
+    if (!isDeload()) x.all.forEach((s, i) => { if (!s) return; const t = target(x.ex, i, x.rep); if (t.st === 'up') ups.push(isBW(e) ? (harderOf(x.ex) ? `${e.n}, set ${i + 1}: top of the range. Ready for ${EXM[harderOf(x.ex)].n}: swap it in from the exercise menu.` : `${e.n}, set ${i + 1}: top of the range. Hold a dumbbell or slow the reps down.`) : e.eq === 'assist' ? `${e.n}, set ${i + 1}: ${wfmt(t.w)} of help` : `${e.n}, set ${i + 1}: ${wfmt(t.w)}`); });
   });
   const dur = Math.round((Date.now() - a.start) / 1000);
   S.sessions.unshift({id:'s' + Date.now(), date:dkey(), name:a.name, wi:a.wi, dur, prs:prs.length, t:a.start, ...(isDeload() ? {deload:true} : {}), ex:done.map(x => ({ex:x.ex, rep:x.rep, sets:x.all.filter(Boolean), ...(x.extra.length ? {warm:x.extra} : {})}))});
-  S.program.next = (a.wi + 1) % S.program.workouts.length;
-  S.active = null; S.flow = null; nat('cancelRest'); releaseWake(); save(); render(); window.scrollTo(0, 0);
+  if (!a.xday) S.program.next = (a.wi + 1) % S.program.workouts.length; // an extra day doesn't move your plan along
+  S.active = null; S.flow = null; nat('cancelRest'); releaseWake();
+  run('finish', S.sessions[0], a);
+  save(); render(); window.scrollTo(0, 0);
   autoBackup(true);
   openSheet({type:'summary', dur, sets, vol, prs, ups, xp:50 + sets * 10 + prs.length * 25, lvB:lvBefore, lvA:levelInfo().lv});
 }
 
 /* ---------- actions ---------- */
 const ACT = {
-  tab: t => { if (UI.tab === 'photos' && t.dataset.t !== 'photos') lockVault(); UI.tab = t.dataset.t; render(); window.scrollTo(0, 0); },
+  tab: t => { if (UI.tab === 'photos' && t.dataset.t !== 'photos') lockVault(); if (t.dataset.t !== UI.tab) UI.subFrom = UI.tab; UI.tab = t.dataset.t; render(); window.scrollTo(0, 0); },
   start: t => startWorkout(+t.dataset.w),
   pickw: () => openSheet({type:'pickw'}),
   wutoggle: () => { UI.wuOpen = !UI.wuOpen; render(); },
+  wupast: () => { S.active.wuPast = true; save(); render(); window.scrollTo(0, 0); },
   prev: () => { UI.prev = !UI.prev; render(); },
   bwedit: () => { UI.bwEdit = true; render(); const i = $('#bwin'); if (i) i.focus(); },
   notesave: () => { const v = $('#notein').value.trim(); if (!v){ toast('Type a note first.'); return; } S.notes.unshift({t:v, d:Date.now()}); save(); render(); toast('Note saved'); },
@@ -282,7 +278,9 @@ const ACT = {
   wzauto: () => { const d = UI.wiz.d; d.autoDays = !d.autoDays; if (d.autoDays) d.weekdays = [...AUTO[d.days]]; render(); },
   wzday: t => { const d = UI.wiz.d, x = +t.dataset.d; d.weekdays = d.weekdays.includes(x) ? d.weekdays.filter(y => y !== x) : [...d.weekdays, x]; render(); },
   wzeq: t => { const d = UI.wiz.d; d.equip[t.dataset.k] = !d.equip[t.dataset.k]; render(); },
-  wzfood: t => { UI.wiz.food = t.dataset.v === '1'; render(); }
+  wzfood: t => { UI.wiz.food = t.dataset.v === '1'; render(); },
+  wzlook: t => { const L = UI.wiz.look, k = t.dataset.k, v = t.dataset.v; L[k] = k === 'simple' ? v === 'true' : v; L.set = true;
+    if (k === 'text' || k === 'theme'){ look().text = L.text; S.settings.theme = L.theme; applyTheme(); } render(); } // see the text size and colours right away
 };
 document.addEventListener('click', ev => {
   const t = ev.target.closest('[data-a]'); if (!t) return;
@@ -293,7 +291,7 @@ document.addEventListener('input', ev => {
   if (t.dataset.in === 'w' || t.dataset.in === 'r'){ const st = S.active && S.active.ex[+t.dataset.e].sets[+t.dataset.s]; if (st){ st[t.dataset.in] = t.dataset.in === 'w' ? toKgStr(t.value) : t.value.replace(',', '.'); save(); } }
   else if (t.dataset.in === 'q'){ UI.q = t.value; const l = $('#liblist'); if (l) l.innerHTML = libList(); }
   else if (t.dataset.in === 'exnote'){ S.exNotes[t.dataset.id] = t.value.trim(); save(); }
-  else if (t.dataset.wz){ const k = t.dataset.wz; UI.wiz.d[k] = k === 'name' ? t.value : ['weight','dbMax','dbStep'].includes(k) ? toKg(t.value) : num(t.value); }
+  else if (t.dataset.wz){ const k = t.dataset.wz; UI.wiz.d[k] = k === 'name' || k === 'gymName' ? t.value : ['weight','dbMax','dbStep'].includes(k) ? toKg(t.value) : num(t.value); }
 });
 document.addEventListener('change', ev => {
   const t = ev.target;

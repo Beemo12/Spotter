@@ -2,7 +2,7 @@
 /* ---------- native bridge (Android app only) ---------- */
 const NATIVE = !!window.Android;
 function nat(fn, ...args){ try { if (window.Android && typeof Android[fn] === 'function') return Android[fn](...args); } catch(e) {} return undefined; }
-function restNextText(){ const p = pending(); return p ? `Start next set: ${setTag(p.ei, p.si)}` : 'Rest is over'; }
+function restNextText(){ const p = pending(); return p ? `${T('Start next set:')} ${T(setTag(p.ei, p.si))}` : T('Rest is over'); }
 function autoBackup(force){
   if (!NATIVE || !S.onboarded) return;
   if (!force && S.lastBackup === dkey()) return;
@@ -20,10 +20,6 @@ function cardioKcal(type, int, min){
   return Math.round(c[2][INTS.findIndex(i => i[0] === int)] * P().weight * num(min) / 60);
 }
 const cardioOn = k => (S.cardio || []).filter(c => c.date === k);
-function cardioCard(){
-  const list = cardioOn(dkey()), min = list.reduce((a, c) => a + num(c.min), 0), kc = list.reduce((a, c) => a + num(c.kcal), 0);
-  return `<div class="row-card"><span class="grow"><b>Cardio</b><small>${min ? `${min} min today, about ${kc} kcal` : 'Treadmill, bike, rowing and more'}</small></span><button class="btn sm primary" data-a="cardio">Log</button></div>`;
-}
 
 /* ---------- calendar ---------- */
 function weekStreak(){
@@ -40,17 +36,20 @@ function calendarHTML(){
   const pre = `${y}-${pad(mo + 1)}`;
   const wN = S.sessions.filter(s => s.date.startsWith(pre)).length, cN = (S.cardio || []).filter(c => c.date.startsWith(pre)).length;
   let h = `<div class="card"><div class="datenav"><button class="btn sm ghost" data-a="calnav" data-d="-1" aria-label="Previous month">‹</button><b>${base.toLocaleDateString(undefined, {month:'long', year:'numeric'})}</b><button class="btn sm ghost" data-a="calnav" data-d="1" aria-label="Next month">›</button></div><div class="cal">`;
-  ['M','T','W','T','F','S','S'].forEach(d => h += `<span class="cal-h">${d}</span>`);
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d => h += `<span class="cal-h" translate="no">${T(d).charAt(0).toUpperCase()}</span>`);
   for (let i = 0; i < off; i++) h += '<span></span>';
   for (let d = 1; d <= days; d++){
-    const k = `${pre}-${pad(d)}`; const cls = [ws.has(k) ? 'w' : '', cs.has(k) ? 'c' : '', k === tk ? 'today' : ''].join(' ');
-    h += `<button class="cal-d ${cls}" data-a="calday" data-k="${k}" aria-label="${k}${ws.has(k) ? ', workout' : ''}${cs.has(k) ? ', cardio' : ''}">${d}</button>`;
+    const k = `${pre}-${pad(d)}`; const sk = !ws.has(k) && (S.skipped || []).includes(k), cls = [ws.has(k) ? 'w' : '', cs.has(k) ? 'c' : '', sk ? 'sk' : '', k === tk ? 'today' : ''].join(' ');
+    h += `<button class="cal-d ${cls}" data-a="calday" data-k="${k}" aria-label="${k}${ws.has(k) ? ', workout' : ''}${cs.has(k) ? ', cardio' : ''}${sk ? ', skipped' : ''}">${d}</button>`;
   }
-  h += `</div><div class="legend"><span><i style="background:var(--blue)"></i>Workout</span><span><i style="background:transparent;box-shadow:inset 0 0 0 3px var(--green)"></i>Cardio</span></div>`;
-  h += `<p class="note" style="text-align:center">${wN} workout${wN === 1 ? '' : 's'} and ${cN} cardio session${cN === 1 ? '' : 's'} this month. Week streak: ${weekStreak()}.</p></div>`;
+  const cdOn = extraOn('cardio') || cN > 0; // cardio only shows once you use it
+  h += `</div><div class="legend"><span><i style="background:var(--blue)"></i>Workout</span>${cdOn ? '<span><i style="background:transparent;box-shadow:inset 0 0 0 3px var(--green)"></i>Cardio</span>' : ''}${(S.skipped || []).some(k => k.startsWith(pre)) ? '<span class="lg-sk">Skipped</span>' : ''}</div>`;
+  h += cdOn ? `<p class="note" style="text-align:center">${wN} workout${wN === 1 ? '' : 's'} and ${cN} cardio session${cN === 1 ? '' : 's'} this month. Week streak: ${weekStreak()}.</p></div>`
+    : `<p class="note" style="text-align:center">${wN} workout${wN === 1 ? '' : 's'} this month. Week streak: ${weekStreak()}.</p></div>`;
   return h;
 }
 function cardioWeekHTML(){
+  if (!extraOn('cardio')) return '';
   const wk = dkey(addDays(new Date(), -6)); const list = (S.cardio || []).filter(c => c.date >= wk);
   const min = list.reduce((a, c) => a + num(c.min), 0);
   return `<h2>Cardio this week</h2><div class="card"><p><b>${min} min</b> <span class="muted">of 150</span></p><div class="bar"><i style="width:${Math.min(100, min / 150 * 100)}%;top:0;bottom:0;background:var(--green)"></i></div><p class="note">Health guidelines suggest at least 150 minutes of moderate cardio a week. Your gym workouts count toward fitness too.</p><button class="btn block" data-a="cardio">Log cardio</button></div>`;
@@ -69,6 +68,7 @@ async function sha(str){
   catch(e){ let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return 'f' + h.toString(16); }
 }
 function photosCard(){
+  if (!extraOn('photos')) return '';
   return `<h2>Progress photos</h2><button class="row-card" style="width:100%;border:0;text-align:left" data-a="vault"><span class="grow"><b>🔒 Private photos</b><small>${S.pin ? 'Locked with your PIN' : 'Set a PIN to start'}. Only stored inside Spotter, not in your gallery.</small></span><span class="muted" aria-hidden="true">›</span></button>`;
 }
 function pinPad(title, sub){

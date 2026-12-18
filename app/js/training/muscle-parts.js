@@ -17,13 +17,18 @@ function fracSets(sessions){
 const showGroups = mus => SUB_ORDER.filter(g => !OPT_GROUPS.includes(g) || mus[g] > 0);
 const halfs = v => fmtKg(Math.round(v * 2) / 2);
 const SUB_PICK = {
-  chestU:['incline_db','low_cable_fly','incline_smith','incline_bb'], chestM:['pec_deck','cable_fly','machine_chest','db_bench','pushup'],
-  delt_s:['cable_lat_raise','db_lat_raise'], delt_r:['face_pull','rev_pec_deck','db_rear_fly'],
-  lats:['lat_pulldown','straight_arm','neutral_pulldown','single_arm_pulldown','assisted_pullup','pullup'], upperback:['seated_row','cs_db_row','machine_row','bb_row'],
-  traps:['db_shrug','smith_shrug'], biceps:['db_curl','cable_curl','incline_curl','ez_curl','hammer_curl'], triceps:['rope_pushdown','oh_cable_ext','bar_pushdown','db_oh_ext'],
-  quads:['leg_ext','leg_press','goblet'], hams:['leg_curl','db_leg_curl','db_rdl'], glutes:['bb_hip_thrust','glute_machine','smith_hip_thrust','db_glute_bridge','hip_abd'],
-  calves:['calf_machine','leg_press_calf','smith_calf','db_calf'], abs:['cable_crunch','hanging_knee','reverse_crunch','dead_bug','plank']
+  chestU:['low_cable_fly','incline_db_fly','incline_db','incline_smith','incline_bb','feet_up_pushup'], chestM:['pec_deck','cable_fly','machine_chest','db_bench','pushup','incline_pushup'],
+  delt_s:['cable_lat_raise','db_lat_raise','band_lat_raise','pike_pushup'], delt_r:['face_pull','rev_pec_deck','db_rear_fly','band_face_pull','band_pull_apart','prone_yt'],
+  lats:['lat_pulldown','straight_arm','neutral_pulldown','single_arm_pulldown','assisted_pullup','pullup','neg_pullup','chinup'], upperback:['seated_row','cs_db_row','machine_row','bb_row','ring_row','band_row','inverted_row','table_row'],
+  traps:['db_shrug','smith_shrug'], biceps:['db_curl','cable_curl','incline_curl','ez_curl','hammer_curl','band_curl','chinup'], triceps:['oh_cable_ext','rope_pushdown','db_oh_ext','bar_pushdown','diamond_pushup','band_pushdown','bench_dip'],
+  quads:['leg_ext','leg_press','goblet','bw_split_squat','bw_squat'], hams:['leg_curl','db_leg_curl','db_rdl','slider_curl','bw_single_rdl'], glutes:['bb_hip_thrust','glute_machine','smith_hip_thrust','db_glute_bridge','hip_abd','glute_bridge','single_hip_thrust'],
+  calves:['calf_machine','leg_press_calf','smith_calf','db_calf','bw_calf','single_calf'], abs:['cable_crunch','hanging_knee','reverse_crunch','dead_bug','plank','lying_leg_raise']
 };
+/* One chest press per upper or full-body workout (two on push and chest days): a second press
+   wears out your triceps and shoulders before the rest of the workout. Extra chest sets go to flyes. */
+const isPress = id => ['hpush', 'hpushB', 'ipush'].some(k => PAT[k].includes(id));
+const pressCap = w => ['upper', 'full'].includes(w.k) && (w._chestDays || 2) > 1 ? 1 : 2; // only one day a week for chest: two presses are allowed
+const pressOk = (w, id, skip = -1) => !isPress(id) || w.slots.filter((sl, j) => j !== skip && isPress(sl.ex)).length < pressCap(w);
 const UPPER_G = ['chestU','chestM','delt_s','delt_r','lats','upperback','traps','biceps','triceps'], LOWER_G = ['quads','hams','glutes','calves'];
 /* ---------- weekly sets per muscle part ----------
    Each part has its own range, in sets per week, counted the Spotter way: an exercise's main
@@ -36,7 +41,7 @@ const UPPER_G = ['chestU','chestM','delt_s','delt_r','lats','upperback','traps',
      lo–hi  the ideal range for the most growth per set: Gold on the muscle map
      max    about the most most people can recover from: Spotter warns above it and never plans more */
 const VOLUME = {
-  // Weekly hard sets (0–4 reps in reserve). Groups from the research are split over Spotter's parts:
+  // Weekly hard sets (stopped 0–3 reps before failure, most sets 1–2). Groups from the research are split over Spotter's parts:
   // chest 6–8 / 10–16 / 18–22 over upper and mid chest, back 6–8 / 12–18 / 20–24 over lats and upper back.
   //         min  lo  hi  max
   chestU:    [3,  5,  8,  11],
@@ -72,7 +77,8 @@ const volOf = (g, k) => { const v = VOLUME[g] || [2, 4, 10, 16], i = {min:0, lo:
 const partMin = g => volOf(g, 'min');
 const partIdeal = g => volOf(g, 'lo');
 const partIdealHi = g => volOf(g, 'hi');
-const partMax = g => volOf(g, 'max');
+// A priority muscle may go about 20% above the usual maximum: extra work for one lagging muscle while the rest stay normal (specialisation)
+const partMax = g => { const m = volOf(g, 'max'); return typeof focusParts === 'function' && focusParts().includes(g) ? Math.round(m * 1.2 * 2) / 2 : m; };
 const lowLine = g => partMin(g);
 function planFrac(ws){ const m = {}; SUB_ORDER.forEach(g => m[g] = 0); ws.forEach(w => w.slots.forEach(sl => setW(sl.ex).forEach(([g, x]) => { m[g] = (m[g] || 0) + x * sl.sets; }))); return m; }
 
@@ -101,18 +107,21 @@ const sessFreq = (ws, sg) => ws.filter(w => w.slots.some(sl => SESS_G(MG(sl.ex))
 // Trained twice a week or more: 2–5 direct sets per session is the sweet spot, so caps are 6–8.
 // Once a week: up to 8, or 10 for a big muscle.
 const SESS_CAP2 = {back:8, chest:7, quads:7, delt_s:7};
-const sessCap = (ws, sg) => sessFreq(ws, sg) >= 2 ? (SESS_CAP2[sg] || 6) : BIG_SG.includes(sg) ? 10 : 8;
+const focusSG = sg => focusParts().some(g => g === sg || SESS_G(g) === sg); // a priority muscle may take one set more per session
+const sessCap = (ws, sg) => (sessFreq(ws, sg) >= 2 ? (SESS_CAP2[sg] || 6) : BIG_SG.includes(sg) ? 10 : 8) + (focusSG(sg) ? 1 : 0);
+// The key exercise of a priority muscle (hip thrusts for glutes, for example) is the last to lose sets
+const starSlot = sl => !!sl.f && (P().focus || []).some(f => (FOCUS_PAT[f] || [])[0] === sl.p);
 // Fewest sets an exercise keeps: big lifts keep 3 (2 for beginners), the rest 2.
 const minSets = sl => sl.role === 'main' && P().exp !== 'beginner' ? 3 : 2;
 // Where Auto sets aim inside the ideal range: beginners near the bottom, intermediates the middle, advanced near the top.
 const partTarget = g => { const lo = partIdeal(g), hi = partIdealHi(g); if (P().sleepQ === 'low') return lo; // short on sleep: the bottom of the range
   return Math.round((lo + (hi - lo) * ({beginner:.25, advanced:.75}[P().exp] ?? .5)) * 2) / 2; };
-// Working sets per workout: 15–22 on upper body days, 14–18 on leg days (heavy leg lifts tire you out more).
+// Working sets per workout: at most 20 on upper body days, 18 on leg days, 22 full body (heavy leg lifts tire you out more).
 const LEG_KINDS = ['lower', 'legsho'];
 // Full body days cover everything, so they get the top of the research range (12–25).
-const sessMax = w => (w && LEG_KINDS.includes(w.k) && !w._legOnce ? 18 : w && w.k === 'full' ? 25 : 22) - (P().exp === 'beginner' ? 2 : 0);
+const sessMax = w => (w && LEG_KINDS.includes(w.k) && !w._legOnce ? 18 : w && w.k === 'full' ? 22 : 20) - (P().exp === 'beginner' ? 2 : 0);
 // Auto exercise count: at most 7 per workout. Past that you get junk volume at the end of a long session.
-const autoMaxEx = k => k === 'lower' ? 6 : 7; // 6 is the clean default; upper days need one more to cover every pattern
+const autoMaxEx = k => 6; // 4–6 exercises keeps every set good; past that you get junk volume at the end
 const sgSets = (w, sg) => w.slots.filter(sl => SESS_G(MG(sl.ex)) === sg).reduce((a, sl) => a + sl.sets, 0);
 const wTotal = w => w.slots.reduce((a, sl) => a + sl.sets, 0);
 const sessOk = (ws, w, sl) => sgSets(w, SESS_G(MG(sl.ex))) + 1 <= sessCap(ws, SESS_G(MG(sl.ex))) && wTotal(w) + 1 <= sessMax(w);
@@ -125,15 +134,15 @@ function fitSessions(ws){
       const over = [...new Set(w.slots.map(sl => SESS_G(MG(sl.ex))))].find(sg => sgSets(w, sg) > sessCap(ws, sg));
       if (!over) break;
       const mine = w.slots.filter(sl => SESS_G(MG(sl.ex)) === over);
-      const c = fixed ? null : mine.filter(sl => sl.sets > minSets(sl)).sort((a, b) => keep(a) - keep(b) || b.sets - a.sets)[0];
+      const c = fixed ? null : mine.filter(sl => sl.sets > minSets(sl)).sort((a, b) => keep(a) - keep(b) || starSlot(a) - starSlot(b) || b.sets - a.sets)[0];
       if (c){ c.sets--; continue; }
       if (mine.length < 2) break;
-      const d = mine.slice().sort((a, b) => keep(a) - keep(b) || b.pr - a.pr)[0];
+      const d = mine.slice().sort((a, b) => keep(a) - keep(b) || starSlot(a) - starSlot(b) || b.pr - a.pr)[0];
       (w.cut = w.cut || []).push(w.slots.splice(w.slots.indexOf(d), 1)[0]);
     }
     for (let guard = 0; guard < 40 && wTotal(w) > sessMax(w); guard++){
       const f = planFrac(ws);
-      const extra = sl => f[MG(sl.ex)] - partIdeal(MG(sl.ex)) - (sl.f ? 2 : 0) - (sl.role === 'main' ? 1 : 0); // most above its range loses first
+      const extra = sl => f[MG(sl.ex)] - partIdeal(MG(sl.ex)) - (sl.f ? 2 : 0) - (sl.role === 'main' ? 1 : 0) + (sl.role !== 'main' && sl.sets > 3 ? 3 : 0) - (sl.role === 'main' && sl.sets <= 3 ? 3 : 0); // most above its range loses first; a 4th or 5th accessory set goes before a big lift's 3rd
       const c = fixed ? null : w.slots.filter(sl => sl.sets > minSets(sl)).sort((a, b) => extra(b) - extra(a))[0];
       if (c){ c.sets--; continue; }
       const j = dropIndex(w.slots, false); if (j < 0 || w.slots.length <= 3) break;
@@ -146,16 +155,23 @@ function trimAboveMax(ws){
   const fixed = num(P().setsMode) >= 2;
   for (let guard = 0; guard < 60; guard++){
     const f = planFrac(ws), g = WEEK_GROUPS.find(x => f[x] > partMax(x) + 0.01); if (!g) break;
-    const c = fixed ? null : ws.flatMap(w => w.slots).filter(sl => MG(sl.ex) === g && sl.sets > 2).sort((a, b) => (sl2 => sl2.sets > minSets(sl2) ? 0 : 1)(a) - (sl2 => sl2.sets > minSets(sl2) ? 0 : 1)(b) || (a.f ? 1 : 0) - (b.f ? 1 : 0) || b.sets - a.sets)[0]; // extras first, big lifts to 2 only if needed, priority muscles last
+    // A priority muscle over its maximum loses sets from other exercises that also train it (an extra leg press for
+    // glutes) before its own key exercise (hip thrusts) does
+    if (!fixed && focusSG(g)){
+      const wOf = sl => (setW(sl.ex).find(([gg]) => gg === g) || [0, 0])[1];
+      const o = ws.flatMap(w => w.slots).filter(sl => MG(sl.ex) !== g && wOf(sl) > 0 && !sl.f && sl.role !== 'main' && sl.sets > minSets(sl)).sort((a, b) => wOf(b) - wOf(a) || b.sets - a.sets)[0];
+      if (o){ o.sets--; continue; }
+    }
+    const c = fixed ? null : ws.flatMap(w => w.slots).filter(sl => MG(sl.ex) === g && sl.sets > 2).sort((a, b) => (sl2 => sl2.sets > minSets(sl2) ? 0 : 1)(a) - (sl2 => sl2.sets > minSets(sl2) ? 0 : 1)(b) || starSlot(a) - starSlot(b) || (a.f ? 1 : 0) - (b.f ? 1 : 0) || b.sets - a.sets)[0]; // extras first, big lifts to 2 only if needed, priority muscles last
     if (c){ c.sets--; continue; }
     // every exercise is at 2 sets: drop the least important one, if the part still reaches its ideal range
-    const own = ws.flatMap(w => w.slots.map(sl => ({w, sl}))).filter(x => MG(x.sl.ex) === g && (x.sl.role !== 'main' || x.w.slots.filter(o => o.role === 'main').length > 1));
+    const own = ws.flatMap(w => w.slots.map(sl => ({w, sl}))).filter(x => MG(x.sl.ex) === g && !x.sl.top && (x.sl.role !== 'main' || x.w.slots.filter(o => o.role === 'main').length > 1));
     const d = own.sort((a, b) => (a.sl.role === 'main') - (b.sl.role === 'main') || (a.sl.f ? 1 : 0) - (b.sl.f ? 1 : 0) || b.sl.pr - a.sl.pr || b.w.slots.length - a.w.slots.length)[0];
     if (!d || own.length < 2 || f[g] - d.sl.sets < partIdeal(g)) break;
     (d.w.cut = d.w.cut || []).push(d.w.slots.splice(d.w.slots.indexOf(d.sl), 1)[0]);
   }
 }
-function balanceWeek(ws){ const legDays = ws.filter(w => LEG_KINDS.includes(w.k)).length; ws.forEach(w => { w._legOnce = legDays < 2; }); balanceWeekCore(ws); fitSessions(ws); trimAboveMax(ws); ws.forEach(orderWorkout); }
+function balanceWeek(ws){ const legDays = ws.filter(w => LEG_KINDS.includes(w.k)).length, chestDays = ws.filter(w => dayFits(w, 'chestM')).length; ws.forEach(w => { w._legOnce = legDays < 2; w._chestDays = chestDays; }); balanceWeekCore(ws); fitSessions(ws); trimAboveMax(ws); ws.forEach(orderWorkout); }
 // Exercise order: big lifts first (priority ones before the rest), then isolation exercises (priority first), abs last.
 // Heavy presses and rows after tiring curls or pushdowns would mean weaker big lifts.
 function orderWorkout(w){
@@ -171,11 +187,12 @@ function balanceWeekCore(ws){
     const victim = w => {
       const mains = w.slots.filter(s => s.role === 'main').length;
       return w.slots.map((s, j) => ({s, j, n:c[MG(s.ex)] || 0, req:WEEK_GROUPS.includes(MG(s.ex)) ? 1 : 0, main:s.role === 'main' ? 1 : 0}))
-        .filter(x => (!x.req || x.n > 1) && (!x.main || mains > 2) && (!x.s.f || x.n > 1))
+        .filter(x => (!x.req || x.n > 1) && (!x.main || mains > 2) && (!x.s.f || x.n > 1) && !x.s.top)
         .sort((a, b) => ((a.s.f ? 1 : 0) - (b.s.f ? 1 : 0)) || (a.main - b.main) || (a.req - b.req) || (b.s.pr - a.s.pr) || (b.n - a.n) || (b.j - a.j))[0];
     };
     const place = (w, slot) => {
       w.cut = w.cut || [];
+      if (!pressOk(w, slot.ex)) return false;
       const fitsTime = w.slots.length < (P().maxEx || autoMaxEx(w.k)) && estMin({slots:[...w.slots, slot]}) <= P().minutes; // room left: just add it
       if (!fitsTime){ const v = victim(w); if (!v) return false; w.cut.push(w.slots.splice(v.j, 1)[0]); }
       w.slots.push(slot); return true;
@@ -188,7 +205,7 @@ function balanceWeekCore(ws){
     }
     for (const w of days){
       const used = new Set(w.slots.map(s => s.ex));
-      const id = [...(P().fav || []).filter(x => EXM[x] && MG(x) === g), ...(SUB_PICK[g] || [])].find(x => EXM[x] && okEx(EXM[x]) && !used.has(x) && !(S.disliked || []).includes(x)); if (!id) continue;
+      const id = [...(P().fav || []).filter(x => EXM[x] && MG(x) === g), ...(SUB_PICK[g] || [])].find(x => EXM[x] && okEx(EXM[x]) && !used.has(x) && !(S.disliked || []).includes(x) && pressOk(w, x)); if (!id) continue;
       const e = EXM[id];
       if (place(w, {p:'sub_' + g, ex:id, pr:2, role:'acc', f:false, sets:setsFor('acc', 2, false), rep:repsFor(e, 'acc'), rest:restFor(e, 'acc')})) return;
     }
@@ -196,7 +213,7 @@ function balanceWeekCore(ws){
   // Rebalance: a muscle part that can't reach its weekly target even with extra sets gets a second
   // exercise on another fitting day, in place of an exercise for a part that has more than enough.
   const partFreq = g => ws.filter(w => w.slots.some(x => MG(x.ex) === g)).length;
-  const capOf = sl => EXM[sl.ex].k === 'i' && partFreq(MG(sl.ex)) < 2 ? 5 : 4; // 2–4 hard sets per exercise; 5 for an isolation exercise when it's that muscle's only day
+  const capOf = () => 4; // 2–4 hard sets per exercise. A part that needs more gets a second exercise on another day, not a 5th set (5 sets of raises next to 2 of bench looks and feels lopsided)
   const all = () => ws.flatMap(w => w.slots);
   for (let round = 0; round < 8; round++){
     const f = planFrac(ws); let did = false;
@@ -205,7 +222,7 @@ function balanceWeekCore(ws){
       const room = all().filter(sl => MG(sl.ex) === g).reduce((a, sl) => a + capOf(sl) - sl.sets, 0);
       if (f[g] + room >= partMin(g)) continue;
       const lim = w => P().maxEx || autoMaxEx(w.k);
-      const pickFor = w => { const used = new Set(w.slots.map(sl => sl.ex)); return [...(P().fav || []).filter(x => EXM[x] && MG(x) === g), ...(SUB_PICK[g] || [])].find(x => EXM[x] && okEx(EXM[x]) && !used.has(x) && !(S.disliked || []).includes(x)); };
+      const pickFor = w => { const used = new Set(w.slots.map(sl => sl.ex)); return [...(P().fav || []).filter(x => EXM[x] && MG(x) === g), ...(SUB_PICK[g] || [])].find(x => EXM[x] && okEx(EXM[x]) && !used.has(x) && !(S.disliked || []).includes(x) && pressOk(w, x)); };
       const roomDay = ws.filter(w => fits(w, g) && w.slots.length < lim(w) && pickFor(w)).sort((a, b) => (a.slots.some(sl => MG(sl.ex) === g) - b.slots.some(sl => MG(sl.ex) === g)) || estMin(a) - estMin(b))[0];
       if (roomDay && estMin(roomDay) + 8 <= P().minutes){ const id = pickFor(roomDay), e = EXM[id];
         roomDay.slots.push({p:'sub_' + g, ex:id, pr:2, role:'acc', f:false, sets:setsFor('acc', 2, false), rep:repsFor(e, 'acc'), rest:restFor(e, 'acc')}); did = true; break; }
@@ -214,7 +231,7 @@ function balanceWeekCore(ws){
         if (!fits(w, g)) return;
         const hasG = w.slots.some(sl => MG(sl.ex) === g), mains = w.slots.filter(sl => sl.role === 'main').length;
         w.slots.forEach((sl, j) => {
-          const pp = MG(sl.ex); if (pp === g || sl.f || (sl.role === 'main' && mains <= 2)) return;
+          const pp = MG(sl.ex); if (pp === g || sl.f || sl.top || (sl.role === 'main' && mains <= 2)) return;
           let score;
           if (!WEEK_GROUPS.includes(pp) || (partMin(pp) === 0 && !sl.f)) score = 0.5; // abs have no weekly minimum: the first thing to make room
           else {
@@ -228,7 +245,7 @@ function balanceWeekCore(ws){
       });
       if (!best) continue;
       const used = new Set(best.w.slots.map(sl => sl.ex));
-      const id = [...(P().fav || []).filter(x => EXM[x] && MG(x) === g), ...(SUB_PICK[g] || [])].find(x => EXM[x] && okEx(EXM[x]) && !used.has(x) && !(S.disliked || []).includes(x)); if (!id) continue;
+      const id = [...(P().fav || []).filter(x => EXM[x] && MG(x) === g), ...(SUB_PICK[g] || [])].find(x => EXM[x] && okEx(EXM[x]) && !used.has(x) && !(S.disliked || []).includes(x) && pressOk(best.w, x, best.j)); if (!id) continue;
       const e = EXM[id];
       (best.w.cut = best.w.cut || []).push(best.w.slots.splice(best.j, 1, {p:'sub_' + g, ex:id, pr:2, role:'acc', f:false, sets:setsFor('acc', 2, false), rep:repsFor(e, 'acc'), rest:restFor(e, 'acc')})[0]);
       did = true; break;
@@ -242,6 +259,7 @@ function balanceWeekCore(ws){
   const wSets = w => w.slots.reduce((a, sl) => a + sl.sets, 0);
   const roomy = w => wSets(w) < sessMax(w) && estMin(w) + 2 <= P().minutes; // at most 4 sets per exercise on average, never longer than your time
   const addF = (sl, sign) => setW(sl.ex).forEach(([gg, ww]) => { f[gg] = (f[gg] || 0) + sign * ww; });
+  const fitsMax = sl => setW(sl.ex).every(([gg, ww]) => !WEEK_GROUPS.includes(gg) || (f[gg] || 0) + ww <= partMax(gg) + 0.01); // one more set keeps every part it trains under its maximum
   let level = partIdeal;
   const spare = sl => { const pp = MG(sl.ex); if (!WEEK_GROUPS.includes(pp)) return 99; return f[pp] - 1 - level(pp) - (sl.f ? 2 : 0); }; // priority muscles keep at least their target + 1
   // Three rounds: first every muscle part to its minimum, then the bottom of its ideal range, then its target.
@@ -251,18 +269,45 @@ function balanceWeekCore(ws){
       const slots = ws.flatMap(w => w.slots.filter(sl => MG(sl.ex) === g).map(sl => ({w, sl})));
       let guard = 0;
       while (aim(g) - f[g] > (aim === partMin ? 0.01 : 0.99) && guard++ < 16){  // Auto sets aim for the ideal range
-        const c = slots.filter(x => x.sl.sets < capOf(x.sl) && roomy(x.w) && sessOk(ws, x.w, x.sl) && f[g] + 1 <= partMax(g)).sort((a, b) => a.sl.sets - b.sl.sets)[0];
+        const c = slots.filter(x => x.sl.sets < capOf(x.sl) && roomy(x.w) && sessOk(ws, x.w, x.sl) && f[g] + 1 <= partMax(g) && fitsMax(x.sl)).sort((a, b) => a.sl.sets - b.sl.sets)[0];
         if (c){ c.sl.sets++; addF(c.sl, 1); continue; }
         // The day is full: move a set from a muscle part with plenty to spare on that same day.
         let moved = false;
-        for (const x of slots.filter(y => !roomy(y.w) && y.sl.sets < capOf(y.sl) && sgSets(y.w, SESS_G(g)) + 1 <= sessCap(ws, SESS_G(g)))){
-          const donor = x.w.slots.filter(o => o !== x.sl && o.sets > minSets(o) && MG(o.ex) !== g && spare(o) >= 0).sort((a, b) => spare(b) - spare(a))[0];
+        for (const x of slots.filter(y => !roomy(y.w) && y.sl.sets < capOf(y.sl) && fitsMax(y.sl) && sgSets(y.w, SESS_G(g)) + 1 <= sessCap(ws, SESS_G(g)))){
+          const donor = x.w.slots.filter(o => o !== x.sl && o.sets > minSets(o) && MG(o.ex) !== g && spare(o) >= 0 && !starSlot(o) && !(o.f && !x.sl.f)) // a priority exercise never gives its sets away to a non-priority one.sort((a, b) => spare(b) - spare(a))[0];
           if (donor){ donor.sets--; addF(donor, -1); x.sl.sets++; addF(x.sl, 1); moved = true; break; }
         }
         if (!moved) break;
       }
     });
   });
+  trimOverMax(ws);
+}
+// Last check: no muscle part over its weekly maximum (helper muscles add up too). Take sets from the exercise that
+// adds the most to it, never below its minimum, big lifts last.
+// Your time per workout is a promise: after every other step, a workout that would run over loses its least-needed sets
+// (a 4th set of an extra before a big lift's 3rd), then, if it still runs over, its least important exercise.
+function fitTime(ws){
+  const lim = num(P().minutes) || 60, fixed = num(P().setsMode) >= 2;
+  ws.forEach(w => {
+    for (let guard = 0; guard < 40 && estMin(w) > lim; guard++){
+      const f = planFrac(ws);
+      const extra = sl => (WEEK_GROUPS.includes(MG(sl.ex)) ? f[MG(sl.ex)] - partIdeal(MG(sl.ex)) : 3) - (sl.f ? 2 : 0) - (starSlot(sl) ? 3 : 0) - (sl.role === 'main' ? 1 : 0) + (sl.role !== 'main' && sl.sets > 3 ? 3 : 0) + (!sl.f && sl.sets > 3 ? 3 : 0); // a 4th set of a non-priority lift goes before a priority lift's 3rd
+      const c = fixed ? null : w.slots.filter(sl => sl.sets > minSets(sl)).sort((a, b) => extra(b) - extra(a))[0];
+      if (c){ c.sets--; continue; }
+      const j = dropIndex(w.slots, false); if (j < 0 || w.slots.length <= 3) break;
+      (w.cut = w.cut || []).push(w.slots.splice(j, 1)[0]);
+    }
+  });
+}
+function trimOverMax(ws){
+  for (let guard = 0; guard < 40; guard++){
+    const f = planFrac(ws), over = WEEK_GROUPS.find(g => f[g] > partMax(g) + 0.01); if (!over) return;
+    const c = ws.flatMap(w => w.slots.map(sl => ({sl, wt:(setW(sl.ex).find(([g]) => g === over) || [0, 0])[1]})))
+      .filter(x => x.wt > 0 && x.sl.sets > minSets(x.sl))
+      .sort((a, b) => starSlot(a.sl) - starSlot(b.sl) || (a.sl.f ? 1 : 0) - (b.sl.f ? 1 : 0) || (a.sl.role === 'main') - (b.sl.role === 'main') || b.wt - a.wt || b.sl.sets - a.sl.sets)[0];
+    if (!c) return; c.sl.sets--;
+  }
 }
 function altsFor(exId, p){
   const g = MG(exId);

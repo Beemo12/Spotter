@@ -3,6 +3,11 @@
 ## 3.4.0
 Your coach listens.
 
+- **Train at home or with bodyweight only:** the setup (and Your gyms) asks where you train: a gym, at home, or bodyweight only. 28 new exercises for home and calisthenics (push-up and squat versions from easy to hard, table rows, band work, rings). Spotter picks a version that fits your level, and when you hit the top of the reps it tells you the harder version to move to. No bike? The warm-up starts with jumping jacks.
+- **Something hurts today:** in the ⋯ menu during a workout. Pick shoulder, lower back or knee and today's exercises that load it are swapped (or skipped when there's no safe swap). Only today: your plan stays the same. Sore all over? Make it a deload.
+- **A real strength plan:** experienced and want to get stronger? Spotter's pick is now a squat day, bench day, deadlift day and press day (or 2, 3, 5 or 6 days), each starting with its big lift heavy at 3–5 reps (4–6 for intermediates) with long rests, then a lighter version of another big lift and accessories.
+- **Warm-up sets on your first heavy lift:** 2 lighter sets (3 when you work at 6 reps or fewer) are added to the first heavy exercise of the day. The exercises after it go straight to working sets.
+- **How Spotter looks, in the setup:** coach me or keep it simple, one exercise at a time or a list, text size (Normal, Large, Extra large) and light or dark. Text size is also in Look and feel.
 - **How did each muscle feel?** After a workout you rate up to 6 muscles you trained: Easy, Good or Too much. Easy adds a set a week for that muscle (up to 4 extra), Too much takes sets away right away. Always inside the weekly maximum and the limits for one workout. A deload week starts it over. This replaces the old "Too easy / Too hard" rating for the whole workout.
 - **Extra day:** on a rest day, pick the muscles you want to hit (Spotter picks the exercises) or add your own. Shows which muscles are still recovering. Save it and start it again with one tap. It counts toward your week but doesn't move your plan along. On the rest-day card and in Pick a workout.
 - **Famous programs** in Your split: StrongLifts 5×5, GZCLP, PHUL and Reddit PPL, done as written with Spotter's weight progression. Missing equipment is swapped for the closest exercise your gym has.
@@ -11,7 +16,46 @@ Your coach listens.
 - **Share to your story:** every weekly, monthly and yearly recap has a Share button that makes a story-sized picture (1080 × 1920) and opens the share sheet for Instagram, WhatsApp, Snapchat and more.
 - **Show me around:** a short tour that lights up where everything is. Runs once after setup (and once after this update), and any time from Settings › About.
 - **Gym days:** new users pick their own days ("Let Spotter pick" is off by default), and tapping days sets how many. Workouts on back-to-back days now train different muscles: Spotter orders them that way, prefers splits that allow it, and warns you when it can't.
+- **Smarter upper days:** one chest press per upper or full-body workout (incline on one upper day, flat on the other), so you don't run out of steam halfway. Extra chest work goes to flyes. Every upper day with a pulldown also gets a row, and a chest press always comes with a pull. Overhead triceps extensions come first.
+- **Your split follows how often you really train:** if the last 4 weeks show clearly fewer workouts than your plan has days (like 14 workouts on a 5-day plan), Plan says so and switches you to a split for the days you actually make in one tap, keeping your own gym days.
+- **Swap an exercise for good, right from Today:** open the exercise list under today's workout and tap an exercise to swap, superset or remove it without starting. Swapping can be for good ("Never give me … again"): it's replaced in every workout and Spotter won't pick it again.
+- **Reviewed against the research (with Gemini's audit):**
+  - fat loss keeps 90 s or more of rest on compound lifts
+  - a big weight jump now asks for 2 extra reps first instead of 3
+  - the weight only goes down after 2 bad workouts in a row
+  - "Easy" ratings add up to 3 extra sets (was 4), counted over the last 6 weeks (was 8)
+  - at most 6 exercises and 20 sets on upper days (22 full body) by default
+  - a second chest press is allowed when chest has only one day a week
+  - muscle recovery is labelled as an estimate
+- **Gym visits:** when you arrive at your gym, "Welcome to Basic-Fit!" and a gym timer on your lock screen and on Today. When you leave, the timer stops: "Nice work! 1 h 12 min at Basic-Fit. Have a good rest." Spotter also checks your location when you open the app, because Android's arrival alerts can be slow when the phone is in your pocket. "I'm done" ends it by hand.
+- **Focus mode tools:** − Set, + Set and Remove exercise right under Log set, and a ⋯ menu to make today a deload (half the sets left, about 15% lighter, doesn't count against your progress) or the whole week.
+- **Missed a day? No problem:** when a planned gym day goes by, Spotter re-plans the rest of the week. It tries every way to fit the workouts that are left into the days that are left (two can become one combined workout, like Push + Pull, or a catch-up full body), keeps the one that trains your muscles closest to their weekly targets without long workouts or the same muscles on back-to-back days, and only changes anything when that's clearly better than carrying on. Only for that week, with one tap to keep your normal plan.
+- **Your year:** Profile shows 12 small months with a square for every day, lit on the days you trained, with the count per month and for the year. ‹ › flips years, and tapping a month opens its recap. The yearly recap uses the same picture.
+- **Fixes from a 5-person test run:**
+  - Workouts now fit the time you picked (a 45-minute plan was coming out at 55–65 minutes).
+  - The Progress tabs no longer push the page sideways in longer languages.
+  - The ramp-up tip and the "Not tested yet" list are translated.
+- **Fixes from a glute-focused test run:**
+  - Saying yes to food tracking in the setup now keeps it on.
+  - Your warm-up (with your pelvic tilt drills) is the first step of a Focus-mode workout.
+  - Priority muscles keep their extra sets: the key exercise (hip thrusts for glutes) loses sets last, and a priority muscle may go about 20% above the usual weekly maximum.
+  - "How did each muscle feel?" asks about your priority muscles first.
+  - Back on Food goes to where you came from. Cardio and pre-workout only show once you turn them on. Estimated maxes are rounded.
+- **Fixes from a new-user test run:**
+  - During a workout the tab bar steps aside, so Log set is always in reach, and the screen starts at the top after every set.
+  - Levels and XP stay hidden when Levels and badges is off, and levels take longer to earn.
+  - Settings shows the tab you came from, and Extras and Your data have their own pages, so Settings is one screen.
+  - Workouts with the same name are called A, B and C. The Today card has labelled See exercises and Change workout buttons.
+  - Setup starts with empty age, height and weight fields instead of guesses, and asks your gym's name.
+  - After a workout you rate 3 muscles instead of 6, and each exercise has clear Not for me and Loved it buttons.
+  - Skipped days are crossed out in your week and calendar, and Skip today says honestly what will happen.
+  - No exercise gets more than 4 sets, and no muscle goes over its weekly maximum.
+  - A new lifter's profile shows total sets instead of 0 records, and explains that everyone starts at Iron.
+- **Your language:** Spotter speaks Dutch, German, French, Spanish and Russian, with English as before. It follows your phone's language, and you can pick another one on the welcome screen or in Settings › Language. Almost everything is translated, including exercise instructions, notifications and the pictures you share.
+- **Skip today:** a button next to Start workout on a planned day. Spotter fits the rest of your week around it, and Undo skip brings the day back.
+- **Android 16:** Spotter targets Android 16. The app draws behind the status and navigation bars the way new Android versions require, and the back gesture uses the new system.
 - New users no longer see "What's new" right after setup.
+- Under the hood: the code was cleaned up. Features add themselves to screens through named spots instead of rewriting other code, and unused code was removed.
 - The Android build now stops on a Java compile error instead of packing old code.
 
 ## 3.3.0

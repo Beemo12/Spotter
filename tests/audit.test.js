@@ -3,7 +3,7 @@ const {JSDOM}=require('jsdom'); const fs=require('fs');
 const html=fs.readFileSync(process.env.SPOTTER_HTML || __dirname + '/../dist/index.html','utf8'); const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{ try { const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.test/',pretendToBeVisual:true}); const w=dom.window,d=w.document; w.scrollTo=()=>{};
  const errs=[]; w.addEventListener('error',e=>errs.push(e.message));
- await sleep(400); for(let i=0;i<9;i++) d.querySelector('[data-a="wznext"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+ await sleep(400); w.eval("UI.wiz&&Object.assign(UI.wiz.d,{age:25,height:178,weight:75,sex:\'m\'})"); for(let i=0;i<10;i++) d.querySelector('[data-a="wznext"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
  const res=JSON.parse(w.eval(`(() => {
   const out=[]; const p=P(); const save0=JSON.stringify(p);
   const exps=['beginner','intermediate','advanced'], goals=['muscle','strength','fatloss'], mins=[45,60,75,90], focuses=[[],['arms'],['glutes'],['chest','back'],['shoulders']], maxExs=[0,4,6], setsModes=['auto',3];
